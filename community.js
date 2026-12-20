@@ -16,6 +16,8 @@ window.COMMUNITY = [
                nx:"The builder listed a \"PEQ-15\". This tan mock PEQ-15 matches the photo, but it may not be the same brand."},
     cj_stock: {n:"ICS UKSR adjustable stock (black)", s:"Evike", p:102, u:"https://www.evike.com/products/63279/ICS-UKSR-Adjustable-Sniper-Rifle-Stock-for-M4-M16-Series-Airsoft-AEGs-Color-Black/", st:"na", f:"Listed for M4 / M16 AEGs; fits over the standard M4 stock buffer tube the Calico Jack comes with",
                nx:"Not the stock in the photo. The builder's stock looks like a Magpul PRS Lite, but that one is made for real-gun buffer tubes and isn't confirmed to fit the Calico Jack. This is a PRS-style adjustable stock that is listed to fit, and it looks a little different."},
+    cj_grip:  {n:"Strike Industries LINK Cobra M-LOK angled foregrip w/ cable management (black)", s:"Evike", p:25.95, u:"https://www.evike.com/products/97851/Strike-Industries-LINK-Cobra-M-LOK-and-Keymod-Tactical-Foregrip-w-Cable-Management/", st:"na", f:"M-LOK mount, bolts straight into the slots on the Calico Jack's M-LOK handguard",
+               nx:"The builder didn't list this part; it's in the photo, partly under the tape. This M-LOK angled grip matches its shape and cable routing, but it may not be the same brand."},
     cj_mag:   {n:"Poseidon M904 180rd mid-cap mag (tan)", s:"Evike", p:0, incl:1, u:"https://evike.com/products/67567", st:"na", f:"Matrix M904 mag, the Calico Jack's own mag. One comes with the gun; this link is for spares ($11.95)",
                nx:"The builder listed \"Mag\". This is the Calico Jack's own tan mag, which matches the photo. The pull tab on the bottom of the builder's mag is an add-on that isn't included."}
   },
@@ -25,12 +27,13 @@ window.COMMUNITY = [
     note: "Community build by Hgswerd. Metal M4 AEG made by Double Eagle.",
     builds: [{
       n: "Henry's build", look: "cj-henry",
-      d: "Tan Calico Jack with a SIG red dot, a mock PEQ-15 box, a long mock suppressor and a PRS-style stock. Multicam wraps on the handguard and grip. The builder didn't name every exact part, so parts marked \"Closest match\" fit this gun but may not be the exact ones in the photos.",
+      d: "Tan Calico Jack with a SIG red dot, a mock PEQ-15 box, an angled M-LOK foregrip, a long mock suppressor and a PRS-style stock. Multicam wraps on the handguard and grip. The builder didn't name every exact part, so parts marked \"Closest match\" fit this gun but may not be the exact ones in the photos.",
       cut: {
         dir: "community/henrys-build/",
         A: [50,-205,1920,1212], B: [-320,-440,2700,1705],
         layers: [
           {k:"mag",   img:"cut_mag.webp",   x:894, y:360, w:170, h:471, o1:[0,260],  o2:[-300,380], key:"cmag",   tag:[1110,640,"start",1064,600], name:"Mag"},
+          {k:"grip",  img:"cut_grip.webp",  x:518, y:310, w:272, h:95,  o1:[0,90],   o2:[500,330], key:"cgrip", tag:[654,450,"middle",654,402], name:"Foregrip"},
           {k:"base",  img:"cut_base.webp",  x:308, y:142, w:1199,h:461, key:"cgun", tag:[760,470,"middle",700,330], name:"Calico Jack M4 (gun)"},
           {k:"stock", img:"cut_stock.webp", x:1503,y:235, w:444, h:310, o1:[110,0],  o2:[330,330], key:"cstock", tag:[1725,620,"middle",1725,545], name:"Stock"},
           {k:"sup",   img:"cut_sup.webp",   x:129, y:213, w:183, h:109, o1:[-110,0], o2:[-170,330], key:"csup",  tag:[220,400,"middle",220,322], name:"Suppressor"},
@@ -40,7 +43,7 @@ window.COMMUNITY = [
       },
       slots: [
         ["Gun",["cj_gun"],"cgun"],["Red dot",["cj_dot"],"cdot"],["Suppressor",["cj_sup"],"csup"],
-        ["PEQ box",["cj_peq"],"cpeq"],["Stock",["cj_stock"],"cstock"],["Mag",["cj_mag"],"cmag"]
+        ["PEQ box",["cj_peq"],"cpeq"],["Foregrip",["cj_grip"],"cgrip"],["Stock",["cj_stock"],"cstock"],["Mag",["cj_mag"],"cmag"]
       ]
     }]
   }
