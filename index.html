@@ -28,16 +28,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
     <div id="ageStop" hidden><h2>Sorry, you can't enter yet</h2><p>Loadout Gallery is only for people 18 and older. Come back when you're 18.</p></div>
   </div>
 </div>
-<div class="ov" id="cbView" role="dialog" aria-modal="true" aria-labelledby="cbT" hidden>
-  <div class="ovc cbc">
-    <button type="button" class="ovx" id="cbX" aria-label="Close">&times;</button>
-    <img id="cbImg" alt="">
-    <h2 id="cbT"></h2><p id="cbSub"></p>
-    <div class="cbg" id="cbGal"></div>
-    <ul class="cbp" id="cbParts"></ul>
-    <p class="cbn">Parts marked "matched from photo" were identified by our review. Check fit with your exact gun before buying.</p>
-  </div>
-</div>
 <div class="ov" id="acct" role="dialog" aria-modal="true" aria-labelledby="acctT" hidden>
   <div class="ovc">
     <button type="button" class="ovx" id="acctX" aria-label="Close">&times;</button>
@@ -143,21 +133,6 @@ header small{color:#b3a78f}
 <style>
 .web .conly{display:none!important}
 .wonly{display:none}.web .wonly{display:block}
-#commWeb .card img{object-fit:cover;background:#ddd}
-.cbc{width:min(720px,100%);max-height:calc(100vh - 36px);overflow:auto;padding:0 0 18px}
-.cbc>img{display:block;width:100%;border-radius:20px 20px 0 0;background:#ddd}
-.cbc h2,.cbc>p,.cbc .cbg,.cbc .cbp{margin-left:20px;margin-right:20px}
-.cbc h2{margin-top:16px}
-.cbg{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
-.cbg figure{margin:0;flex:0 0 auto;text-align:center;font-size:12px;color:var(--mute)}
-.cbg img{display:block;height:110px;width:auto;border-radius:10px;cursor:zoom-in}
-.cbp{list-style:none;padding:0;display:grid;gap:8px}
-.cbp li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
-.cbp li div{flex:1}.cbp small{display:block;color:var(--mute);font-size:13px}
-.cbp b.slot{display:block;color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
-.cbp a{flex:0 0 auto;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
-.cbp .tagm{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:var(--soft);color:var(--acc);font-size:12px;font-weight:600}
-.cbn{font-size:13px;color:var(--mute);margin:12px 20px 0}
 
 .gpick{position:relative;display:grid;gap:4px}.gpick label{font-weight:600;font-size:15px}
 .gpick ul{position:absolute;left:0;right:0;top:72px;z-index:20;margin:0;padding:6px;list-style:none;max-height:260px;overflow:auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
@@ -221,7 +196,7 @@ body.lock{overflow:hidden}
   <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun, like Glock 19X" value="" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
   <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button></div>
   <div id="results"></div>
-  <div id="commWeb" hidden><h2 class="rh">Community builds</h2><p class="sub">Real builds from players, checked before they go up. Every part links to a store.</p><div class="grid" id="commWebGrid"></div></div>
+  <div id="commWeb" hidden><h2 class="rh">Community builds</h2><p class="sub">Real builds from players, checked before they go up. Every part is checked to fit the gun and links to a store.</p><div class="grid" id="commWebGrid"></div></div>
   <div class="wonly" id="shareWeb">
   <h2 class="rh">Share your build</h2>
   <form name="build-submit" id="buildForm" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" class="subf">
@@ -455,7 +430,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
 .slot{font:800 20px "Saira Condensed",sans-serif;color:var(--acc)}
 .nm{font-weight:600;font-size:17px}
 .meta{color:var(--mute);font-size:14px;margin-top:2px}
-.fit{font-size:14px;margin-top:6px}.fit::before{content:"✓ ";color:var(--ok);font-weight:700}
+.fit{font-size:14px;margin-top:6px}.fit::before{content:"✓ ";color:var(--ok);font-weight:700}.fit.warn::before{content:"! ";color:var(--bad)}
 .st{display:inline-block;font-size:13px;font-weight:600;margin-top:6px;padding:2px 8px;border-radius:4px;border:1px solid currentColor}
 .st.in{color:var(--ok)}.st.out{color:var(--bad)}.st.na{color:var(--mute)}
 .alts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -483,6 +458,7 @@ footer p{max-width:75ch;margin:0 0 8px}
   <p class="flinks"><a href="#partners">For affiliate marketing</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy policy</a><a href="mailto:hello@loadoutgallery.com">Contact: hello@loadoutgallery.com</a></p>
 </div></footer>
 
+<script src="community.js"></script>
 <script>
 {
 const S={
@@ -517,8 +493,9 @@ const GUNS=[{id:"g19x",n:"VFC Glock 19X",note:"Elite Force / Umarex licensed, ma
  {n:"Hitman",look:"hitman",d:"Blacked out and suppressed: threaded barrel, mock suppressor, black light, red dot and a long black extended mag.",slots:[
   ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"comp"],["Suppressor",["acsup","mbsup"],"sup"],["Light",["sotacbk","sotac"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["raid","mini"],"dot"],["Holster",["holsterbk","holster"]],["Extended mag",["extmag"],"xmag"]]},
 ]}];
+(window.COMMUNITY||[]).forEach(c=>{Object.assign(S,c.parts);GUNS.push(c.gun)});
 
-const $p=o=>(o.from?"from $":"$")+o.p.toFixed(2);
+const $p=o=>o.incl?"Included":(o.from?"from $":"$")+o.p.toFixed(2);
 const ST={in:"In stock · checked Dec 19",out:"Sold out online · checked Dec 19",na:"Stock not checked yet"};
 const $=i=>document.getElementById(i);
 let st={g:"g19x",b:0,pick:{}};
@@ -534,13 +511,14 @@ function draw(){
   let cur=st.pick[k]??opts.find(o=>S[o].st!=="out")??opts[0];
   const p=S[cur];tot+=p.p;if(s[2])grp[s[2]]=(grp[s[2]]||0)+p.p
   const alts=opts.filter(o=>o!==cur).map(o=>`<button data-k="${k}" data-o="${o}">Swap: ${S[o].n} · ${S[o].s} ${$p(S[o])}${S[o].st==="out"?" (sold out)":""}</button>`).join("");
-  return `<div class="row" data-key="${s[2]||""}"><div class="slot">${s[0]}</div><div><div class="nm">${p.n}</div><div class="meta">${p.s}</div><div class="fit">${p.f}</div><span class="st ${p.st}">${ST[p.st]}</span>${alts?`<div class="alts">${alts}</div>`:""}</div><div class="buy"><span class="price">${$p(p)}</span><a class="go" href="${p.u}" target="_blank" rel="noopener">Open at ${p.s}</a></div></div>`}).join("");
+  return `<div class="row" data-key="${s[2]||""}"><div class="slot">${s[0]}</div><div><div class="nm">${p.n}</div><div class="meta">${p.s}</div><div class="fit${p.warn?" warn":""}">${p.warn?"Fit not confirmed: ":""}${p.f}</div><span class="st ${p.st}">${ST[p.st]}</span>${p.m?` <span class="st na">Matched from photo</span>`:""}${alts?`<div class="alts">${alts}</div>`:""}</div><div class="buy"><span class="price">${$p(p)}</span><a class="go" href="${p.u}" target="_blank" rel="noopener">Open at ${p.s}</a></div></div>`}).join("");
  const anyFrom=b.slots.some((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].from);
  $("total").textContent="$"+tot.toFixed(2)+(anyFrom?"+":"");
- $("count").textContent=`${b.slots.length} parts · ${new Set(b.slots.map((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].s)).size} stores`;
+ $("count").textContent=`${b.slots.length} parts · ${(n=>n+(n===1?" store":" stores"))(new Set(b.slots.map((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].s)).size)}`;
  ["dot","light","mw"].forEach(id=>{const g=$("a-"+id);g.classList.toggle("hide",!grp[id]);g.querySelector(".tp").textContent=grp[id]?"$"+grp[id].toFixed(2):""});
- const isArt=!!g.art;photo.style.display=isArt?"none":"";$("artBox").hidden=!isArt;if(isArt)$("artBox").innerHTML=ART.render(g.type,b.art);
- const look=isArt?"desert":(b.look||"desert");pic.dataset.look=look;V=VB[look];photo.setAttribute("viewBox",(ex?V.B:V.A).join(" "));
+ const isArt=!!b.cut;photo.style.display=isArt?"none":"";$("artBox").hidden=!isArt;
+ if(isArt){const pr={};b.slots.forEach((s,i)=>{if(s[2]){const o=S[pickOf(st.b,s,i)];pr[s[2]]=$p(o)}});const ck=st.g+st.b+JSON.stringify(pr);if($("artBox").dataset.k!==ck){$("artBox").dataset.k=ck;$("artBox").innerHTML=CUT(b,pr)}}
+ const look=isArt?"desert":(b.look||"desert");pic.dataset.look=look;V=isArt?{A:b.cut.A,B:b.cut.B}:VB[look];tgt().setAttribute("viewBox",(ex?V.B:V.A).join(" "));
  $("t-fin").style.display=grp.fin?"":"none";if($("t-fin").previousElementSibling?.classList.contains("lbl"))$("t-fin").previousElementSibling.style.display=grp.fin?"":"none";
  $("t-fin").querySelector(".tp").textContent=grp.fin?"from $"+grp.fin.toFixed(2):"";
  $("t-gun").querySelector(".tp").textContent=grp.gun?"$"+grp.gun.toFixed(2):"";
@@ -553,14 +531,15 @@ function draw(){
  window.claude?.hot?.snapshot?.(()=>st);
 }
 const pic=$("pic"),photo=$("photo"),VB={desert:{A:[0,0,640,404],B:[-72,-104,822,604]},hitman:{A:[-150,-40,790,500],B:[-236,-150,930,700]}};VB.jungle=VB.desert;let V=VB.desert;let ex=false,raf;
-function zoom(to){cancelAnimationFrame(raf);const from=photo.getAttribute("viewBox").split(" ").map(Number),t0=performance.now(),D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1100;
- const step=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?4*k**3:1-(-2*k+2)**3/2;photo.setAttribute("viewBox",from.map((v,i)=>v+(to[i]-v)*e).join(" "));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
-let zt;window.kitToggle=()=>{ex=!ex;pic.classList.toggle("ex",ex);pic.classList.toggle("as",!ex);$("explode").textContent=ex?"Put it back together":"Take it apart";clearTimeout(zt);if(photo.style.display==="none")return;if(ex)zoom(V.B);else zt=setTimeout(()=>zoom(V.A),1500)};
-$("artBox").addEventListener("click",()=>window.kitToggle());
-photo.addEventListener("click",e=>{const tg=e.target.closest(".tag");
+const tgt=()=>photo.style.display==="none"?($("cutSvg")||photo):photo;
+function zoom(to){cancelAnimationFrame(raf);const el=tgt(),from=el.getAttribute("viewBox").split(" ").map(Number),t0=performance.now(),D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1100;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?4*k**3:1-(-2*k+2)**3/2;el.setAttribute("viewBox",from.map((v,i)=>v+(to[i]-v)*e).join(" "));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+let zt;window.kitToggle=()=>{ex=!ex;pic.classList.toggle("ex",ex);pic.classList.toggle("as",!ex);$("explode").textContent=ex?"Put it back together":"Take it apart";clearTimeout(zt);if(ex)zoom(V.B);else zt=setTimeout(()=>zoom(V.A),1500)};
+const picClick=e=>{const tg=e.target.closest(".tag");
  if(ex&&tg){const t=tg.matches("text")?tg:tg.nextElementSibling,k=t?.dataset.key,row=k&&document.querySelector(`#list .row[data-key="${k}"]`);
   if(row){row.scrollIntoView({behavior:"smooth",block:"center"});row.classList.remove("flash");void row.offsetWidth;row.classList.add("flash");return}}
- window.kitToggle()});
+ window.kitToggle()};
+photo.addEventListener("click",picClick);$("artBox").addEventListener("click",picClick);
 $("explode").addEventListener("click",()=>$("explode").classList.remove("hint"),{once:true});
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){$("q").value=b.textContent;results()}});
 $("share").addEventListener("click",async()=>{const g=GUNS.find(x=>x.id===st.g),b=g.builds[st.b];
@@ -569,7 +548,7 @@ $("share").addEventListener("click",async()=>{const g=GUNS.find(x=>x.id===st.g),
  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(err){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e2){}ta.remove()}
  $("share").textContent=ok?"Copied!":"Copy failed";setTimeout(()=>$("share").textContent="Copy parts list",1800)});
 const NS="http://www.w3.org/2000/svg";
-function pills(){document.querySelectorAll("#photo text.tag").forEach(t=>{let g=t.previousElementSibling;if(!g||!g.classList.contains("lbl")){g=document.createElementNS(NS,"g");g.setAttribute("class","tag lbl"+(t.classList.contains("hm")?" hm":""));g.innerHTML='<line class="ld"/><circle class="dotk" r="3.5"/><rect class="pill" rx="9"/>';t.before(g)}
+function pills(){document.querySelectorAll("#photo text.tag,#cutSvg text.tag").forEach(t=>{let g=t.previousElementSibling;if(!g||!g.classList.contains("lbl")){g=document.createElementNS(NS,"g");g.setAttribute("class","tag lbl"+(t.classList.contains("hm")?" hm":""));g.innerHTML='<line class="ld"/><circle class="dotk" r="3.5"/><rect class="pill" rx="9"/>';t.before(g)}
  g.style.display=t.style.display;
  const b=t.getBBox(),r=g.querySelector("rect"),x=b.x-12,y=b.y-6,w=b.width+24,h=b.height+12;Object.entries({x,y,width:w,height:h}).forEach(([k,v])=>r.setAttribute(k,v));
  const ax=+t.dataset.ax,ay=+t.dataset.ay,px=Math.max(x,Math.min(ax,x+w)),py=Math.max(y,Math.min(ay,y+h)),l=g.querySelector("line");
@@ -585,11 +564,13 @@ document.addEventListener("click",e=>{
 const pickOf=(bi,s,i)=>st.pick[`${bi}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0];
 const totalOf=(g,bi)=>g.builds[bi].slots.reduce((a,s,i)=>a+S[pickOf(bi,s,i)].p,0);
 const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,"");
-function results(){const q=norm($("q").value),hits=GUNS.filter(g=>!q||norm(g.n).includes(q)||q.includes(norm(g.n).replace("vfc","")));
+const card=(g,b,i)=>`<button class="card" data-open="${g.id}:${i}">${g.art?`<i class="cart" role="img" aria-label="${b.n} build of the ${g.n}, preview art">${ART.render(g.type,b.art,{shadow:1})}<em class="ptag">Preview art</em></i>`:`<img src="thumb_${b.look}.webp" alt="${b.n} build of the ${g.n}">`}<div><b>${b.n}</b><span>$${totalOf(g,i).toFixed(0)}${g.builds[i].slots.some((s,j)=>S[pickOf(i,s,j)].from)?"+":""}</span></div><small>${g.comm?`${g.n} · by ${g.comm.by}`:`${b.slots.length} parts · tap to take it apart`}</small></button>`;
+function results(){const q=norm($("q").value),match=g=>!q||norm(g.n).includes(q)||q.includes(norm(g.n).replace("vfc",""))||(g.comm&&norm(g.n).replace(/matrix|calicojack/g,"").includes(q)),hits=GUNS.filter(g=>!g.comm&&match(g)),ch=GUNS.filter(g=>g.comm&&match(g));
+ $("commWeb").hidden=!ch.length;$("commWebGrid").innerHTML=ch.map(g=>g.builds.map((b,i)=>card(g,b,i)).join("")).join("");
  const live=hits.filter(g=>!g.soon),soon=hits.filter(g=>g.soon);
- $("results").innerHTML=(live.map(g=>`<h2 class="rh">${g.n} · ${g.builds.length} builds</h2><div class="grid">${g.builds.map((b,i)=>`<button class="card" data-open="${g.id}:${i}">${g.art?`<i class="cart" role="img" aria-label="${b.n} build of the ${g.n}, preview art">${ART.render(g.type,b.art,{shadow:1})}<em class="ptag">Preview art</em></i>`:`<img src="thumb_${b.look}.webp" alt="${b.n} build of the ${g.n}">`}<div><b>${b.n}</b><span>$${totalOf(g,i).toFixed(0)}${g.builds[i].slots.some((s,j)=>S[pickOf(i,s,j)].from)?"+":""}</span></div><small>${b.slots.length} parts · tap to take it apart</small></button>`).join("")}</div>`).join(""))
+ $("results").innerHTML=(live.map(g=>`<h2 class="rh">${g.n} · ${g.builds.length} builds</h2><div class="grid">${g.builds.map((b,i)=>card(g,b,i)).join("")}</div>`).join(""))
   +(soon.length?`<h2 class="rh">Coming soon</h2><div class="grid">${soon.map(g=>`<div class="soon">${g.n} builds are on the way.</div>`).join("")}</div>`:"")
-  +(!hits.length?`<p class="sub">No builds for that gun yet. Try “Glock 19X”.</p>`:"")}
+  +(!hits.length&&!ch.length?`<p class="sub">No builds for that gun yet. Try “Glock 19X”.</p>`:"")}
 function reset(){if(ex){ex=false;pic.classList.remove("ex","as");$("explode").textContent="Take it apart";clearTimeout(zt)}}
 function route(){const m=location.hash.match(/^#build-([a-z0-9]+)-(\d+)$/);const d=$("detail"),f=$("find"),isA=location.hash==="#arsenal";
  $("arsenal").hidden=!isA;document.querySelectorAll(".topnav a").forEach((x,i)=>i===(isA?1:0)?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
@@ -773,23 +754,6 @@ f&&f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity
   for(const [k,v] of [...fd.entries()])if(v instanceof File){if(!v.size){fd.delete(k);continue}fd.set(k,await shrink(v))}
   const r=await fetch("/",{method:"POST",body:fd});if(!r.ok)throw new Error(r.status);location.href="/thanks.html"}
  catch(err){msg.textContent="That didn't send. Check your connection and try again.";go.disabled=false;go.textContent="Send for review"}});
-}
-</script>
-<script src="community.js"></script>
-<script>
-/* Community builds: cards on the home page, details in a pop-up */
-{
-const $=i=>document.getElementById(i),list=window.COMMUNITY||[],esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-if(list.length){$("commWeb").hidden=false;
- $("commWebGrid").innerHTML=list.map((b,i)=>`<button class="card" type="button" data-cb="${i}"><img src="${esc(b.photo)}" alt="${esc(b.build)}, a ${esc(b.gun)}" loading="lazy"><div><b>${esc(b.build)}</b><span style="font-size:15px">${b.parts.length} parts</span><small>${esc(b.gun)} · by ${esc(b.handle)}</small></div></button>`).join("");}
-const v=$("cbView");
-function show(i){const b=list[i];$("cbImg").src=b.photo;$("cbImg").alt=`${b.build}, a ${b.gun}`;$("cbT").textContent=b.build;$("cbSub").textContent=`${b.gun} · by ${b.handle}`;
- $("cbGal").innerHTML=(b.photos||[]).map(p=>`<figure><img src="${esc(p.src)}" alt="${esc(p.label)}" loading="lazy"><figcaption>${esc(p.label)}</figcaption></figure>`).join("");
- $("cbParts").innerHTML=b.parts.map(p=>`<li><div><b class="slot">${esc(p.slot)}</b>${esc(p.name)}${p.match==="identified"?'<span class="tagm">matched from photo</span>':""}<small>${p.url?esc(p.store)+(p.price?" · $"+p.price:""):"Still being identified"}</small></div>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="sponsored noopener">Buy</a>`:""}</li>`).join("");
- v.hidden=false;document.body.classList.add("lock")}
-document.addEventListener("click",e=>{const c=e.target.closest("[data-cb]");if(c)show(+c.dataset.cb);const g=e.target.closest("#cbGal img");if(g){$("cbImg").src=g.src;v.querySelector(".ovc").scrollTo({top:0,behavior:"smooth"})}});
-const close=()=>{v.hidden=true;document.body.classList.remove("lock")};
-$("cbX").addEventListener("click",close);v.addEventListener("click",e=>{if(e.target===v)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!v.hidden)close()});
 }
 </script>
 <!-- AvantLink site verification (safe to remove after approval) -->
