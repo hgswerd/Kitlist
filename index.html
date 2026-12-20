@@ -430,7 +430,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
 .slot{font:800 20px "Saira Condensed",sans-serif;color:var(--acc)}
 .nm{font-weight:600;font-size:17px}
 .meta{color:var(--mute);font-size:14px;margin-top:2px}
-.fit{font-size:14px;margin-top:6px}.fit::before{content:"✓ ";color:var(--ok);font-weight:700}.fit.warn::before{content:"! ";color:var(--bad)}
+.fit{font-size:14px;margin-top:6px}.fit::before{content:"✓ ";color:var(--ok);font-weight:700}.fit.warn::before{content:"! ";color:var(--bad)}.nx{margin-top:8px;padding:8px 10px;border-left:3px solid #b8862b;background:#f7eedb;border-radius:4px;font-size:14px;color:#4a3b1f}
 .st{display:inline-block;font-size:13px;font-weight:600;margin-top:6px;padding:2px 8px;border-radius:4px;border:1px solid currentColor}
 .st.in{color:var(--ok)}.st.out{color:var(--bad)}.st.na{color:var(--mute)}
 .alts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -511,13 +511,13 @@ function draw(){
   let cur=st.pick[k]??opts.find(o=>S[o].st!=="out")??opts[0];
   const p=S[cur];tot+=p.p;if(s[2])grp[s[2]]=(grp[s[2]]||0)+p.p
   const alts=opts.filter(o=>o!==cur).map(o=>`<button data-k="${k}" data-o="${o}">Swap: ${S[o].n} · ${S[o].s} ${$p(S[o])}${S[o].st==="out"?" (sold out)":""}</button>`).join("");
-  return `<div class="row" data-key="${s[2]||""}"><div class="slot">${s[0]}</div><div><div class="nm">${p.n}</div><div class="meta">${p.s}</div><div class="fit${p.warn?" warn":""}">${p.warn?"Fit not confirmed: ":""}${p.f}</div><span class="st ${p.st}">${ST[p.st]}</span>${p.m?` <span class="st na">Matched from photo</span>`:""}${alts?`<div class="alts">${alts}</div>`:""}</div><div class="buy"><span class="price">${$p(p)}</span><a class="go" href="${p.u}" target="_blank" rel="noopener">Open at ${p.s}</a></div></div>`}).join("");
+  return `<div class="row" data-key="${s[2]||""}"><div class="slot">${s[0]}</div><div><div class="nm">${p.n}</div><div class="meta">${p.s}</div><div class="fit${p.warn?" warn":""}">${p.warn?"Fit not confirmed: ":""}${p.f}</div><span class="st ${p.st}">${ST[p.st]}</span>${p.nx?`<div class="nx"><b>Closest match, may not be the exact part.</b> ${p.nx}</div>`:""}${alts?`<div class="alts">${alts}</div>`:""}</div><div class="buy"><span class="price">${$p(p)}</span><a class="go" href="${p.u}" target="_blank" rel="noopener">Open at ${p.s}</a></div></div>`}).join("");
  const anyFrom=b.slots.some((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].from);
  $("total").textContent="$"+tot.toFixed(2)+(anyFrom?"+":"");
  $("count").textContent=`${b.slots.length} parts · ${(n=>n+(n===1?" store":" stores"))(new Set(b.slots.map((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].s)).size)}`;
  ["dot","light","mw"].forEach(id=>{const g=$("a-"+id);g.classList.toggle("hide",!grp[id]);g.querySelector(".tp").textContent=grp[id]?"$"+grp[id].toFixed(2):""});
  const isArt=!!b.cut;photo.style.display=isArt?"none":"";$("artBox").hidden=!isArt;
- if(isArt){const pr={};b.slots.forEach((s,i)=>{if(s[2]){const o=S[pickOf(st.b,s,i)];pr[s[2]]=$p(o)}});const ck=st.g+st.b+JSON.stringify(pr);if($("artBox").dataset.k!==ck){$("artBox").dataset.k=ck;$("artBox").innerHTML=CUT(b,pr)}}
+ if(isArt){const pr={};b.slots.forEach((s,i)=>{if(s[2]){const o=S[pickOf(st.b,s,i)];pr[s[2]]=$p(o)}});const ck=st.g+st.b+JSON.stringify(pr);if($("artBox").dataset.k!==ck){$("artBox").dataset.k=ck;const cl={};b.slots.forEach((s,i)=>{if(s[2]&&S[pickOf(st.b,s,i)].nx)cl[s[2]]=1});$("artBox").innerHTML=CUT({...b,close:Object.keys(cl).length?cl:null},pr)}}
  const look=isArt?"desert":(b.look||"desert");pic.dataset.look=look;V=isArt?{A:b.cut.A,B:b.cut.B}:VB[look];tgt().setAttribute("viewBox",(ex?V.B:V.A).join(" "));
  $("t-fin").style.display=grp.fin?"":"none";if($("t-fin").previousElementSibling?.classList.contains("lbl"))$("t-fin").previousElementSibling.style.display=grp.fin?"":"none";
  $("t-fin").querySelector(".tp").textContent=grp.fin?"from $"+grp.fin.toFixed(2):"";
