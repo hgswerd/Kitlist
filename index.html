@@ -133,6 +133,8 @@ header small{color:#b3a78f}
 <style>
 .web .conly{display:none!important}
 .wonly{display:none}.web .wonly{display:block}
+.psec{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}.psec:first-of-type{border-top:0}.psec b{font-size:15px}
+
 #shareWeb button[type=submit]{min-height:50px;border:0;border-radius:25px;background:var(--acc);color:#fff;font:700 17px Barlow,sans-serif;cursor:pointer}
 .subf textarea{padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:16px Barlow,sans-serif;color:var(--ink);resize:vertical}
 .card .cart{position:relative}
@@ -190,15 +192,24 @@ body.lock{overflow:hidden}
   <div id="results"></div>
   <div class="wonly" id="shareWeb">
   <h2 class="rh">Share your build</h2>
-  <form name="build-submit" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" class="subf">
+  <form name="build-submit" id="buildForm" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" class="subf">
     <input type="hidden" name="form-name" value="build-submit">
     <p hidden><label>Leave this empty<input name="bot-field"></label></p>
-    <p class="sub">Show off your setup. Send a photo and the parts you used, and we'll check it before it goes up.</p>
+    <p class="sub">Show off your setup. Every build is checked before it goes up: photos need to be clear, show only the gun, and match the parts you list.</p>
     <div class="two"><label>Gun model<input name="gun" required placeholder="Glock 19X" maxlength="60"></label><label>Build name<input name="build" required placeholder="Night Ops" maxlength="60"></label></div>
     <div class="two"><label>Your name or handle<input name="name" required maxlength="40"></label><label>Email (optional, so we can reply)<input name="email" type="email" maxlength="80"></label></div>
-    <label>Photo of your build<input name="photo" type="file" accept="image/*" required></label>
-    <label>Parts you used<textarea name="parts" rows="4" maxlength="1500" placeholder="One per line, like: RMR plate, Pro-Arms comp, X300 light"></textarea></label>
-    <button type="submit">Send for review</button>
+    <label>Photo of the full build<input name="photo" type="file" accept="image/*" required></label>
+    <fieldset><legend>Added parts</legend><p class="sub">Only fill in the parts you added. Add a close photo of each one.</p>
+      <div class="psec"><b>Optic or scope</b><div class="two"><label>Part name<input name="optic_name" maxlength="80" placeholder="Like: Holosun 507C"></label><label>Photo of it<input name="photo_optic" type="file" accept="image/*"></label></div></div>
+      <div class="psec"><b>Muzzle: comp, suppressor or barrel</b><div class="two"><label>Part name<input name="muzzle_name" maxlength="80" placeholder="Like: Pro-Arms comp"></label><label>Photo of it<input name="photo_muzzle" type="file" accept="image/*"></label></div></div>
+      <div class="psec"><b>Mag</b><div class="two"><label>Part name<input name="mag_name" maxlength="80" placeholder="Like: Elite Force extended mag"></label><label>Photo of it<input name="photo_mag" type="file" accept="image/*"></label></div></div>
+      <div class="psec"><b>Stock</b><div class="two"><label>Part name<input name="stock_name" maxlength="80" placeholder="Like: Magpul CTR"></label><label>Photo of it<input name="photo_stock" type="file" accept="image/*"></label></div></div>
+      <div class="psec"><b>Light or laser</b><div class="two"><label>Part name<input name="light_name" maxlength="80" placeholder="Like: SOTAC X300U"></label><label>Photo of it<input name="photo_light" type="file" accept="image/*"></label></div></div>
+      <div class="psec"><b>Other added part</b><div class="two"><label>Part name<input name="other_name" maxlength="80" placeholder="Like: magwell, grip, sling"></label><label>Photo of it<input name="photo_other" type="file" accept="image/*"></label></div></div>
+    </fieldset>
+    <label>Anything else (optional)<textarea name="parts" rows="3" maxlength="1500" placeholder="Internal upgrades or extra notes"></textarea></label>
+    <button type="submit" id="bfGo">Send for review</button>
+    <p class="amsg" id="bfMsg" role="status"></p>
   </form>
   </div>
   <h2 class="rh">How Loadout Gallery works</h2>
@@ -689,6 +700,24 @@ $("acctF").addEventListener("submit",async e=>{e.preventDefault();const em=$("aE
  try{mode==="in"?await fb.signInWithEmailAndPassword(auth,em,pw):await fb.createUserWithEmailAndPassword(auth,em,pw);close()}catch(err){$("aMsg").textContent=nice(err)}});
 $("aOut").addEventListener("click",async()=>{if(auth)await fb.signOut(auth);user=null;showState();close()});
 if(FIREBASE_CONFIG)ready();
+}
+</script>
+<script>
+/* Build form: shrink photos on the device before sending, so up to 7 photos fit in one submission */
+{
+const f=document.getElementById("buildForm"),msg=document.getElementById("bfMsg"),go=document.getElementById("bfGo");
+const shrink=file=>new Promise(res=>{if(!file||!file.size||!file.type.startsWith("image/"))return res(file);
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onload=()=>{const M=1600,k=Math.min(1,M/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*k);c.height=Math.round(img.naturalHeight*k);
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
+  c.toBlob(b=>res(b?new File([b],(file.name||"photo").replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}):file),"image/jpeg",.85)};
+ img.onerror=()=>{URL.revokeObjectURL(url);res(file)};img.src=url});
+f&&f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity())return;
+ go.disabled=true;go.textContent="Sending…";msg.textContent="";
+ try{const fd=new FormData(f);
+  for(const [k,v] of [...fd.entries()])if(v instanceof File){if(!v.size){fd.delete(k);continue}fd.set(k,await shrink(v))}
+  const r=await fetch("/",{method:"POST",body:fd});if(!r.ok)throw new Error(r.status);location.href="/thanks.html"}
+ catch(err){msg.textContent="That didn't send. Check your connection and try again.";go.disabled=false;go.textContent="Send for review"}});
 }
 </script>
 <!-- AvantLink site verification (safe to remove after approval) -->
