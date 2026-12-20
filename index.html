@@ -133,6 +133,11 @@ header small{color:#b3a78f}
 <style>
 .web .conly{display:none!important}
 .wonly{display:none}.web .wonly{display:block}
+.gpick{position:relative;display:grid;gap:4px}.gpick label{font-weight:600;font-size:15px}
+.gpick ul{position:absolute;left:0;right:0;top:72px;z-index:20;margin:0;padding:6px;list-style:none;max-height:260px;overflow:auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.gpick li{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:16px}.gpick li[aria-selected=true],.gpick li:hover{background:var(--soft)}
+.gpick li small{color:var(--mute);margin-left:6px}.gpick #gunHelp{color:var(--mute);font-size:13px}.gpick.bad #gunHelp{color:var(--bad)}.gpick.ok #gunQ{border-color:var(--acc)}
+
 .psec{display:grid;gap:6px;padding:10px 0;border-top:1px solid var(--line)}.psec:first-of-type{border-top:0}.psec b{font-size:15px}
 
 #shareWeb button[type=submit]{min-height:50px;border:0;border-radius:25px;background:var(--acc);color:#fff;font:700 17px Barlow,sans-serif;cursor:pointer}
@@ -196,7 +201,7 @@ body.lock{overflow:hidden}
     <input type="hidden" name="form-name" value="build-submit">
     <p hidden><label>Leave this empty<input name="bot-field"></label></p>
     <p class="sub">Show off your setup. Every build is checked before it goes up: photos need to be clear, show only the gun, and match the parts you list.</p>
-    <div class="two"><label>Gun model<input name="gun" required placeholder="Glock 19X" maxlength="60"></label><label>Build name<input name="build" required placeholder="Night Ops" maxlength="60"></label></div>
+    <div class="two"><div class="gpick"><label for="gunQ">Gun model</label><input id="gunQ" type="text" role="combobox" aria-expanded="false" aria-controls="gunList" aria-autocomplete="list" autocomplete="off" placeholder="Start typing, like Glock" required><input type="hidden" name="gun" id="gunVal"><ul id="gunList" role="listbox" hidden></ul><small id="gunHelp">Pick your gun from the list.</small></div><label>Build name<input name="build" required placeholder="Night Ops" maxlength="60"></label></div>
     <div class="two"><label>Your name or handle<input name="name" required maxlength="40"></label><label>Email (optional, so we can reply)<input name="email" type="email" maxlength="80"></label></div>
     <label>Photo of the full build<input name="photo" type="file" accept="image/*" required></label>
     <fieldset><legend>Added parts</legend><p class="sub">Only fill in the parts you added. Add a close photo of each one.</p>
@@ -700,6 +705,29 @@ $("acctF").addEventListener("submit",async e=>{e.preventDefault();const em=$("aE
  try{mode==="in"?await fb.signInWithEmailAndPassword(auth,em,pw):await fb.createUserWithEmailAndPassword(auth,em,pw);close()}catch(err){$("aMsg").textContent=nice(err)}});
 $("aOut").addEventListener("click",async()=>{if(auth)await fb.signOut(auth);user=null;showState();close()});
 if(FIREBASE_CONFIG)ready();
+}
+</script>
+<script>
+/* Gun model picker: the value has to be chosen from this list */
+{
+const GUNS=["Glock 17", "Glock 18C", "Glock 19", "Glock 19X", "Glock 34", "Glock 45", "Hi-Capa 4.3", "Hi-Capa 5.1", "AAP-01", "1911", "M9 / M92F", "Desert Eagle", "SIG P226", "SIG P320 / M17", "SIG M18", "USP", "CZ Shadow 2", "FN Five-seveN", "Walther PPQ", "M4 / AR-15", "Mk18", "HK416", "SIG MCX", "SCAR-L", "SCAR-H", "G36", "AUG", "ACR", "M14", "AK-47", "AK-74", "AKM", "MP5", "MP7", "UMP45", "P90", "KRISS Vector", "CZ Scorpion EVO", "MAC-10", "Uzi", "VSR-10", "SRS", "SSG10", "SSG24", "L96 / AWP", "M870 shotgun", "M249", "Other, not listed"];
+const q=document.getElementById("gunQ"),val=document.getElementById("gunVal"),list=document.getElementById("gunList"),box=q&&q.closest(".gpick");
+let items=[],act=-1;
+const norm=t=>t.toLowerCase().replace(/[^a-z0-9]/g,"");
+function render(){const t=norm(q.value);items=GUNS.filter(g=>g.startsWith("Other")||!t||norm(g).includes(t));
+ if(t)items.sort((a,b)=>(a.startsWith("Other")-b.startsWith("Other"))||(norm(b).startsWith(t)-norm(a).startsWith(t)));
+ act=items.length?0:-1;list.innerHTML=items.map((g,i)=>`<li role="option" id="go${i}" aria-selected="${i===act}">${g}${g.startsWith("Other")?"<small>explain it in the notes</small>":""}</li>`).join("");
+ list.hidden=!items.length;q.setAttribute("aria-expanded",String(!list.hidden));q.setAttribute("aria-activedescendant",act>=0?"go"+act:"")}
+function pick(g){q.value=g;val.value=g;list.hidden=true;q.setAttribute("aria-expanded","false");box.classList.add("ok");box.classList.remove("bad");q.setCustomValidity("")}
+function mark(i){act=i;[...list.children].forEach((li,j)=>li.setAttribute("aria-selected",String(j===i)));q.setAttribute("aria-activedescendant","go"+i);list.children[i]?.scrollIntoView({block:"nearest"})}
+if(q){
+q.addEventListener("input",()=>{val.value="";box.classList.remove("ok");q.setCustomValidity("Pick your gun from the list");render()});
+q.addEventListener("focus",render);
+q.addEventListener("keydown",e=>{if(list.hidden)return;if(e.key==="ArrowDown"){e.preventDefault();mark(Math.min(items.length-1,act+1))}else if(e.key==="ArrowUp"){e.preventDefault();mark(Math.max(0,act-1))}else if(e.key==="Enter"&&act>=0){e.preventDefault();pick(items[act])}else if(e.key==="Escape"){list.hidden=true}});
+list.addEventListener("mousedown",e=>{const li=e.target.closest("li");if(li){e.preventDefault();pick(items[[...list.children].indexOf(li)])}});
+q.addEventListener("blur",()=>setTimeout(()=>{list.hidden=true;if(!val.value&&q.value){box.classList.add("bad")}},150));
+q.setCustomValidity("Pick your gun from the list");
+}
 }
 </script>
 <script>
