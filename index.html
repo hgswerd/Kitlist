@@ -28,6 +28,16 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
     <div id="ageStop" hidden><h2>Sorry, you can't enter yet</h2><p>Loadout Gallery is only for people 18 and older. Come back when you're 18.</p></div>
   </div>
 </div>
+<div class="ov" id="cbView" role="dialog" aria-modal="true" aria-labelledby="cbT" hidden>
+  <div class="ovc cbc">
+    <button type="button" class="ovx" id="cbX" aria-label="Close">&times;</button>
+    <img id="cbImg" alt="">
+    <h2 id="cbT"></h2><p id="cbSub"></p>
+    <div class="cbg" id="cbGal"></div>
+    <ul class="cbp" id="cbParts"></ul>
+    <p class="cbn">Parts marked "matched from photo" were identified by our review. Check fit with your exact gun before buying.</p>
+  </div>
+</div>
 <div class="ov" id="acct" role="dialog" aria-modal="true" aria-labelledby="acctT" hidden>
   <div class="ovc">
     <button type="button" class="ovx" id="acctX" aria-label="Close">&times;</button>
@@ -133,6 +143,22 @@ header small{color:#b3a78f}
 <style>
 .web .conly{display:none!important}
 .wonly{display:none}.web .wonly{display:block}
+#commWeb .card img{object-fit:cover;background:#ddd}
+.cbc{width:min(720px,100%);max-height:calc(100vh - 36px);overflow:auto;padding:0 0 18px}
+.cbc>img{display:block;width:100%;border-radius:20px 20px 0 0;background:#ddd}
+.cbc h2,.cbc>p,.cbc .cbg,.cbc .cbp{margin-left:20px;margin-right:20px}
+.cbc h2{margin-top:16px}
+.cbg{display:flex;gap:8px;overflow-x:auto;margin-bottom:14px}
+.cbg figure{margin:0;flex:0 0 auto;text-align:center;font-size:12px;color:var(--mute)}
+.cbg img{display:block;height:110px;width:auto;border-radius:10px;cursor:zoom-in}
+.cbp{list-style:none;padding:0;display:grid;gap:8px}
+.cbp li{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.cbp li div{flex:1}.cbp small{display:block;color:var(--mute);font-size:13px}
+.cbp b.slot{display:block;color:var(--acc);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cbp a{flex:0 0 auto;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:20px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
+.cbp .tagm{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:var(--soft);color:var(--acc);font-size:12px;font-weight:600}
+.cbn{font-size:13px;color:var(--mute);margin:12px 20px 0}
+
 .gpick{position:relative;display:grid;gap:4px}.gpick label{font-weight:600;font-size:15px}
 .gpick ul{position:absolute;left:0;right:0;top:72px;z-index:20;margin:0;padding:6px;list-style:none;max-height:260px;overflow:auto;background:#fff;border:1.5px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
 .gpick li{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:16px}.gpick li[aria-selected=true],.gpick li:hover{background:var(--soft)}
@@ -195,6 +221,7 @@ body.lock{overflow:hidden}
   <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun, like Glock 19X" value="" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
   <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button></div>
   <div id="results"></div>
+  <div id="commWeb" hidden><h2 class="rh">Community builds</h2><p class="sub">Real builds from players, checked before they go up. Every part links to a store.</p><div class="grid" id="commWebGrid"></div></div>
   <div class="wonly" id="shareWeb">
   <h2 class="rh">Share your build</h2>
   <form name="build-submit" id="buildForm" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" class="subf">
@@ -746,6 +773,23 @@ f&&f.addEventListener("submit",async e=>{e.preventDefault();if(!f.reportValidity
   for(const [k,v] of [...fd.entries()])if(v instanceof File){if(!v.size){fd.delete(k);continue}fd.set(k,await shrink(v))}
   const r=await fetch("/",{method:"POST",body:fd});if(!r.ok)throw new Error(r.status);location.href="/thanks.html"}
  catch(err){msg.textContent="That didn't send. Check your connection and try again.";go.disabled=false;go.textContent="Send for review"}});
+}
+</script>
+<script src="community.js"></script>
+<script>
+/* Community builds: cards on the home page, details in a pop-up */
+{
+const $=i=>document.getElementById(i),list=window.COMMUNITY||[],esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+if(list.length){$("commWeb").hidden=false;
+ $("commWebGrid").innerHTML=list.map((b,i)=>`<button class="card" type="button" data-cb="${i}"><img src="${esc(b.photo)}" alt="${esc(b.build)}, a ${esc(b.gun)}" loading="lazy"><div><b>${esc(b.build)}</b><span style="font-size:15px">${b.parts.length} parts</span><small>${esc(b.gun)} · by ${esc(b.handle)}</small></div></button>`).join("");}
+const v=$("cbView");
+function show(i){const b=list[i];$("cbImg").src=b.photo;$("cbImg").alt=`${b.build}, a ${b.gun}`;$("cbT").textContent=b.build;$("cbSub").textContent=`${b.gun} · by ${b.handle}`;
+ $("cbGal").innerHTML=(b.photos||[]).map(p=>`<figure><img src="${esc(p.src)}" alt="${esc(p.label)}" loading="lazy"><figcaption>${esc(p.label)}</figcaption></figure>`).join("");
+ $("cbParts").innerHTML=b.parts.map(p=>`<li><div><b class="slot">${esc(p.slot)}</b>${esc(p.name)}${p.match==="identified"?'<span class="tagm">matched from photo</span>':""}<small>${p.url?esc(p.store)+(p.price?" · $"+p.price:""):"Still being identified"}</small></div>${p.url?`<a href="${esc(p.url)}" target="_blank" rel="sponsored noopener">Buy</a>`:""}</li>`).join("");
+ v.hidden=false;document.body.classList.add("lock")}
+document.addEventListener("click",e=>{const c=e.target.closest("[data-cb]");if(c)show(+c.dataset.cb);const g=e.target.closest("#cbGal img");if(g){$("cbImg").src=g.src;v.querySelector(".ovc").scrollTo({top:0,behavior:"smooth"})}});
+const close=()=>{v.hidden=true;document.body.classList.remove("lock")};
+$("cbX").addEventListener("click",close);v.addEventListener("click",e=>{if(e.target===v)close()});document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!v.hidden)close()});
 }
 </script>
 <!-- AvantLink site verification (safe to remove after approval) -->
