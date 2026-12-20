@@ -44,7 +44,7 @@ header small{color:#b3a78f}
 #q:focus{outline:3px solid var(--acc);outline-offset:2px}
 #sf button{min-height:52px;padding:0 22px;border:0;border-radius:26px;background:var(--acc);color:#fff;font-weight:600}
 .rh{margin:26px 0 12px;font:800 24px "Saira Condensed",sans-serif}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;max-width:1100px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;max-width:1100px}
 .card{display:block;text-align:left;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 0 var(--line);transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
 .card img{display:block;width:100%;aspect-ratio:640/404;object-fit:cover;background:#bdbab4}
@@ -97,6 +97,7 @@ header small{color:#b3a78f}
 .dots{position:absolute;top:12px;right:14px;display:flex;gap:6px}
 .dots i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.35);transition:width .3s,background .3s}
 .dots i.on{width:22px;background:#ff7a45}
+.artw svg{display:block;margin:0 auto;width:min(100%,calc(min(52vh,470px)*1.584));height:auto}.stage .artbg{display:none}
 #show .jg{display:none}[data-look=jungle] #show .jg{display:inline}[data-look=jungle] #show .nj{display:none}
 #show .hm{display:none}[data-look=hitman] #show .hm{display:inline}[data-look=hitman] #show .ds,[data-look=hitman] #s_a-comp,[data-look=hitman] #s_a-mw{display:none}
 @media (prefers-reduced-motion:reduce){.bob{animation:none}.hitw.hit{animation-duration:1ms}#show,#show .mv{transition:none!important}}
@@ -104,8 +105,8 @@ header small{color:#b3a78f}
 <section class="wrap find" id="find">
   <h1>Find your next build</h1>
   <p class="sub">Search your gun to see every finished build, with every part priced.</p>
-  <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun model, like Glock 19X" value="Glock 19X" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
-  <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button><button type="button">AAP-01</button><button type="button">Hi-Capa</button><button type="button">M4</button></div>
+  <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun model, like Glock 19X or M4" value="" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
+  <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button><button type="button">M4</button><button type="button">AK-74</button><button type="button">MP5</button><button type="button">VSR-10</button><button type="button">Hi-Capa</button></div>
   <div class="stage" id="stage" data-look="jungle">
     <div class="bob"><div class="spinner" id="showWrap"></div><div class="fx" id="fx" aria-hidden="true"></div></div>
     <div class="cap"><div><small id="capGun">Featured build</small><b id="capName"></b></div><span id="capPrice"></span></div>
@@ -289,12 +290,17 @@ header small{color:#b3a78f}
         <text class="tag" data-key="light" data-ax="138" data-ay="214" x="138" y="252" text-anchor="middle"><tspan class="tn">Light</tspan><tspan class="tp" x="138" dy="26"></tspan></text></g></g>
       </g>
     </svg>
+    <div id="artBox" hidden></div>
     <p class="hint" id="hint">Tap the gun to take it apart</p>
     <div class="ctrl"><button id="explode" class="hint" type="button">Take it apart</button></div>
   </div>
 </section>
 
 <style>
+#artBox svg{display:block;width:100%;height:auto;cursor:pointer}
+.card .cart{display:block;background:#bdbab4}.card .cart svg{display:block;width:100%;height:auto}
+.pt{transform-box:view-box;transition:transform .35s cubic-bezier(.7,0,1,.55)}
+.ex #artBox .pt,.stage.off .pt{transform:translate(var(--dx),var(--dy)) rotate(var(--r,0deg));transition:transform 1s cubic-bezier(.16,1,.3,1)}
 .parts{background:var(--card);border-top:4px solid var(--ink);padding:26px 0 36px}
 .parts h2{font-size:clamp(30px,4vw,40px);margin-bottom:4px}
 .parts .sub{margin:0 0 18px}
@@ -327,14 +333,144 @@ footer p{max-width:75ch;margin:0 0 8px}
 </style>
 </div>
 <footer><div class="wrap">
-  <p><b>Prototype.</b> Prices were copied from each store's product page on Dec 19, 2026. A stock label says "checked" only where the page was read that day; the rest still need the live stock checker.</p>
-  <p>Once KitList joins store affiliate programs, some links may earn a small commission at no extra cost to you. It never changes the price you pay.</p>
+  <p><b>Prototype.</b> Glock 19X prices were copied from each store's product page on Dec 19, 2026. A stock label says "checked" only where the page was read that day. All other guns are sample builds with estimated prices.</p>
+  <p>Once Loadout Gallery joins store affiliate programs, some links may earn a small commission at no extra cost to you. It never changes the price you pay.</p>
   <p>Fit notes come from each store's compatibility listing. Before buying, check the part works with your exact gun version (for example, Gen 5 plates for the VFC 19X).</p>
 </div></footer>
 
 <script>
+/* Vector gun art for guns that do not have layered photos yet. Each part is a <g class="pt"> that slides out by --dx/--dy when the gun comes apart. */
+const ART=(()=>{let uid=0;
+const C={tan:"#b59a6e",de:"#a8895a",blk:"#2d2c2a",od:"#69704a",wood:"#8b5a30",gry:"#575b5e",mtl:"#232322",rail:"#1b1b1a",lens:"#3a5a7a",gold:"#b8913a"};
+const col=c=>C[c]||c;
+function svgOpen(id){return `<svg viewBox="0 0 640 404" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sh${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient><radialGradient id="bg${id}" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#d6d3cd"/><stop offset="1" stop-color="#8c8984"/></radialGradient></defs>`}
+function make(id){
+ const S=(d,c,extra="")=>`<path d="${d}" fill="${col(c)}" stroke="rgba(0,0,0,.5)" stroke-width="1.4" stroke-linejoin="round"/><path d="${d}" fill="url(#sh${id})"/>${extra}`;
+ const R=(x,y,w,h,c,r=2)=>S(`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`,c);
+ const L=(x1,y1,x2,y2,o=.35,w=1.4)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#000" stroke-opacity="${o}" stroke-width="${w}"/>`;
+ const teeth=(x,y,w)=>{let t="";for(let i=x+4;i<x+w-4;i+=9)t+=`<rect x="${i}" y="${y}" width="5" height="3" fill="#000" opacity=".45"/>`;return t};
+ const slots=(x,y,n,gap,w=14,h=6)=>{let t="";for(let i=0;i<n;i++)t+=`<rect x="${x+i*gap}" y="${y}" width="${w}" height="${h}" rx="3" fill="#000" opacity=".5"/>`;return t};
+ const P=(dx,dy,body,r=0)=>`<g class="pt" style="--dx:${dx}px;--dy:${dy}px;--r:${r}deg">${body}</g>`;
+ return {S,R,L,teeth,slots,P,id};
+}
+/* optics and add-ons shared by long guns; (x,y) is where the part sits on the top rail or under the handguard */
+function dot(h,x,y,c){return h.R(x,y-26,56,24,c,5)+`<rect x="${x+8}" y="${y-22}" width="6" height="16" fill="${C.lens}" opacity=".8"/>`+h.R(x+6,y-4,44,6,"mtl",1)}
+function holo(h,x,y,c){return h.S(`M${x} ${y}V${y-34}H${x+12}V${y-12}H${x+58}V${y-34}H${x+70}V${y}Z`,c)+`<rect x="${x+14}" y="${y-30}" width="42" height="17" fill="${C.lens}" opacity=".55"/>`}
+function scope(h,x,y,c,len=190){const m=y-30;return h.S(`M${x} ${m-14}L${x+34} ${m-9}H${x+len-44}L${x+len} ${m-16}V${m+16}L${x+len-44} ${m+9}H${x+34}L${x} ${m+14}Z`,c)+h.R(x+len/2-12,m-22,24,13,c,3)+h.R(x+40,y-12,22,12,"mtl",2)+h.R(x+len-70,y-12,22,12,"mtl",2)+`<ellipse cx="${x+3}" cy="${m}" rx="3" ry="12" fill="${C.lens}" opacity=".7"/>`}
+function light(h,x,y,c){return h.R(x,y,70,20,c,8)+`<rect x="${x}" y="${y+3}" width="6" height="14" rx="2" fill="#f4f1e6" opacity=".85"/>`+h.L(x+20,y+2,x+20,y+18,.4)}
+function sup(h,x,y,c,len=150,d=30){return h.R(x,y-d/2,len,d,c,6)+h.L(x+14,y-d/2+2,x+14,y+d/2-2)+h.L(x+len-14,y-d/2+2,x+len-14,y+d/2-2)}
+const TYPES={
+ rifle(h,o){const b=o.body,m=o.metal||"mtl",a=o.att||{};let s="";
+  s+=h.P(0,0,h.R(452,166,64,18,"mtl",3)+h.S("M500 150H596Q606 150 606 160V230Q606 236 600 236H560L512 196H500Z",o.stock||b)+h.L(520,160,596,160,.25));
+  s+=h.P(0,0,h.S("M292 190H452L446 214L430 230H410L398 214H300Z",b)+h.S("M418 212L452 212L484 300Q486 308 478 308H456Q450 308 448 300Z",o.grip||b)+`<path d="M352 214Q356 244 390 246H410" fill="none" stroke="${col(b)}" stroke-width="7"/>`+h.L(372,214,376,232,.6,3));
+  s+=h.P(0,0,h.R(282,142,178,50,m,4)+h.teeth(120,136,340)+h.R(120,134,340,9,"rail",1)+h.R(438,152,30,10,"mtl",2)+h.L(300,158,440,158,.25));
+  if(!a.sup)s+=h.P(-70,0,h.R(26,163,100,12,"mtl",2)+h.R(10,159,34,20,"mtl",3)+h.slots(16,165,2,12,6,8));
+  else s+=h.P(-90,-10,h.R(110,163,30,12,"mtl",2)+sup(h,10,169,a.sup,140,30));
+  s+=h.P(-30,-4,h.R(112,143,174,52,o.hg||b,5)+h.slots(128,158,6,24,14,7)+h.slots(128,175,6,24,14,7));
+  s+=h.P(40,36,h.S("M314 192H364L368 228Q374 290 348 340H300Q318 290 312 228Z",o.mag||b)+h.L(318,210,364,210,.3)+h.L(316,250,366,252,.25)+h.L(312,290,360,294,.25));
+  if(a.dot)s+=h.P(0,-70,a.dot==="scope"?scope(h,250,134,a.dotC||"blk",210):a.dot==="holo"?holo(h,320,134,a.dotC||"blk"):dot(h,330,134,a.dotC||"blk"));
+  if(a.light)s+=h.P(-40,46,light(h,150,196,a.light));
+  if(a.fg)s+=h.P(10,44,h.S("M206 194H232L236 252Q236 258 230 258H214Q208 258 208 252Z",a.fg));
+  if(a.peq)s+=h.P(-10,-60,h.R(150,112,74,22,a.peq,3)+h.slots(160,118,3,20,12,6));
+  return s},
+ ak(h,o){const b=o.body,a=o.att||{},w=o.wood||b;let s="";
+  s+=h.P(60,0,h.S("M450 158H468L604 176Q612 178 612 186V236Q612 242 604 242H592L470 196H450Z",o.stock||w)+h.L(520,186,600,200,.3));
+  s+=h.P(0,0,h.S("M418 198H446L470 284Q472 292 464 292H444Q438 292 436 284Z",o.grip||"mtl")+`<path d="M340 200Q346 234 380 236H408" fill="none" stroke="${C.mtl}" stroke-width="6"/>`);
+  s+=h.P(0,0,h.R(250,150,206,50,"mtl",3)+h.L(262,168,446,168,.25)+h.R(404,141,40,10,"mtl",2)+h.R(250,143,30,10,"mtl",2));
+  if(!a.sup)s+=h.P(-60,0,h.R(30,161,90,11,"mtl",2)+h.R(16,158,28,17,"mtl",3)+h.R(108,150,10,12,"mtl",1));
+  else s+=h.P(-90,-10,h.R(110,161,30,11,"mtl",2)+sup(h,8,166,a.sup,140,30));
+  s+=h.P(-20,-30,h.R(120,146,128,14,o.gt||w,6));
+  s+=h.P(-30,20,a.rail?h.R(118,158,134,44,a.rail,4)+h.slots(130,172,4,30,18,7)+h.R(118,152,134,7,"rail",1):h.S("M118 162H252V200H128Q118 200 118 190Z",w)+h.L(134,170,240,170,.25)+h.L(134,184,240,184,.25));
+  s+=h.P(40,24,h.S("M300 200H350L356 230Q366 286 400 336L352 356Q316 300 304 236Z",o.mag||"mtl")+h.L(312,240,358,236,.3)+h.L(326,290,372,280,.3));
+  if(a.dot)s+=h.P(0,-70,a.dot==="scope"?scope(h,250,142,a.dotC||"blk",190):dot(h,320,142,a.dotC||"blk"));
+  if(a.light)s+=h.P(-40,46,light(h,140,202,a.light));
+  return s},
+ smg(h,o){const b=o.body,a=o.att||{};let s="";
+  s+=h.P(60,0,o.fixed?h.S("M440 156H452L586 168Q594 170 594 178V226Q594 232 586 232H570L456 196H440Z",o.stock||b):h.R(430,160,120,8,"mtl",3)+h.R(430,184,120,8,"mtl",3)+h.R(546,150,22,70,o.stock||"blk",6));
+  s+=h.P(0,0,h.S("M352 192H440L430 214H418L446 296Q448 304 440 304H418Q412 304 410 296L384 214H360Z",o.grip||b)+`<path d="M356 212Q360 236 392 236" fill="none" stroke="${col(b)}" stroke-width="6"/>`);
+  s+=h.P(0,0,h.R(200,148,240,44,"mtl",14)+h.R(232,138,40,12,"mtl",2)+h.R(404,136,26,14,"mtl",2)+h.L(214,162,430,162,.25));
+  if(!a.sup)s+=h.P(-60,0,h.R(64,160,80,12,"mtl",2)+h.R(52,156,24,20,"mtl",3));
+  else s+=h.P(-80,-10,sup(h,30,166,a.sup,150,32));
+  s+=h.P(-20,30,a.rail?h.R(120,148,96,48,a.rail,4)+h.slots(132,164,3,28,16,7)+h.R(120,142,96,7,"rail",1):h.S("M124 156H214V196H134Q124 196 124 186Z",o.hg||b));
+  s+=h.P(40,30,h.S("M290 190H326L330 220Q344 270 370 318L338 330Q308 276 294 224Z",o.mag||"mtl")+h.L(298,232,334,228,.3)+h.L(314,276,350,268,.3));
+  if(a.dot)s+=h.P(0,-70,a.dot==="holo"?holo(h,290,140,a.dotC||"blk"):dot(h,300,138,a.dotC||"blk"));
+  if(a.light)s+=h.P(-30,46,light(h,136,196,a.light));
+  return s},
+ sniper(h,o){const b=o.body,a=o.att||{};let s="";
+  s+=h.P(0,0,h.S("M180 168H430L470 162L600 172Q610 174 610 184V238Q610 246 600 246H560Q540 246 520 230L470 206L452 268Q450 276 442 276H418Q410 276 412 268L428 206H250Q236 206 226 200L180 188Z",b)+`<path d="M486 210Q504 230 526 226" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2"/>`+h.L(200,178,420,178,.22));
+  s+=h.P(0,0,h.R(330,150,130,22,"mtl",4)+h.S("M436 150L452 132Q458 126 464 132L462 150Z","mtl"));
+  if(!a.sup)s+=h.P(-60,0,h.R(14,158,180,11,"mtl",3)+h.R(10,155,14,17,"mtl",2));
+  else s+=h.P(-80,-10,h.R(150,158,44,11,"mtl",2)+sup(h,10,163,a.sup,150,30));
+  s+=h.P(0,-70,scope(h,276,150,a.scopeC||"blk",200));
+  s+=h.P(0,50,h.R(372,206,40,26,"mtl",3));
+  if(a.bipod)s+=h.P(-20,50,`<path d="M212 200L176 268M222 200L238 270" stroke="${C.mtl}" stroke-width="7" stroke-linecap="round"/>`+h.R(204,192,28,12,"mtl",3));
+  if(a.ghillie)s+=h.P(0,0,(()=>{let t="";for(let i=0;i<34;i++){const x=200+((i*53)%400),y=170+((i*29)%60);t+=`<path d="M${x} ${y}q${8+(i%5)} ${-10-(i%7)} ${16+(i%4)} ${-2}" stroke="${i%3?"#5d6a3e":"#7a6a45"}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>`}return t})());
+  return s},
+ shotgun(h,o){const b=o.body,a=o.att||{};let s="";
+  s+=h.P(60,0,h.S("M430 160H450L600 178Q608 180 608 188V234Q608 240 600 240H586L452 200H430Z",o.stock||b)+h.R(596,178,14,62,"blk",4));
+  s+=h.P(0,0,h.R(330,150,110,50,"mtl",5)+`<path d="M366 200Q368 228 398 230H414" fill="none" stroke="${C.mtl}" stroke-width="6"/>`+h.L(340,170,430,170,.25));
+  s+=h.P(-60,0,h.R(20,150,320,14,"mtl",4)+h.R(30,168,290,14,"mtl",4)+h.R(20,146,10,8,"gold",1));
+  s+=h.P(-40,50,h.R(170,164,120,26,o.pump||b,6)+h.slots(182,172,7,15,8,10));
+  if(a.dot)s+=h.P(0,-70,dot(h,360,150,a.dotC||"blk"));
+  if(a.shells)s+=h.P(0,70,h.R(470,196,70,26,"blk",4)+(()=>{let t="";for(let i=0;i<5;i++)t+=`<rect x="${476+i*13}" y="200" width="9" height="18" rx="2" fill="#a3271c"/><rect x="${476+i*13}" y="214" width="9" height="4" fill="${C.gold}"/>`;return t})());
+  if(a.light)s+=h.P(-40,70,light(h,190,192,a.light));
+  return s},
+ pistol(h,o){const b=o.body,sl=o.slide||b,a=o.att||{};let s="";
+  s+=h.P(0,0,`<path fill-rule="evenodd" d="M206 176H470L474 204L458 214L494 336Q496 348 484 348H422Q412 348 410 338L382 238H352Q348 262 318 264H292Q266 262 262 238V214L206 206Z M282 214Q282 246 306 246H330Q346 246 350 222L352 214Z" fill="${C[b]||b}" stroke="rgba(0,0,0,.5)" stroke-width="1.4" stroke-linejoin="round"/><path fill-rule="evenodd" d="M206 176H470L474 204L458 214L494 336Q496 348 484 348H422Q412 348 410 338L382 238H352Q348 262 318 264H292Q266 262 262 238V214L206 206Z M282 214Q282 246 306 246H330Q346 246 350 222L352 214Z" fill="url(#sh${h.id})"/>`+`<path d="M330 216Q322 228 326 242" stroke="#1d1d1c" stroke-width="5" fill="none" stroke-linecap="round"/>`+h.L(420,262,476,334,.18,8));
+  s+=h.P(90,24,h.S("M414 330H486L490 362Q490 368 484 368H420Q414 368 414 362Z",o.mag||"blk"));
+  if(a.comp)s+=h.P(-70,-10,h.R(150,126,62,48,a.comp,4)+h.slots(160,132,2,20,10,14));
+  if(a.sup)s+=h.P(-80,-20,sup(h,30,152,a.sup,150,40));
+  s+=h.P(-30,-90,h.R(200,122,286,56,sl,5)+h.slots(420,132,5,11,5,34)+h.L(214,166,476,166,.25)+(o.cuts?h.slots(250,136,4,32,20,8):""));
+  if(a.dot)s+=h.P(20,-60,dot(h,340,124,a.dotC||"blk"));
+  if(a.light)s+=h.P(-50,60,light(h,214,184,a.light));
+  return s}
+};
+function render(type,o){const id=++uid,h=make(id);return svgOpen(id)+`<rect x="-10" y="-10" width="660" height="430" fill="url(#bg${id})" class="artbg"/><ellipse cx="320" cy="372" rx="250" ry="10" fill="#000" opacity=".2"/><g class="artgun">`+TYPES[type](h,o)+`</g></svg>`}
+return {render}})();
+</script>
+<script>
 {
-const S={raid:{n:"EMG Sun Optics Raid Pistol Dot",s:"Evike",p:159.99,u:"https://www.evike.com/products/26237/",st:"in",f:"RMR footprint, fits the plate"},
+const S={m4gun:{n:"Specna Arms EDGE M4 AEG (SA-E03)",s:"Airsoft Station",p:289.99,u:"https://www.google.com/search?q=site%3Aairsoftstation.com+Specna+Arms+EDGE+M4+AEG+%28SA-E03%29",st:"na",f:"The base gun. Electric, takes standard M4 parts"},
+holo:{n:"552-style holographic sight",s:"Evike",p:59.99,u:"https://www.google.com/search?q=site%3Aevike.com+552-style+holographic+sight",st:"na",f:"20mm rail mount, sits on the flat top"},
+t1:{n:"T1-style micro red dot with riser",s:"Airsoft Megastore",p:44.99,u:"https://www.google.com/search?q=site%3Aairsoftmegastore.com+T1-style+micro+red+dot+with+riser",st:"na",f:"20mm rail, riser lines it up with the irons"},
+lt:{n:"M600-style weapon light",s:"Evike",p:49.99,u:"https://www.google.com/search?q=site%3Aevike.com+M600-style+weapon+light",st:"na",f:"Rail mount, clamps to any 20mm rail"},
+afg:{n:"Angled foregrip",s:"Airsoft GI",p:14.99,u:"https://www.google.com/search?q=site%3Aairsoftgi.com+Angled+foregrip",st:"na",f:"Slides onto the bottom rail"},
+m4mag:{n:"M4 mid-cap mags, 5 pack",s:"Airsoft Station",p:44.99,u:"https://www.google.com/search?q=site%3Aairsoftstation.com+M4+mid-cap+mags%2C+5+pack",st:"na",f:"Standard M4 AEG mags"},
+li11:{n:"11.1v LiPo battery",s:"Airsoft GI",p:29.99,u:"https://www.google.com/search?q=site%3Aairsoftgi.com+11.1v+LiPo+battery",st:"na",f:"Fits the stock tube, Deans plug"},
+peq:{n:"PEQ-15 style battery box",s:"Evike",p:34.99,u:"https://www.google.com/search?q=site%3Aevike.com+PEQ-15+style+battery+box",st:"na",f:"Top rail, holds a stick battery"},
+m4sup:{n:"14mm CCW mock suppressor",s:"Airsoft Megastore",p:29.99,u:"https://www.google.com/search?q=site%3Aairsoftmegastore.com+14mm+CCW+mock+suppressor",st:"na",f:"Threads onto the 14mm negative barrel"},
+scope:{n:"3-9x40 rifle scope with rings",s:"Airsoft GI",p:64.99,u:"https://www.google.com/search?q=site%3Aairsoftgi.com+3-9x40+rifle+scope+with+rings",st:"na",f:"20mm rings included"},
+akgun:{n:"LCT AK-74 AEG",s:"Evike",p:419.99,u:"https://www.google.com/search?q=site%3Aevike.com+LCT+AK-74+AEG",st:"na",f:"The base gun. Steel and real wood"},
+akmag:{n:"AK-74 mid-cap mags, 5 pack",s:"Airsoft Station",p:49.99,u:"https://www.google.com/search?q=site%3Aairsoftstation.com+AK-74+mid-cap+mags%2C+5+pack",st:"na",f:"Standard AK AEG mags"},
+sling:{n:"2-point sling",s:"Airsoft GI",p:16.99,u:"https://www.google.com/search?q=site%3Aairsoftgi.com+2-point+sling",st:"na",f:"Clips to the front and rear sling points"},
+b10:{n:"B-10 style AK rail handguard",s:"RedWolf",p:69.99,u:"https://www.google.com/search?q=site%3Aredwolfairsoft.com+B-10+style+AK+rail+handguard",st:"na",f:"Swaps the lower handguard, adds rails"},
+li74:{n:"7.4v LiPo stick battery",s:"Airsoft Megastore",p:24.99,u:"https://www.google.com/search?q=site%3Aairsoftmegastore.com+7.4v+LiPo+stick+battery",st:"na",f:"Fits under the dust cover"},
+mp5gun:{n:"CYMA MP5 AEG",s:"Airsoft Megastore",p:169.99,u:"https://www.google.com/search?q=site%3Aairsoftmegastore.com+CYMA+MP5+AEG",st:"na",f:"The base gun. Electric, full metal"},
+mp5rail:{n:"MP5 tri-rail handguard",s:"Evike",p:34.99,u:"https://www.google.com/search?q=site%3Aevike.com+MP5+tri-rail+handguard",st:"na",f:"Replaces the stock handguard"},
+mp5mag:{n:"MP5 mid-cap mags, 3 pack",s:"Airsoft Station",p:32.99,u:"https://www.google.com/search?q=site%3Aairsoftstation.com+MP5+mid-cap+mags%2C+3+pack",st:"na",f:"Standard MP5 AEG mags"},
+mp5sup:{n:"MP5 mock suppressor",s:"Airsoft GI",p:39.99,u:"https://www.google.com/search?q=site%3Aairsoftgi.com+MP5+mock+suppressor",st:"na",f:"Slides over the 3-lug barrel"},
+vsrgun:{n:"Tokyo Marui VSR-10 Pro Sniper",s:"Airsoft GI",p:349.99,u:"https://www.google.com/search?q=site%3Aairsoftgi.com+Tokyo+Marui+VSR-10+Pro+Sniper",st:"na",f:"The base gun. Spring bolt action"},
+vsrmag:{n:"VSR-10 spare mags, 2 pack",s:"Evike",p:29.99,u:"https://www.google.com/search?q=site%3Aevike.com+VSR-10+spare+mags%2C+2+pack",st:"na",f:"Standard VSR-10 mags"},
+bipod:{n:"Bolt-action rifle bipod",s:"Airsoft Station",p:29.99,u:"https://www.google.com/search?q=site%3Aairsoftstation.com+Bolt-action+rifle+bipod",st:"na",f:"Mounts to the front sling stud"},
+gwrap:{n:"Ghillie rifle wrap",s:"Airsoft Megastore",p:24.99,u:"https://www.google.com/search?q=site%3Aairsoftmegastore.com+Ghillie+rifle+wrap",st:"na",f:"Wraps the stock and barrel"},
+spring:{n:"M150 upgrade spring",s:"RedWolf",p:19.99,u:"https://www.google.com/search?q=site%3Aredwolfairsoft.com+M150+upgrade+spring",st:"na",f:"Drop-in for the VSR-10 cylinder"},
+bsup:{n:"Bolt-action mock suppressor",s:"Airsoft GI",p:34.99,u:"https://www.google.com/search?q=site%3Aairsoftgi.com+Bolt-action+mock+suppressor",st:"na",f:"14mm CCW thread adapter included"},
+shotgun:{n:"Golden Eagle M870 gas shotgun",s:"Evike",p:189.99,u:"https://www.google.com/search?q=site%3Aevike.com+Golden+Eagle+M870+gas+shotgun",st:"na",f:"The base gun. Gas, 3 or 6 shot shells"},
+shells:{n:"M870 shells, 6 pack",s:"Airsoft Station",p:39.99,u:"https://www.google.com/search?q=site%3Aairsoftstation.com+M870+shells%2C+6+pack",st:"na",f:"Fits Golden Eagle M870 shotguns"},
+card:{n:"Shotgun shell card",s:"Airsoft GI",p:12.99,u:"https://www.google.com/search?q=site%3Aairsoftgi.com+Shotgun+shell+card",st:"na",f:"Velcro holder for 5 shells"},
+hcgun:{n:"Tokyo Marui Hi-Capa 5.1",s:"Airsoft GI",p:199.99,u:"https://www.google.com/search?q=site%3Aairsoftgi.com+Tokyo+Marui+Hi-Capa+5.1",st:"na",f:"The base gun. Gas blowback"},
+hccomp:{n:"Hi-Capa race comp",s:"RedWolf",p:29.99,u:"https://www.google.com/search?q=site%3Aredwolfairsoft.com+Hi-Capa+race+comp",st:"na",f:"Fits the stock 5.1 outer barrel"},
+hcdot:{n:"Pistol red dot with frame mount",s:"Airsoft Megastore",p:69.99,u:"https://www.google.com/search?q=site%3Aairsoftmegastore.com+Pistol+red+dot+with+frame+mount",st:"na",f:"Bolts to the Hi-Capa frame"},
+hcmag:{n:"Hi-Capa extended mag",s:"Evike",p:59.99,u:"https://www.google.com/search?q=site%3Aevike.com+Hi-Capa+extended+mag",st:"na",f:"Fits any TM-spec Hi-Capa"},
+gas:{n:"Green gas, 1 can",s:"Airsoft Station",p:17.99,u:"https://www.google.com/search?q=site%3Aairsoftstation.com+Green+gas%2C+1+can",st:"na",f:"For all gas pistols"},
+hcbar:{n:"Hi-Capa threaded outer barrel",s:"RedWolf",p:39.99,u:"https://www.google.com/search?q=site%3Aredwolfairsoft.com+Hi-Capa+threaded+outer+barrel",st:"na",f:"14mm CCW threads for a suppressor"},
+psup:{n:"Pistol mock suppressor",s:"Airsoft GI",p:24.99,u:"https://www.google.com/search?q=site%3Aairsoftgi.com+Pistol+mock+suppressor",st:"na",f:"14mm CCW thread"},
+plt:{n:"Compact pistol light",s:"Evike",p:39.99,u:"https://www.google.com/search?q=site%3Aevike.com+Compact+pistol+light",st:"na",f:"Clips to the accessory rail"},
+aapgun:{n:"Action Army AAP-01",s:"Evike",p:129.99,u:"https://www.google.com/search?q=site%3Aevike.com+Action+Army+AAP-01",st:"na",f:"The base gun. Gas blowback, semi and full auto"},
+aapcomp:{n:"AAP-01 comp",s:"Airsoft Station",p:24.99,u:"https://www.google.com/search?q=site%3Aairsoftstation.com+AAP-01+comp",st:"na",f:"Threads onto the stock barrel"},
+aapdot:{n:"Pistol red dot with AAP-01 mount",s:"Airsoft Megastore",p:49.99,u:"https://www.google.com/search?q=site%3Aairsoftmegastore.com+Pistol+red+dot+with+AAP-01+mount",st:"na",f:"Rail mount for the AAP-01"},
+aapmag:{n:"AAP-01 spare mag",s:"Evike",p:34.99,u:"https://www.google.com/search?q=site%3Aevike.com+AAP-01+spare+mag",st:"na",f:"Fits the AAP-01 and Glock-style mags"},
+raid:{n:"EMG Sun Optics Raid Pistol Dot",s:"Evike",p:159.99,u:"https://www.evike.com/products/26237/",st:"in",f:"RMR footprint, fits the plate"},
 mini:{n:"EMG Miniature Red Dot Reflex Sight",s:"Evike",p:65,u:"https://evike.com/products/103139",st:"out",f:"RMR footprint, fits the plate"},
 arc9:{n:"RGW ARC9 threaded barrel + Sparc comp (black)",s:"RedWolf",p:49.99,u:"https://www.redwolfairsoft.com/rgw-arc9-threaded-barrel-with-sparc-v2-g5-compensator-for-vfc-glock-45-19x-gbb-pistol-bk.html",st:"out",f:"Listed for VFC Glock 45 / 19X. Barrel and comp in one"},
 killer:{n:"Pro Arms Killer-style threaded barrel + comp (black)",s:"RedWolf",p:65.99,u:"https://www.redwolfairsoft.com/pro-arms-killer-style-threaded-outer-barrel-w-compensator-for-vfc-g19x-g19-gen4-g45-bk-14mm-ccw.html",st:"na",f:"Listed for VFC G19X. Drop-in, comp comes off without tools"},
@@ -365,7 +501,13 @@ const GUNS=[{id:"g19x",n:"VFC Glock 19X",note:"Elite Force / Umarex licensed, ma
  {n:"Hitman",look:"hitman",d:"Blacked out and suppressed: threaded barrel, mock suppressor, black light, red dot and a long black extended mag.",slots:[
   ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"comp"],["Suppressor",["acsup","mbsup"],"sup"],["Light",["sotacbk","sotac"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["raid","mini"],"dot"],["Holster",["holsterbk","holster"]],["Extended mag",["extmag"],"xmag"]]},
 ]},
- {id:"aap",n:"AAP-01",soon:1},{id:"hc",n:"Hi-Capa",soon:1},{id:"m4",n:"M4 AEG",soon:1}];
+ {id:"m4",n:"Specna Arms EDGE M4",art:1,type:"rifle",note:"Electric AEG. Sample builds: prices are estimates and stock hasn't been checked yet.",builds:[{n:"Recon",art:{"body": "tan", "grip": "blk", "att": {"dot": "holo", "light": "blk", "fg": "blk"}},d:"Tan furniture with a holo sight, weapon light and angled grip.",slots:[["Gun", ["m4gun"]], ["Optic", ["holo", "t1"]], ["Light", ["lt"]], ["Foregrip", ["afg"]], ["Mags", ["m4mag"]], ["Battery", ["li11"]]]},{n:"Night Raid",art:{"body": "blk", "att": {"dot": "dot", "sup": "blk", "peq": "tan", "light": "blk"}},d:"All black and suppressed, with a micro dot and a PEQ box.",slots:[["Gun", ["m4gun"]], ["Red dot", ["t1", "holo"]], ["Suppressor", ["m4sup"]], ["PEQ box", ["peq"]], ["Light", ["lt"]], ["Mags", ["m4mag"]], ["Battery", ["li11"]]]},{n:"DMR",art:{"body": "od", "hg": "od", "att": {"dot": "scope", "fg": "blk"}},d:"OD green marksman setup with a 3-9x scope.",slots:[["Gun", ["m4gun"]], ["Scope", ["scope"]], ["Foregrip", ["afg"]], ["Mags", ["m4mag"]], ["Battery", ["li11"]]]}]},
+ {id:"ak",n:"LCT AK-74",art:1,type:"ak",note:"Electric AEG, steel and wood. Sample builds: prices are estimates and stock hasn't been checked yet.",builds:[{n:"Classic",art:{"body": "mtl", "wood": "wood"},d:"Stock wood furniture, the way it comes.",slots:[["Gun", ["akgun"]], ["Mags", ["akmag"]], ["Sling", ["sling"]], ["Battery", ["li74"]]]},{n:"Modern",art:{"body": "mtl", "wood": "blk", "att": {"rail": "blk", "dot": "dot", "light": "blk"}},d:"Blacked out with a rail handguard, red dot and light.",slots:[["Gun", ["akgun"]], ["Rail", ["b10"]], ["Red dot", ["t1"]], ["Light", ["lt"]], ["Mags", ["akmag"]], ["Battery", ["li74"]]]}]},
+ {id:"mp5",n:"CYMA MP5",art:1,type:"smg",note:"Electric AEG. Sample builds: prices are estimates and stock hasn't been checked yet.",builds:[{n:"SWAT",art:{"body": "blk", "fixed": 1, "att": {"rail": "blk", "light": "blk", "dot": "holo"}},d:"Fixed stock, tri-rail, holo sight and light.",slots:[["Gun", ["mp5gun"]], ["Handguard", ["mp5rail"]], ["Optic", ["holo"]], ["Light", ["lt"]], ["Mags", ["mp5mag"]], ["Battery", ["li74"]]]},{n:"Suppressed",art:{"body": "blk", "att": {"sup": "blk", "dot": "dot"}},d:"Collapsing stock with a full-length suppressor.",slots:[["Gun", ["mp5gun"]], ["Suppressor", ["mp5sup"]], ["Red dot", ["t1"]], ["Mags", ["mp5mag"]], ["Battery", ["li74"]]]}]},
+ {id:"vsr",n:"Tokyo Marui VSR-10",art:1,type:"sniper",note:"Spring bolt-action sniper. Sample builds: prices are estimates and stock hasn't been checked yet.",builds:[{n:"Ghillie",art:{"body": "od", "att": {"bipod": 1, "ghillie": 1}},d:"OD green with a bipod and ghillie wrap.",slots:[["Gun", ["vsrgun"]], ["Scope", ["scope"]], ["Bipod", ["bipod"]], ["Ghillie", ["gwrap"]], ["Spring", ["spring"]], ["Mags", ["vsrmag"]]]},{n:"Urban",art:{"body": "blk", "att": {"sup": "blk", "bipod": 1}},d:"Black, suppressed and on a bipod.",slots:[["Gun", ["vsrgun"]], ["Scope", ["scope"]], ["Suppressor", ["bsup"]], ["Bipod", ["bipod"]], ["Mags", ["vsrmag"]]]}]},
+ {id:"m870",n:"Golden Eagle M870",art:1,type:"shotgun",note:"Gas pump shotgun. Sample builds: prices are estimates and stock hasn't been checked yet.",builds:[{n:"Breacher",art:{"body": "blk", "pump": "od", "att": {"shells": 1, "light": "blk"}},d:"Black with an OD pump, light and spare shells.",slots:[["Gun", ["shotgun"]], ["Shells", ["shells"]], ["Shell card", ["card"]], ["Light", ["lt"]], ["Gas", ["gas"]]]},{n:"Desert",art:{"body": "tan", "pump": "tan", "att": {"dot": 1, "shells": 1}},d:"Tan with a red dot and spare shells.",slots:[["Gun", ["shotgun"]], ["Red dot", ["t1"]], ["Shells", ["shells"]], ["Shell card", ["card"]], ["Gas", ["gas"]]]}]},
+ {id:"hicapa",n:"Tokyo Marui Hi-Capa 5.1",art:1,type:"pistol",note:"Gas blowback pistol. Sample builds: prices are estimates and stock hasn't been checked yet.",builds:[{n:"Race Gun",art:{"body": "blk", "slide": "gry", "cuts": 1, "att": {"comp": "gold", "dot": 1}},d:"Speed-shooting setup with a gold comp and frame-mounted dot.",slots:[["Gun", ["hcgun"]], ["Comp", ["hccomp"]], ["Red dot", ["hcdot"]], ["Mag", ["hcmag"]], ["Gas", ["gas"]]]},{n:"Desert Ops",art:{"body": "tan", "slide": "tan", "att": {"sup": "blk", "light": "blk"}},d:"Tan, suppressed, with a weapon light.",slots:[["Gun", ["hcgun"]], ["Barrel", ["hcbar"]], ["Suppressor", ["psup"]], ["Light", ["plt"]], ["Gas", ["gas"]]]}]},
+ {id:"aap",n:"Action Army AAP-01",art:1,type:"pistol",note:"Gas blowback, semi and full auto. Sample builds: prices are estimates and stock hasn't been checked yet.",builds:[{n:"Stealth",art:{"body": "blk", "slide": "blk", "att": {"comp": "blk", "dot": 1, "light": "blk"}},d:"Black comp, red dot and light.",slots:[["Gun", ["aapgun"]], ["Comp", ["aapcomp"]], ["Red dot", ["aapdot"]], ["Light", ["plt"]], ["Mag", ["aapmag"]], ["Gas", ["gas"]]]},{n:"Sand",art:{"body": "tan", "slide": "tan", "cuts": 1, "att": {"comp": "tan"}},d:"All tan with a matching comp.",slots:[["Gun", ["aapgun"]], ["Comp", ["aapcomp"]], ["Mag", ["aapmag"]], ["Gas", ["gas"]]]}]}];
 
 const $p=o=>(o.from?"from $":"$")+o.p.toFixed(2);
 const ST={in:"In stock · checked Dec 19",out:"Sold out online · checked Dec 19",na:"Stock not checked yet"};
@@ -388,7 +530,8 @@ function draw(){
  $("total").textContent="$"+tot.toFixed(2)+(anyFrom?"+":"");
  $("count").textContent=`${b.slots.length} parts · ${new Set(b.slots.map((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].s)).size} stores`;
  ["dot","light","mw"].forEach(id=>{const g=$("a-"+id);g.classList.toggle("hide",!grp[id]);g.querySelector(".tp").textContent=grp[id]?"$"+grp[id].toFixed(2):""});
- const look=b.look||"desert";pic.dataset.look=look;V=VB[look];photo.setAttribute("viewBox",(ex?V.B:V.A).join(" "));
+ const isArt=!!g.art;photo.style.display=isArt?"none":"";$("artBox").hidden=!isArt;if(isArt)$("artBox").innerHTML=ART.render(g.type,b.art);
+ const look=isArt?"desert":(b.look||"desert");pic.dataset.look=look;V=VB[look];photo.setAttribute("viewBox",(ex?V.B:V.A).join(" "));
  $("t-fin").style.display=grp.fin?"":"none";if($("t-fin").previousElementSibling?.classList.contains("lbl"))$("t-fin").previousElementSibling.style.display=grp.fin?"":"none";
  $("t-fin").querySelector(".tp").textContent=grp.fin?"from $"+grp.fin.toFixed(2):"";
  $("t-gun").querySelector(".tp").textContent=grp.gun?"$"+grp.gun.toFixed(2):"";
@@ -403,7 +546,8 @@ function draw(){
 const pic=$("pic"),photo=$("photo"),VB={desert:{A:[0,0,640,404],B:[-72,-104,822,604]},hitman:{A:[-150,-40,790,500],B:[-236,-150,930,700]}};VB.jungle=VB.desert;let V=VB.desert;let ex=false,raf;
 function zoom(to){cancelAnimationFrame(raf);const from=photo.getAttribute("viewBox").split(" ").map(Number),t0=performance.now(),D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1100;
  const step=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?4*k**3:1-(-2*k+2)**3/2;photo.setAttribute("viewBox",from.map((v,i)=>v+(to[i]-v)*e).join(" "));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
-let zt;window.kitToggle=()=>{ex=!ex;pic.classList.toggle("ex",ex);pic.classList.toggle("as",!ex);$("explode").textContent=ex?"Put it back together":"Take it apart";clearTimeout(zt);if(ex)zoom(V.B);else zt=setTimeout(()=>zoom(V.A),1500)};
+let zt;window.kitToggle=()=>{ex=!ex;pic.classList.toggle("ex",ex);pic.classList.toggle("as",!ex);$("explode").textContent=ex?"Put it back together":"Take it apart";clearTimeout(zt);if(photo.style.display==="none")return;if(ex)zoom(V.B);else zt=setTimeout(()=>zoom(V.A),1500)};
+$("artBox").addEventListener("click",()=>window.kitToggle());
 photo.addEventListener("click",e=>{const tg=e.target.closest(".tag");
  if(ex&&tg){const t=tg.matches("text")?tg:tg.nextElementSibling,k=t?.dataset.key,row=k&&document.querySelector(`#list .row[data-key="${k}"]`);
   if(row){row.scrollIntoView({behavior:"smooth",block:"center"});row.classList.remove("flash");void row.offsetWidth;row.classList.add("flash");return}}
@@ -434,7 +578,7 @@ const totalOf=(g,bi)=>g.builds[bi].slots.reduce((a,s,i)=>a+S[pickOf(bi,s,i)].p,0
 const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,"");
 function results(){const q=norm($("q").value),hits=GUNS.filter(g=>!q||norm(g.n).includes(q)||q.includes(norm(g.n).replace("vfc","")));
  const live=hits.filter(g=>!g.soon),soon=hits.filter(g=>g.soon);
- $("results").innerHTML=(live.map(g=>`<h2 class="rh">${g.n} · ${g.builds.length} builds</h2><div class="grid">${g.builds.map((b,i)=>`<button class="card" data-open="${g.id}:${i}"><img src="thumb_${b.look}.webp" alt="${b.n} build of the ${g.n}"><div><b>${b.n}</b><span>$${totalOf(g,i).toFixed(0)}${g.builds[i].slots.some((s,j)=>S[pickOf(i,s,j)].from)?"+":""}</span></div><small>${b.slots.length} parts · tap to take it apart</small></button>`).join("")}</div>`).join(""))
+ $("results").innerHTML=(live.map(g=>`<h2 class="rh">${g.n} · ${g.builds.length} builds</h2><div class="grid">${g.builds.map((b,i)=>`<button class="card" data-open="${g.id}:${i}">${g.art?`<i class="cart" role="img" aria-label="${b.n} build of the ${g.n}">${ART.render(g.type,b.art)}</i>`:`<img src="thumb_${b.look}.webp" alt="${b.n} build of the ${g.n}">`}<div><b>${b.n}</b><span>$${totalOf(g,i).toFixed(0)}${g.builds[i].slots.some((s,j)=>S[pickOf(i,s,j)].from)?"+":""}</span></div><small>${b.slots.length} parts · tap to take it apart</small></button>`).join("")}</div>`).join(""))
   +(soon.length?`<h2 class="rh">Coming soon</h2><div class="grid">${soon.map(g=>`<div class="soon">${g.n} builds are on the way.</div>`).join("")}</div>`:"")
   +(!hits.length?`<p class="sub">No builds for that gun yet. Try “Glock 19X”.</p>`:"")}
 function reset(){if(ex){ex=false;pic.classList.remove("ex","as");$("explode").textContent="Take it apart";clearTimeout(zt)}}
@@ -547,7 +691,7 @@ $("saveF").addEventListener("submit",async e=>{e.preventDefault();const m=$("sav
 <script>
 {
 /* Homepage showcase. To add another gun later, give it a build with its own layered art and add {g:"gunId",b:buildIndex} here. */
-const SHOWCASE=[{g:"g19x",b:1},{g:"g19x",b:0},{g:"g19x",b:2}];
+const SHOWCASE=[{g:"g19x",b:1},{g:"m4",b:0},{g:"ak",b:1},{g:"g19x",b:0},{g:"vsr",b:0},{g:"mp5",b:0},{g:"g19x",b:2},{g:"hicapa",b:0},{g:"m870",b:0}];
 /* viewBox shows the gun taken apart; "zoom" frames the assembled gun inside it */
 const VB={desert:{B:[-150,-125,940,535],zoom:"translateY(-7.3%) scale(1.24)"},hitman:{B:[-260,-170,1010,600],zoom:"translateY(-8.8%) scale(1.22)"}};VB.jungle=VB.desert;
 const $=i=>document.getElementById(i),stage=$("stage"),wrap=$("showWrap"),fx=$("fx");
@@ -557,14 +701,14 @@ svg.querySelectorAll('rect[fill="url(#spot)"],rect[fill="url(#grid)"]').forEach(
 svg.querySelectorAll("[filter]").forEach(e=>e.removeAttribute("filter"));
 svg.querySelectorAll("[id]").forEach(e=>e.id="s_"+e.id);
 svg.querySelectorAll("[fill]").forEach(e=>{const v=e.getAttribute("fill");if(v.startsWith("url(#"))e.setAttribute("fill",v.replace("url(#","url(#s_"))});
-const hitw=document.createElement("div");hitw.className="hitw";hitw.appendChild(svg);wrap.appendChild(hitw);
+const hitw=document.createElement("div");hitw.className="hitw";hitw.appendChild(svg);const artW=document.createElement("div");artW.className="artw";hitw.appendChild(artW);wrap.appendChild(hitw);
 const dots=$("sdots");dots.innerHTML=SHOWCASE.map(()=>"<i></i>").join("");
 const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
 let i=0,cur=SHOWCASE[0];
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function idle(){while(document.hidden||$("find").hidden)await wait(400)}
-function setStage(item){const K=window.KL,g=K.GUNS.find(x=>x.id===item.g),b=g.builds[item.b],look=b.look||"desert",v=VB[look];cur=item;
- stage.dataset.look=look;stage.classList.remove("off");
+function setStage(item){const K=window.KL,g=K.GUNS.find(x=>x.id===item.g),b=g.builds[item.b],look=b.look||"desert",v=VB[VB[look]?look:"desert"];cur=item;
+ stage.dataset.look=look;stage.classList.remove("off");svg.style.display=g.art?"none":"";artW.innerHTML=g.art?ART.render(g.type,b.art):"";
  const keys=new Set(b.slots.map(x=>x[2]).filter(Boolean));
  ["dot","light","mw"].forEach(k=>svg.querySelector("#s_a-"+k)?.classList.toggle("hide",!keys.has(k)));
  svg.setAttribute("viewBox",v.B.join(" "));svg.style.setProperty("--ar",(v.B[2]/v.B[3]).toFixed(3));svg.style.setProperty("--zin",v.zoom);
