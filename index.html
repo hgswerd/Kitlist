@@ -19,6 +19,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 </style>
 </head>
 <body>
+<script>if(!(window.claude&&window.claude.use))document.documentElement.classList.add("web")</script>
 
 <style>
 header{background:#1d1a15;color:#efe6d2}
@@ -34,7 +35,7 @@ header small{color:#b3a78f}
 .guns button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .guns button:disabled{opacity:.5;cursor:default}
 </style>
-<header><div class="wrap"><a class="logo" href="#">Loadout<b>Gallery</b></a><nav class="topnav" aria-label="Main"><a href="#" aria-current="page">Builds</a><a href="#arsenal">My Arsenal</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="#">Loadout<b>Gallery</b></a><nav class="topnav" aria-label="Main"><a href="#" aria-current="page">Builds</a><a href="#partners">For stores</a><a href="#arsenal" class="conly">My Arsenal</a></nav></div></header>
 <style>
 .find{padding:26px 18px 40px}
 .find h1{font-size:clamp(34px,6vw,52px)}
@@ -102,6 +103,25 @@ header small{color:#b3a78f}
 #show .hm{display:none}[data-look=hitman] #show .hm{display:inline}[data-look=hitman] #show .ds,[data-look=hitman] #s_a-comp,[data-look=hitman] #s_a-mw{display:none}
 @media (prefers-reduced-motion:reduce){.bob{animation:none}.hitw.hit{animation-duration:1ms}#show,#show .mv{transition:none!important}}
 </style>
+<style>
+.web .conly{display:none!important}
+.card .cart{position:relative}
+.ptag{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:12px;background:rgba(20,17,13,.72);color:#efe6d2;font:600 12px Barlow,sans-serif;font-style:normal;letter-spacing:.02em}
+.pvnote{margin:10px 2px 0;font-size:14px;color:#cfc4ad;line-height:1.45}.pvnote b{color:#ff9a6b}
+.partners{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:center;margin:34px 0 10px;max-width:1100px;padding:26px;border-radius:20px;background:radial-gradient(ellipse at 20% 0%,#3a3631 0%,#1d1a15 70%);color:#efe6d2;scroll-margin-top:80px}
+.partners small{color:#ff7a45;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.partners h2{font:800 clamp(28px,4.4vw,40px)/1.05 "Saira Condensed",sans-serif;margin:6px 0 10px}
+.partners p{color:#d8cfbd;line-height:1.5;margin:0 0 12px}
+.partners ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:10px}
+.partners li{padding-left:18px;position:relative;color:#d8cfbd;line-height:1.45}.partners li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:#ff7a45}
+.partners li b{color:#fff}
+.pt-cta a{color:#ff9a6b;font-weight:700}
+.pt-stats{display:grid;gap:10px}
+.pt-stats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px}
+.pt-stats b{display:block;font:800 40px/1 "Saira Condensed",sans-serif;color:#ff7a45}.pt-stats span{color:#cfc4ad;font-size:14px}
+@media(max-width:720px){.partners{grid-template-columns:1fr}.pt-stats{grid-template-columns:repeat(3,1fr)}.pt-stats b{font-size:30px}}
+footer .flinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}footer .flinks a{color:inherit;font-weight:600}
+</style>
 <section class="wrap find" id="find">
   <h1>Find your next build</h1>
   <p class="sub">Search your gun to see every finished build, with every part priced.</p>
@@ -119,6 +139,20 @@ header small{color:#b3a78f}
     <li><b>Pick a build</b><span>Compare looks and total prices side by side.</span></li>
     <li><b>Take it apart</b><span>See each part come off with its price, then get the exact store link for every piece.</span></li>
   </ol>
+  <div class="partners" id="partners">
+    <div class="pt-copy">
+      <small>For stores and brands</small>
+      <h2>Your products, inside finished builds</h2>
+      <p>Players don't shop for one part at a time. They shop for a look. Loadout Gallery shows complete builds for each gun, with every part priced and linked straight to the product page.</p>
+      <ul>
+        <li><b>Built to send buyers to you.</b> Every part in a build links to your product page, so one build can mean several sales.</li>
+        <li><b>Photo-first.</b> With your product photos, every build gets the take-apart view you see on our Glock 19X builds. Until then, other guns use preview drawings.</li>
+        <li><b>Honest pricing.</b> Prices and stock come from your product feed, with links clearly disclosed.</li>
+      </ul>
+      <p class="pt-cta">Partner with us: <a href="mailto:hello@loadoutgallery.com">hello@loadoutgallery.com</a></p>
+    </div>
+    <div class="pt-stats"><div><b>8</b><span>guns</span></div><div><b>17</b><span>finished builds</span></div><div><b>5</b><span>stores linked</span></div></div>
+  </div>
 <style>
 .subf{max-width:720px;background:var(--card);border-radius:14px;padding:18px;display:grid;gap:12px}
 .subf label{display:grid;gap:4px;font-weight:600;font-size:15px}
@@ -146,8 +180,8 @@ header small{color:#b3a78f}
 </style>
   <div id="comm" hidden><h2 class="rh">Community builds</h2><div class="grid" id="commGrid"></div></div>
   <div id="review" hidden><h2 class="rh">Waiting for review <span id="revN"></span></h2><p class="sub">Approve a build to show it under Community builds. Rejecting deletes it and its photo.</p><div id="revList"></div></div>
-  <h2 class="rh">Share your build</h2>
-  <form id="subf" class="subf">
+  <h2 class="rh conly">Share your build</h2>
+  <form id="subf" class="subf conly">
     <p class="sub" id="subNote">Upload a photo and list the parts you added. Every build is checked before it goes up.</p>
     <div class="two"><label>Gun model<input name="gun" required placeholder="Glock 19X" maxlength="60"></label><label>Build name<input name="bname" required placeholder="Night Ops" maxlength="60"></label></div>
     <label>Your name or handle<input name="by" required maxlength="40"></label>
@@ -232,8 +266,8 @@ header small{color:#b3a78f}
 .flt{opacity:0;transition:opacity .4s}.ex .flt{opacity:1;transition-delay:.9s}.asm{transition:opacity .3s .9s}.ex .asm{opacity:0;transition-delay:.7s}
 @media (prefers-reduced-motion:reduce){.ex .mv,.as .mv,.ex .spin,.as .spin{animation-duration:1ms!important}.ex .tag{transition-delay:0s}}
 .ctrl{display:flex;gap:10px;align-items:center;padding:12px;background:#2a2723}
-.hint{position:absolute;left:14px;top:10px;margin:0;font-size:13px;color:#3d3a35}
-.hint{transition:opacity .3s}.ex .hint{opacity:0}
+p.hint{position:absolute;left:14px;top:10px;margin:0;font-size:13px;color:#3d3a35}
+p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,84,27,.55)}50%{box-shadow:0 0 0 10px rgba(226,84,27,0)}}
 #explode.hint{animation:pulse 1.8s ease-in-out 3}
 #explode{flex:1;min-height:48px;padding:0 16px;border:0;border-radius:24px;background:var(--acc);color:#fff;font-weight:600}
@@ -246,7 +280,7 @@ header small{color:#b3a78f}
     <div class="builds" id="builds" role="group" aria-label="Choose a build"></div>
     <div class="total"><strong id="total">$0</strong><span id="count"></span></div>
     <p class="blurb" id="blurb"></p>
-    <form class="saveb" id="saveF"><input id="nick" maxlength="40" placeholder="Name your gun, like Night Ops" aria-label="Name for this gun" autocomplete="off"><button type="submit" id="saveBtn">Save to my arsenal</button><p id="saveMsg" role="status"></p></form>
+    <form class="saveb conly" id="saveF"><input id="nick" maxlength="40" placeholder="Name your gun, like Night Ops" aria-label="Name for this gun" autocomplete="off"><button type="submit" id="saveBtn">Save to my arsenal</button><p id="saveMsg" role="status"></p></form>
   </div>
   <div class="pic" id="pic">
     <svg id="photo" viewBox="0 0 640 404" role="img" aria-label="The finished build. Tap to take it apart and see each part's price.">
@@ -291,6 +325,7 @@ header small{color:#b3a78f}
       </g>
     </svg>
     <div id="artBox" hidden></div>
+    <p class="pvnote" id="pvnote" hidden><b>Preview art.</b> Real product photos will replace this drawing once partner stores share them. See the Glock 19X builds for how photo builds look.</p>
     <p class="hint" id="hint">Tap the gun to take it apart</p>
     <div class="ctrl"><button id="explode" class="hint" type="button">Take it apart</button></div>
   </div>
@@ -333,99 +368,124 @@ footer p{max-width:75ch;margin:0 0 8px}
 </style>
 </div>
 <footer><div class="wrap">
-  <p><b>Prototype.</b> Glock 19X prices were copied from each store's product page on Dec 19, 2026. A stock label says "checked" only where the page was read that day. All other guns are sample builds with estimated prices.</p>
-  <p>Once Loadout Gallery joins store affiliate programs, some links may earn a small commission at no extra cost to you. It never changes the price you pay.</p>
-  <p>Fit notes come from each store's compatibility listing. Before buying, check the part works with your exact gun version (for example, Gen 5 plates for the VFC 19X).</p>
+  <p><b>Prototype.</b> Glock 19X prices were copied from each store's product page on Dec 19, 2026. Other guns are preview builds with estimated prices and drawings, which will be replaced by partner product photos and live prices.</p>
+  <p>Some links may earn Loadout Gallery a small commission at no extra cost to you. It never changes the price you pay.</p>
+  <p>Fit notes come from each store's compatibility listing. Before buying, check the part works with your exact gun version.</p>
+  <p class="flinks"><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy policy</a><a href="mailto:hello@loadoutgallery.com">Contact: hello@loadoutgallery.com</a></p>
 </div></footer>
 
 <script>
-/* Vector gun art for guns that do not have layered photos yet. Each part is a <g class="pt"> that slides out by --dx/--dy when the gun comes apart. */
+/* Preview art for guns that have no partner photos yet. Each part is a <g class="pt"> that slides out by --dx/--dy when the gun comes apart. */
 const ART=(()=>{let uid=0;
-const C={tan:"#b59a6e",de:"#a8895a",blk:"#2d2c2a",od:"#69704a",wood:"#8b5a30",gry:"#575b5e",mtl:"#232322",rail:"#1b1b1a",lens:"#3a5a7a",gold:"#b8913a"};
+const C={tan:"#b8a07a",de:"#a8895a",blk:"#2f2e2c",od:"#6b7349",wood:"#8d5a2f",gry:"#5d6164",mtl:"#262625",rail:"#1d1d1c",gold:"#c29a3e"};
 const col=c=>C[c]||c;
-function svgOpen(id){return `<svg viewBox="0 0 640 404" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sh${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient><radialGradient id="bg${id}" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#d6d3cd"/><stop offset="1" stop-color="#8c8984"/></radialGradient></defs>`}
+const mat=c=>c==="mtl"||c==="rail"||c==="gold"?"m":c==="wood"?"w":"p";
+function defs(id,shadow){return `<defs>
+<linearGradient id="p${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".1" stop-color="#fff" stop-opacity=".05"/><stop offset=".55" stop-color="#000" stop-opacity=".04"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+<linearGradient id="m${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".09" stop-color="#fff" stop-opacity=".06"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset=".55" stop-color="#fff" stop-opacity=".09"/><stop offset=".66" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+<pattern id="w${id}" width="90" height="14" patternUnits="userSpaceOnUse"><path d="M0 4Q22 1 45 5T90 4M0 10Q30 13 55 9T90 11" stroke="#3a1f0c" stroke-opacity=".28" stroke-width="1.3" fill="none"/></pattern>
+<pattern id="s${id}" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.1" fill="#000" opacity=".28"/><circle cx="4.5" cy="4.5" r="1.1" fill="#fff" opacity=".1"/></pattern>
+<pattern id="k${id}" width="5" height="10" patternUnits="userSpaceOnUse"><rect width="2" height="10" fill="#000" opacity=".3"/><rect x="2.5" width="1" height="10" fill="#fff" opacity=".08"/></pattern>
+<linearGradient id="g${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc3e6"/><stop offset=".45" stop-color="#2d4f72"/><stop offset=".5" stop-color="#7fb0d8"/><stop offset="1" stop-color="#16283c"/></linearGradient>
+<radialGradient id="bg${id}" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#dcd9d3"/><stop offset=".7" stop-color="#a9a6a0"/><stop offset="1" stop-color="#85827d"/></radialGradient>
+${shadow?`<filter id="ds${id}" x="-10%" y="-20%" width="120%" height="150%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="9" result="b"/><feFlood flood-color="#000" flood-opacity=".38"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>`:""}
+</defs>`}
 function make(id){
- const S=(d,c,extra="")=>`<path d="${d}" fill="${col(c)}" stroke="rgba(0,0,0,.5)" stroke-width="1.4" stroke-linejoin="round"/><path d="${d}" fill="url(#sh${id})"/>${extra}`;
- const R=(x,y,w,h,c,r=2)=>S(`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`,c);
- const L=(x1,y1,x2,y2,o=.35,w=1.4)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#000" stroke-opacity="${o}" stroke-width="${w}"/>`;
- const teeth=(x,y,w)=>{let t="";for(let i=x+4;i<x+w-4;i+=9)t+=`<rect x="${i}" y="${y}" width="5" height="3" fill="#000" opacity=".45"/>`;return t};
- const slots=(x,y,n,gap,w=14,h=6)=>{let t="";for(let i=0;i<n;i++)t+=`<rect x="${x+i*gap}" y="${y}" width="${w}" height="${h}" rx="3" fill="#000" opacity=".5"/>`;return t};
+ const edge='stroke="rgba(0,0,0,.55)" stroke-width="1.3" stroke-linejoin="round"';
+ const S=(d,c,tex)=>{const m=mat(c);let o=`<path d="${d}" fill="${col(c)}" ${edge}/>`;
+  if(m==="w"||tex==="w")o+=`<path d="${d}" fill="url(#w${id})"/>`;
+  if(tex==="s")o+=`<path d="${d}" fill="url(#s${id})"/>`;
+  if(tex==="k")o+=`<path d="${d}" fill="url(#k${id})"/>`;
+  return o+`<path d="${d}" fill="url(#${m==="m"?"m":"p"}${id})"/>`};
+ const box=(x,y,w,h,r=2)=>`M${x+r} ${y}H${x+w-r}Q${x+w} ${y} ${x+w} ${y+r}V${y+h-r}Q${x+w} ${y+h} ${x+w-r} ${y+h}H${x+r}Q${x} ${y+h} ${x} ${y+h-r}V${y+r}Q${x} ${y} ${x+r} ${y}Z`;
+ const R=(x,y,w,h,c,r=2,tex)=>S(box(x,y,w,h,r),c,tex);
+ const L=(x1,y1,x2,y2,o=.35,w=1.4,c="#000")=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-opacity="${o}" stroke-width="${w}" stroke-linecap="round"/>`;
+ const hl=(x1,y,x2,o=.3)=>L(x1,y,x2,y,o,1,"#fff");
+ const hole=(x,y,w,h,r=2)=>`<path d="${box(x,y,w,h,r)}" fill="#0c0c0b"/><path d="M${x+r} ${y+h-.5}H${x+w-r}" stroke="#fff" stroke-opacity=".14" stroke-width="1"/>`;
+ const pin=(x,y,r=3)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#1a1a19"/><circle cx="${x-.8}" cy="${y-.8}" r="${r*.45}" fill="#fff" opacity=".22"/>`;
+ const teeth=(x,y,w)=>{let t="";for(let i=x+3;i<x+w-6;i+=8)t+=`<rect x="${i}" y="${y}" width="5" height="4" fill="#000" opacity=".5"/><rect x="${i}" y="${y}" width="5" height="1" fill="#fff" opacity=".12"/>`;return t};
+ const slots=(x,y,n,gap,w=14,h=6)=>{let t="";for(let i=0;i<n;i++)t+=hole(x+i*gap,y,w,h,h/2);return t};
  const P=(dx,dy,body,r=0)=>`<g class="pt" style="--dx:${dx}px;--dy:${dy}px;--r:${r}deg">${body}</g>`;
- return {S,R,L,teeth,slots,P,id};
+ const glass=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="url(#g${id})" opacity=".85"/><path d="M${x+2} ${y+h*.3}L${x+w*.5} ${y+2}" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/>`;
+ return {S,R,L,hl,hole,pin,teeth,slots,P,glass,box,id};
 }
-/* optics and add-ons shared by long guns; (x,y) is where the part sits on the top rail or under the handguard */
-function dot(h,x,y,c){return h.R(x,y-26,56,24,c,5)+`<rect x="${x+8}" y="${y-22}" width="6" height="16" fill="${C.lens}" opacity=".8"/>`+h.R(x+6,y-4,44,6,"mtl",1)}
-function holo(h,x,y,c){return h.S(`M${x} ${y}V${y-34}H${x+12}V${y-12}H${x+58}V${y-34}H${x+70}V${y}Z`,c)+`<rect x="${x+14}" y="${y-30}" width="42" height="17" fill="${C.lens}" opacity=".55"/>`}
-function scope(h,x,y,c,len=190){const m=y-30;return h.S(`M${x} ${m-14}L${x+34} ${m-9}H${x+len-44}L${x+len} ${m-16}V${m+16}L${x+len-44} ${m+9}H${x+34}L${x} ${m+14}Z`,c)+h.R(x+len/2-12,m-22,24,13,c,3)+h.R(x+40,y-12,22,12,"mtl",2)+h.R(x+len-70,y-12,22,12,"mtl",2)+`<ellipse cx="${x+3}" cy="${m}" rx="3" ry="12" fill="${C.lens}" opacity=".7"/>`}
-function light(h,x,y,c){return h.R(x,y,70,20,c,8)+`<rect x="${x}" y="${y+3}" width="6" height="14" rx="2" fill="#f4f1e6" opacity=".85"/>`+h.L(x+20,y+2,x+20,y+18,.4)}
-function sup(h,x,y,c,len=150,d=30){return h.R(x,y-d/2,len,d,c,6)+h.L(x+14,y-d/2+2,x+14,y+d/2-2)+h.L(x+len-14,y-d/2+2,x+len-14,y+d/2-2)}
+function dot(h,x,y,c){return h.R(x+4,y-6,48,8,"mtl",2)+h.S(`M${x} ${y-4}V${y-26}Q${x} ${y-30} ${x+6} ${y-30}H${x+44}L${x+56} ${y-18}V${y-4}Z`,c)+h.glass(x+6,y-25,8,17)+h.pin(x+30,y-12,2.4)+h.hl(x+8,y-29,x+42,.25)}
+function holo(h,x,y,c){return h.R(x+6,y-6,58,8,"mtl",2)+h.S(`M${x} ${y-4}V${y-36}Q${x} ${y-40} ${x+5} ${y-40}H${x+14}V${y-14}H${x+56}V${y-40}H${x+65}Q${x+70} ${y-40} ${x+70} ${y-36}V${y-4}Z`,c)+h.glass(x+15,y-36,40,20)+h.R(x+18,y-12,10,7,"mtl",2)+h.R(x+40,y-12,10,7,"mtl",2)}
+function scope(h,x,y,c,len=190){const m=y-30;return h.R(x+40,y-14,24,14,"mtl",2)+h.R(x+len-72,y-14,24,14,"mtl",2)+
+ h.S(`M${x} ${m-15}Q${x} ${m-17} ${x+3} ${m-17}L${x+36} ${m-10}H${x+len-46}L${x+len-3} ${m-18}Q${x+len} ${m-18} ${x+len} ${m-15}V${m+15}Q${x+len} ${m+18} ${x+len-3} ${m+18}L${x+len-46} ${m+10}H${x+36}L${x+3} ${m+17}Q${x} ${m+17} ${x} ${m+15}Z`,c)+
+ h.R(x+len/2-14,m-24,28,14,c,3,"k")+h.R(x+len/2-8,m+8,16,10,c,3,"k")+h.R(x+len-40,m-16,8,32,c,2,"k")+
+ `<ellipse cx="${x+3}" cy="${m}" rx="3.5" ry="13" fill="url(#g${h.id})"/>`+h.hl(x+40,m-9,x+len-50,.28)}
+function light(h,x,y,c){return h.S(`M${x+6} ${y}H${x+64}Q${x+70} ${y} ${x+70} ${y+6}V${y+16}Q${x+70} ${y+22} ${x+64} ${y+22}H${x+6}Q${x} ${y+22} ${x} ${y+16}V${y+6}Q${x} ${y} ${x+6} ${y}Z`,c,"k")+`<rect x="${x}" y="${y+3}" width="7" height="16" rx="2" fill="#f6f2e4"/><rect x="${x+1}" y="${y+4}" width="3" height="6" rx="1" fill="#fff"/>`+h.R(x+50,y+5,12,12,"mtl",3)}
+function sup(h,x,y,c,len=150,d=30){return h.R(x,y-d/2,len,d,c,7)+h.R(x+len-24,y-d/2-1,24,d+2,c,6,"k")+h.R(x,y-d/2,12,d,c,5)+h.hl(x+14,y-d/2+3,x+len-28,.3)+`<circle cx="${x+3}" cy="${y}" r="5" fill="#0c0c0b"/>`}
 const TYPES={
- rifle(h,o){const b=o.body,m=o.metal||"mtl",a=o.att||{};let s="";
-  s+=h.P(0,0,h.R(452,166,64,18,"mtl",3)+h.S("M500 150H596Q606 150 606 160V230Q606 236 600 236H560L512 196H500Z",o.stock||b)+h.L(520,160,596,160,.25));
-  s+=h.P(0,0,h.S("M292 190H452L446 214L430 230H410L398 214H300Z",b)+h.S("M418 212L452 212L484 300Q486 308 478 308H456Q450 308 448 300Z",o.grip||b)+`<path d="M352 214Q356 244 390 246H410" fill="none" stroke="${col(b)}" stroke-width="7"/>`+h.L(372,214,376,232,.6,3));
-  s+=h.P(0,0,h.R(282,142,178,50,m,4)+h.teeth(120,136,340)+h.R(120,134,340,9,"rail",1)+h.R(438,152,30,10,"mtl",2)+h.L(300,158,440,158,.25));
-  if(!a.sup)s+=h.P(-70,0,h.R(26,163,100,12,"mtl",2)+h.R(10,159,34,20,"mtl",3)+h.slots(16,165,2,12,6,8));
+ rifle(h,o){const b=o.body,a=o.att||{};let s="";
+  s+=h.P(0,0,h.R(452,166,64,18,"mtl",3)+h.S("M500 150H596Q606 150 606 160V230Q606 236 600 236H560L512 196H500Z",o.stock||b)+h.R(596,152,10,82,"blk",3,"s")+h.hole(520,158,60,6)+h.L(520,206,560,236,.25));
+  s+=h.P(0,0,h.S("M292 190H452L446 214L430 230H410L398 214H300Z",b)+h.S("M418 212L452 212L484 300Q486 308 478 308H456Q450 308 448 300Z",o.grip||b,"s")+`<path d="M352 214Q356 244 390 246H410" fill="none" stroke="${col(b)}" stroke-width="7" stroke-linecap="round"/>`+`<path d="M376 214Q372 226 378 236" stroke="#1a1a19" stroke-width="4" fill="none" stroke-linecap="round"/>`+h.pin(306,200)+h.pin(438,200)+h.pin(426,212,4)+h.L(312,214,362,214,.35));
+  s+=h.P(0,0,h.R(282,142,178,50,"mtl",4)+h.hole(330,160,58,16,3)+h.R(334,163,50,10,"#3a3a38",2)+`<circle cx="446" cy="178" r="7" fill="#1e1e1d" stroke="#000" stroke-opacity=".5"/>`+h.R(438,148,30,10,"mtl",2)+h.R(120,134,340,9,"rail",1)+h.teeth(120,135,340)+h.hl(290,147,452,.22)+h.R(440,116,16,18,"rail",2)+h.hole(445,120,6,6,3));
+  if(!a.sup)s+=h.P(-70,0,h.R(26,163,100,12,"mtl",2)+h.R(8,158,38,22,"mtl",3)+h.hole(12,165,10,8)+h.hole(26,165,10,8)+h.R(98,152,14,28,"mtl",2)+h.R(102,140,6,12,"mtl",1));
   else s+=h.P(-90,-10,h.R(110,163,30,12,"mtl",2)+sup(h,10,169,a.sup,140,30));
-  s+=h.P(-30,-4,h.R(112,143,174,52,o.hg||b,5)+h.slots(128,158,6,24,14,7)+h.slots(128,175,6,24,14,7));
-  s+=h.P(40,36,h.S("M314 192H364L368 228Q374 290 348 340H300Q318 290 312 228Z",o.mag||b)+h.L(318,210,364,210,.3)+h.L(316,250,366,252,.25)+h.L(312,290,360,294,.25));
+  s+=h.P(-30,-4,h.R(112,143,174,52,o.hg||b,5)+h.slots(128,158,6,24,14,7)+h.slots(128,175,6,24,14,7)+h.hl(118,146,280,.25)+h.R(124,118,12,16,"rail",2));
+  s+=h.P(40,36,h.S("M314 192H364L368 228Q374 290 348 340H300Q318 290 312 228Z",o.mag||b)+h.L(318,210,364,210,.3)+h.L(316,250,366,252,.25)+h.L(312,290,360,294,.25)+h.S("M298 332H352L348 346H296Z","blk"));
   if(a.dot)s+=h.P(0,-70,a.dot==="scope"?scope(h,250,134,a.dotC||"blk",210):a.dot==="holo"?holo(h,320,134,a.dotC||"blk"):dot(h,330,134,a.dotC||"blk"));
   if(a.light)s+=h.P(-40,46,light(h,150,196,a.light));
-  if(a.fg)s+=h.P(10,44,h.S("M206 194H232L236 252Q236 258 230 258H214Q208 258 208 252Z",a.fg));
-  if(a.peq)s+=h.P(-10,-60,h.R(150,112,74,22,a.peq,3)+h.slots(160,118,3,20,12,6));
+  if(a.fg)s+=h.P(10,44,h.S("M206 194H232L236 252Q236 258 230 258H214Q208 258 208 252Z",a.fg,"s"));
+  if(a.peq)s+=h.P(-10,-60,h.R(150,110,76,24,a.peq,4)+h.slots(160,116,3,20,12,6)+h.R(206,113,12,10,"mtl",2));
   return s},
  ak(h,o){const b=o.body,a=o.att||{},w=o.wood||b;let s="";
-  s+=h.P(60,0,h.S("M450 158H468L604 176Q612 178 612 186V236Q612 242 604 242H592L470 196H450Z",o.stock||w)+h.L(520,186,600,200,.3));
-  s+=h.P(0,0,h.S("M418 198H446L470 284Q472 292 464 292H444Q438 292 436 284Z",o.grip||"mtl")+`<path d="M340 200Q346 234 380 236H408" fill="none" stroke="${C.mtl}" stroke-width="6"/>`);
-  s+=h.P(0,0,h.R(250,150,206,50,"mtl",3)+h.L(262,168,446,168,.25)+h.R(404,141,40,10,"mtl",2)+h.R(250,143,30,10,"mtl",2));
-  if(!a.sup)s+=h.P(-60,0,h.R(30,161,90,11,"mtl",2)+h.R(16,158,28,17,"mtl",3)+h.R(108,150,10,12,"mtl",1));
+  s+=h.P(60,0,h.S("M450 158H468L604 176Q612 178 612 186V236Q612 242 604 242H592L470 196H450Z",o.stock||w)+h.R(600,178,12,64,"mtl",3)+h.L(520,186,600,200,.3));
+  s+=h.P(0,0,h.S("M418 198H446L470 284Q472 292 464 292H444Q438 292 436 284Z",o.grip||(w==="wood"?"mtl":w),"s")+`<path d="M340 200Q346 234 380 236H408" fill="none" stroke="${C.mtl}" stroke-width="6" stroke-linecap="round"/><path d="M368 200Q362 214 368 226" stroke="#1a1a19" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+  s+=h.P(0,0,h.R(250,150,206,50,"mtl",3)+h.S("M262 150H452L456 160H262Z","mtl")+(()=>{let t="";for(let i=280;i<440;i+=16)t+=h.L(i,151,i,159,.4);return t})()+h.pin(268,192)+h.pin(286,192)+h.pin(430,192)+h.pin(446,192)+h.S("M372 170H440L444 176H372Z","mtl")+h.R(404,141,40,10,"mtl",2)+h.R(250,140,32,12,"mtl",2)+h.hl(256,162,448,.2));
+  if(!a.sup)s+=h.P(-60,0,h.R(30,161,90,11,"mtl",2)+h.R(14,157,32,19,"mtl",3)+h.hole(18,163,8,7)+h.R(104,136,10,26,"mtl",2)+h.R(100,152,22,12,"mtl",2));
   else s+=h.P(-90,-10,h.R(110,161,30,11,"mtl",2)+sup(h,8,166,a.sup,140,30));
-  s+=h.P(-20,-30,h.R(120,146,128,14,o.gt||w,6));
-  s+=h.P(-30,20,a.rail?h.R(118,158,134,44,a.rail,4)+h.slots(130,172,4,30,18,7)+h.R(118,152,134,7,"rail",1):h.S("M118 162H252V200H128Q118 200 118 190Z",w)+h.L(134,170,240,170,.25)+h.L(134,184,240,184,.25));
-  s+=h.P(-30,30,h.S("M300 200H350L346 236Q336 294 298 342L250 322Q288 282 302 232Z",o.mag||"mtl")+h.L(298,240,346,244,.3)+h.L(276,292,324,302,.3));
+  s+=h.P(-20,-30,h.R(120,146,128,14,o.gt||w,6)+h.R(232,142,18,20,"mtl",2));
+  s+=h.P(-30,20,a.rail?h.R(118,158,134,44,a.rail,4)+h.slots(130,172,4,30,18,7)+h.R(118,152,134,7,"rail",1)+h.teeth(118,152,134):h.S("M118 162H252V200H128Q118 200 118 190Z",w)+h.L(134,170,240,170,.25)+h.L(134,184,240,184,.25)+h.hole(150,176,40,6,3));
+  s+=h.P(-30,30,h.S("M300 200H350L346 236Q336 294 298 342L250 322Q288 282 302 232Z",o.mag||"mtl")+h.L(298,240,346,244,.3)+h.L(276,292,324,302,.3)+h.L(310,214,342,214,.35));
   if(a.dot)s+=h.P(0,-70,a.dot==="scope"?scope(h,250,142,a.dotC||"blk",190):dot(h,320,142,a.dotC||"blk"));
   if(a.light)s+=h.P(-40,46,light(h,140,202,a.light));
   return s},
  smg(h,o){const b=o.body,a=o.att||{};let s="";
-  s+=h.P(60,0,o.fixed?h.S("M440 156H452L586 168Q594 170 594 178V226Q594 232 586 232H570L456 196H440Z",o.stock||b):h.R(430,160,120,8,"mtl",3)+h.R(430,184,120,8,"mtl",3)+h.R(546,150,22,70,o.stock||"blk",6));
-  s+=h.P(0,0,h.S("M352 192H440L430 214H418L446 296Q448 304 440 304H418Q412 304 410 296L384 214H360Z",o.grip||b)+`<path d="M356 212Q360 236 392 236" fill="none" stroke="${col(b)}" stroke-width="6"/>`);
-  s+=h.P(0,0,h.R(200,148,240,44,"mtl",14)+h.R(232,138,40,12,"mtl",2)+h.R(404,136,26,14,"mtl",2)+h.L(214,162,430,162,.25));
-  if(!a.sup)s+=h.P(-60,0,h.R(64,160,80,12,"mtl",2)+h.R(52,156,24,20,"mtl",3));
+  s+=h.P(60,0,o.fixed?h.S("M440 156H452L586 168Q594 170 594 178V226Q594 232 586 232H570L456 196H440Z",o.stock||b)+h.R(584,168,10,64,"blk",3,"s"):h.R(430,160,120,8,"mtl",3)+h.R(430,184,120,8,"mtl",3)+h.R(546,148,24,74,o.stock||"blk",7,"s"));
+  s+=h.P(0,0,h.S("M352 192H440L430 214H418L446 296Q448 304 440 304H418Q412 304 410 296L384 214H360Z",o.grip||b,"s")+`<path d="M356 212Q360 236 392 236" fill="none" stroke="${col(b)}" stroke-width="6" stroke-linecap="round"/><path d="M378 212Q372 222 376 232" stroke="#1a1a19" stroke-width="4" fill="none" stroke-linecap="round"/>`+h.pin(366,200)+h.pin(432,200)+h.pin(400,226,4));
+  s+=h.P(0,0,h.R(200,148,240,44,"mtl",14)+h.hole(300,152,44,12,4)+(()=>{let t="";for(let i=214;i<290;i+=10)t+=h.L(i,182,i,190,.35);return t})()+h.R(196,138,104,10,"mtl",5)+h.R(200,130,26,16,"mtl",3)+`<circle cx="214" cy="132" r="9" fill="none" stroke="${C.mtl}" stroke-width="4"/>`+`<circle cx="418" cy="134" r="11" fill="${C.mtl}" stroke="#000" stroke-opacity=".5"/><circle cx="418" cy="134" r="3" fill="#0c0c0b"/>`+h.hl(214,154,430,.22));
+  if(!a.sup)s+=h.P(-60,0,h.R(64,160,80,12,"mtl",2)+h.R(50,155,28,22,"mtl",3)+h.hole(54,161,6,10)+h.hole(64,161,6,10));
   else s+=h.P(-80,-10,sup(h,30,166,a.sup,150,32));
-  s+=h.P(-20,30,a.rail?h.R(120,148,96,48,a.rail,4)+h.slots(132,164,3,28,16,7)+h.R(120,142,96,7,"rail",1):h.S("M124 156H214V196H134Q124 196 124 186Z",o.hg||b));
+  s+=h.P(-20,30,a.rail?h.R(120,148,96,48,a.rail,4)+h.slots(132,164,3,28,16,7)+h.R(120,142,96,7,"rail",1)+h.teeth(120,142,96):h.S("M124 156H214V196H134Q124 196 124 186Z",o.hg||b,"s"));
   s+=h.P(-30,34,h.S("M290 190H326L322 222Q310 272 288 320L256 308Q280 268 292 222Z",o.mag||"mtl")+h.L(288,234,322,238,.3)+h.L(272,278,306,286,.3));
   if(a.dot)s+=h.P(0,-70,a.dot==="holo"?holo(h,290,140,a.dotC||"blk"):dot(h,300,138,a.dotC||"blk"));
   if(a.light)s+=h.P(-30,46,light(h,136,196,a.light));
   return s},
  sniper(h,o){const b=o.body,a=o.att||{};let s="";
-  s+=h.P(0,0,h.S("M180 168H430L470 162L600 172Q610 174 610 184V238Q610 246 600 246H560Q540 246 520 230L470 206L452 268Q450 276 442 276H418Q410 276 412 268L428 206H250Q236 206 226 200L180 188Z",b)+`<path d="M486 210Q504 230 526 226" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2"/>`+h.L(200,178,420,178,.22));
-  s+=h.P(0,0,h.R(330,150,130,22,"mtl",4)+h.S("M436 150L452 132Q458 126 464 132L462 150Z","mtl"));
-  if(!a.sup)s+=h.P(-60,0,h.R(14,158,180,11,"mtl",3)+h.R(10,155,14,17,"mtl",2));
+  s+=h.P(0,0,h.S("M180 168H430L470 162L600 172Q610 174 610 184V238Q610 246 600 246H560Q540 246 520 230L470 206L452 268Q450 276 442 276H418Q410 276 412 268L428 206H250Q236 206 226 200L180 188Z",b)+h.S("M430 206L470 206L452 268Q450 276 442 276H418Q410 276 412 268Z",b,"s")+h.R(598,172,12,74,"blk",3,"s")+`<path d="M486 210Q504 230 526 226" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2"/>`+h.hl(200,171,420,.25)+h.pin(540,236,3)+h.pin(230,196,3));
+  s+=h.P(0,0,h.R(330,150,130,22,"mtl",5)+h.hole(360,154,48,8,3)+h.S("M436 150L452 128Q456 122 462 124L468 128Q470 134 464 136L460 150Z","mtl")+`<circle cx="464" cy="128" r="6" fill="${C.mtl}" stroke="#000" stroke-opacity=".5"/>`+`<path d="M398 206Q396 222 402 230" stroke="#1a1a19" stroke-width="4" fill="none" stroke-linecap="round"/>`);
+  if(!a.sup)s+=h.P(-60,0,h.R(14,158,180,11,"mtl",3)+h.R(8,155,16,17,"mtl",2)+h.hl(26,160,180,.2));
   else s+=h.P(-80,-10,h.R(150,158,44,11,"mtl",2)+sup(h,10,163,a.sup,150,30));
   s+=h.P(0,-70,scope(h,276,150,a.scopeC||"blk",200));
-  s+=h.P(0,50,h.R(372,206,40,26,"mtl",3));
-  if(a.bipod)s+=h.P(-20,50,`<path d="M212 200L176 268M222 200L238 270" stroke="${C.mtl}" stroke-width="7" stroke-linecap="round"/>`+h.R(204,192,28,12,"mtl",3));
-  if(a.ghillie)s+=h.P(0,0,(()=>{let t="";for(let i=0;i<34;i++){const x=200+((i*53)%400),y=170+((i*29)%60);t+=`<path d="M${x} ${y}q${8+(i%5)} ${-10-(i%7)} ${16+(i%4)} ${-2}" stroke="${i%3?"#5d6a3e":"#7a6a45"}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>`}return t})());
+  s+=h.P(0,50,h.R(372,206,40,26,"mtl",3)+h.L(376,214,408,214,.35));
+  if(a.bipod)s+=h.P(-20,50,`<path d="M212 200L176 268M222 200L238 270" stroke="${C.mtl}" stroke-width="7" stroke-linecap="round"/><path d="M212 200L176 268M222 200L238 270" stroke="#fff" stroke-opacity=".15" stroke-width="2" stroke-linecap="round"/>`+h.R(200,190,34,14,"mtl",4)+h.R(170,264,14,8,"blk",3)+h.R(232,266,14,8,"blk",3));
+  if(a.ghillie)s+=h.P(0,0,(()=>{let t="";for(let i=0;i<46;i++){const x=196+((i*53)%410),y=168+((i*29)%62);t+=`<path d="M${x} ${y}q${7+(i%5)} ${-9-(i%7)} ${15+(i%4)} ${-1}q4 6 -2 10" stroke="${["#5b6a3b","#7a6a45","#4a5532","#8a7a50"][i%4]}" stroke-width="${3+(i%3)}" fill="none" stroke-linecap="round" opacity=".9"/>`}return t})());
   return s},
  shotgun(h,o){const b=o.body,a=o.att||{};let s="";
-  s+=h.P(60,0,h.S("M430 160H450L600 178Q608 180 608 188V234Q608 240 600 240H586L452 200H430Z",o.stock||b)+h.R(596,178,14,62,"blk",4));
-  s+=h.P(0,0,h.R(330,150,110,50,"mtl",5)+`<path d="M366 200Q368 228 398 230H414" fill="none" stroke="${C.mtl}" stroke-width="6"/>`+h.L(340,170,430,170,.25));
-  s+=h.P(-60,0,h.R(20,150,320,14,"mtl",4)+h.R(30,168,290,14,"mtl",4)+h.R(20,146,10,8,"gold",1));
-  s+=h.P(-40,50,h.R(170,164,120,26,o.pump||b,6)+h.slots(182,172,7,15,8,10));
+  s+=h.P(60,0,h.S("M430 160H450L600 178Q608 180 608 188V234Q608 240 600 240H586L452 200H430Z",o.stock||b,"s")+h.R(596,178,14,62,"blk",4,"s"));
+  s+=h.P(0,0,h.R(330,150,110,50,"mtl",5)+h.hole(360,158,44,14,3)+h.pin(344,190)+h.pin(424,190)+`<path d="M366 200Q368 228 398 230H414" fill="none" stroke="${C.mtl}" stroke-width="6" stroke-linecap="round"/><path d="M388 200Q382 212 388 222" stroke="#1a1a19" stroke-width="4" fill="none" stroke-linecap="round"/>`+h.hl(336,153,434,.25));
+  s+=h.P(-60,0,h.R(20,150,320,14,"mtl",4)+h.R(30,168,290,14,"mtl",4)+`<circle cx="24" cy="146" r="4" fill="${C.gold}"/>`+h.hl(26,153,330,.25)+h.R(30,166,12,18,"mtl",3));
+  s+=h.P(-40,50,h.R(170,164,120,26,o.pump||b,6)+(()=>{let t="";for(let i=182;i<282;i+=12)t+=h.hole(i,169,6,16,3);return t})());
   if(a.dot)s+=h.P(0,-70,dot(h,360,150,a.dotC||"blk"));
-  if(a.shells)s+=h.P(0,70,h.R(470,196,70,26,"blk",4)+(()=>{let t="";for(let i=0;i<5;i++)t+=`<rect x="${476+i*13}" y="200" width="9" height="18" rx="2" fill="#a3271c"/><rect x="${476+i*13}" y="214" width="9" height="4" fill="${C.gold}"/>`;return t})());
+  if(a.shells)s+=h.P(0,70,h.R(470,194,72,30,"blk",4,"s")+(()=>{let t="";for(let i=0;i<5;i++)t+=`<rect x="${476+i*13}" y="198" width="9" height="20" rx="2" fill="#b12d1f"/><rect x="${476+i*13}" y="198" width="3" height="20" fill="#fff" opacity=".2"/><rect x="${476+i*13}" y="214" width="9" height="5" fill="${C.gold}"/>`;return t})());
   if(a.light)s+=h.P(-40,70,light(h,190,192,a.light));
   return s},
  pistol(h,o){const b=o.body,sl=o.slide||b,a=o.att||{};let s="";
-  s+=h.P(0,0,`<path fill-rule="evenodd" d="M206 176H470L474 204L458 214L494 336Q496 348 484 348H422Q412 348 410 338L382 238H352Q348 262 318 264H292Q266 262 262 238V214L206 206Z M282 214Q282 246 306 246H330Q346 246 350 222L352 214Z" fill="${C[b]||b}" stroke="rgba(0,0,0,.5)" stroke-width="1.4" stroke-linejoin="round"/><path fill-rule="evenodd" d="M206 176H470L474 204L458 214L494 336Q496 348 484 348H422Q412 348 410 338L382 238H352Q348 262 318 264H292Q266 262 262 238V214L206 206Z M282 214Q282 246 306 246H330Q346 246 350 222L352 214Z" fill="url(#sh${h.id})"/>`+`<path d="M330 216Q322 228 326 242" stroke="#1d1d1c" stroke-width="5" fill="none" stroke-linecap="round"/>`+h.L(420,262,476,334,.18,8));
-  s+=h.P(90,24,h.S("M414 330H486L490 362Q490 368 484 368H420Q414 368 414 362Z",o.mag||"blk"));
-  if(a.comp)s+=h.P(-70,-10,h.R(150,126,62,48,a.comp,4)+h.slots(160,132,2,20,10,14));
+  const fr="M206 176H470L474 204L458 214L494 336Q496 348 484 348H422Q412 348 410 338L382 238H352Q348 262 318 264H292Q266 262 262 238V214L206 206Z M282 214Q282 246 306 246H330Q346 246 350 222L352 214Z";
+  s+=h.P(0,0,`<path fill-rule="evenodd" d="${fr}" fill="${col(b)}" stroke="rgba(0,0,0,.55)" stroke-width="1.3" stroke-linejoin="round"/><path d="M394 248L470 230L490 334Q492 344 482 344H426Q416 344 414 334Z" fill="url(#s${h.id})"/><path fill-rule="evenodd" d="${fr}" fill="url(#p${h.id})"/>`+`<path d="M330 216Q322 228 326 242" stroke="#1a1a19" stroke-width="5" fill="none" stroke-linecap="round"/>`+h.slots(222,194,3,22,14,5)+h.R(288,182,20,6,"mtl",2)+h.R(352,180,34,7,"mtl",2)+h.R(370,232,10,11,"mtl",2)+h.pin(318,196,2.5)+h.pin(400,194,2.5));
+  s+=h.P(90,24,h.S("M414 330H486L490 362Q490 368 484 368H420Q414 368 414 362Z",o.mag||"blk")+h.hl(418,333,484,.2));
+  if(a.comp)s+=h.P(-70,-10,h.R(150,124,62,50,a.comp,5)+h.slots(160,130,2,20,11,16)+h.hl(154,127,208,.3));
   if(a.sup)s+=h.P(-80,-20,sup(h,30,152,a.sup,150,40));
-  s+=h.P(-30,-90,h.R(200,122,286,56,sl,5)+h.slots(420,132,5,11,5,34)+h.L(214,166,476,166,.25)+(o.cuts?h.slots(250,136,4,32,20,8):""));
+  s+=h.P(-30,-90,h.R(200,122,286,56,sl,6)+h.R(470,114,14,10,"mtl",2)+h.R(212,116,8,8,"mtl",2)+h.hole(300,126,56,16,3)+h.R(304,129,48,10,"#3c3c3a",2)+(()=>{let t="";for(let i=424;i<476;i+=9)t+=h.L(i,128,i,170,.45,3);return t})()+(o.cuts?h.slots(226,136,3,24,16,8):"")+h.hl(206,125,480,.3)+h.L(206,166,480,166,.25));
   if(a.dot)s+=h.P(20,-60,dot(h,340,124,a.dotC||"blk"));
   if(a.light)s+=h.P(-50,60,light(h,214,184,a.light));
   return s}
 };
-function render(type,o){const id=++uid,h=make(id);return svgOpen(id)+`<rect x="-10" y="-10" width="660" height="430" fill="url(#bg${id})" class="artbg"/><ellipse cx="320" cy="372" rx="250" ry="10" fill="#000" opacity=".2"/><g class="artgun">`+TYPES[type](h,o)+`</g></svg>`}
+/* opts.shadow: soft drop shadow, for still images only */
+function render(type,o,opts={}){const id=++uid,h=make(id);return `<svg viewBox="0 0 640 404" xmlns="http://www.w3.org/2000/svg">`+defs(id,opts.shadow)+`<rect x="-10" y="-10" width="660" height="430" fill="url(#bg${id})" class="artbg"/><ellipse cx="320" cy="374" rx="240" ry="9" fill="#000" opacity=".18"/><g class="artgun"${opts.shadow?` filter="url(#ds${id})"`:""}>`+TYPES[type](h,o)+`</g></svg>`}
 return {render}})();
 </script>
 <script>
@@ -530,7 +590,7 @@ function draw(){
  $("total").textContent="$"+tot.toFixed(2)+(anyFrom?"+":"");
  $("count").textContent=`${b.slots.length} parts · ${new Set(b.slots.map((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].s)).size} stores`;
  ["dot","light","mw"].forEach(id=>{const g=$("a-"+id);g.classList.toggle("hide",!grp[id]);g.querySelector(".tp").textContent=grp[id]?"$"+grp[id].toFixed(2):""});
- const isArt=!!g.art;photo.style.display=isArt?"none":"";$("artBox").hidden=!isArt;if(isArt)$("artBox").innerHTML=ART.render(g.type,b.art);
+ const isArt=!!g.art;photo.style.display=isArt?"none":"";$("artBox").hidden=!isArt;$("pvnote").hidden=!isArt;if(isArt)$("artBox").innerHTML=ART.render(g.type,b.art);
  const look=isArt?"desert":(b.look||"desert");pic.dataset.look=look;V=VB[look];photo.setAttribute("viewBox",(ex?V.B:V.A).join(" "));
  $("t-fin").style.display=grp.fin?"":"none";if($("t-fin").previousElementSibling?.classList.contains("lbl"))$("t-fin").previousElementSibling.style.display=grp.fin?"":"none";
  $("t-fin").querySelector(".tp").textContent=grp.fin?"from $"+grp.fin.toFixed(2):"";
@@ -578,15 +638,15 @@ const totalOf=(g,bi)=>g.builds[bi].slots.reduce((a,s,i)=>a+S[pickOf(bi,s,i)].p,0
 const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,"");
 function results(){const q=norm($("q").value),hits=GUNS.filter(g=>!q||norm(g.n).includes(q)||q.includes(norm(g.n).replace("vfc","")));
  const live=hits.filter(g=>!g.soon),soon=hits.filter(g=>g.soon);
- $("results").innerHTML=(live.map(g=>`<h2 class="rh">${g.n} · ${g.builds.length} builds</h2><div class="grid">${g.builds.map((b,i)=>`<button class="card" data-open="${g.id}:${i}">${g.art?`<i class="cart" role="img" aria-label="${b.n} build of the ${g.n}">${ART.render(g.type,b.art)}</i>`:`<img src="thumb_${b.look}.webp" alt="${b.n} build of the ${g.n}">`}<div><b>${b.n}</b><span>$${totalOf(g,i).toFixed(0)}${g.builds[i].slots.some((s,j)=>S[pickOf(i,s,j)].from)?"+":""}</span></div><small>${b.slots.length} parts · tap to take it apart</small></button>`).join("")}</div>`).join(""))
+ $("results").innerHTML=(live.map(g=>`<h2 class="rh">${g.n} · ${g.builds.length} builds</h2><div class="grid">${g.builds.map((b,i)=>`<button class="card" data-open="${g.id}:${i}">${g.art?`<i class="cart" role="img" aria-label="${b.n} build of the ${g.n}, preview art">${ART.render(g.type,b.art,{shadow:1})}<em class="ptag">Preview art</em></i>`:`<img src="thumb_${b.look}.webp" alt="${b.n} build of the ${g.n}">`}<div><b>${b.n}</b><span>$${totalOf(g,i).toFixed(0)}${g.builds[i].slots.some((s,j)=>S[pickOf(i,s,j)].from)?"+":""}</span></div><small>${b.slots.length} parts · tap to take it apart</small></button>`).join("")}</div>`).join(""))
   +(soon.length?`<h2 class="rh">Coming soon</h2><div class="grid">${soon.map(g=>`<div class="soon">${g.n} builds are on the way.</div>`).join("")}</div>`:"")
   +(!hits.length?`<p class="sub">No builds for that gun yet. Try “Glock 19X”.</p>`:"")}
 function reset(){if(ex){ex=false;pic.classList.remove("ex","as");$("explode").textContent="Take it apart";clearTimeout(zt)}}
 function route(){const m=location.hash.match(/^#build-([a-z0-9]+)-(\d+)$/);const d=$("detail"),f=$("find"),isA=location.hash==="#arsenal";
- $("arsenal").hidden=!isA;document.querySelectorAll(".topnav a").forEach((x,i)=>i===(isA?1:0)?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
+ $("arsenal").hidden=!isA;document.querySelectorAll(".topnav a").forEach((x,i)=>i===(isA?2:0)?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
  if(isA){d.hidden=true;f.hidden=true;window.arsRender?.();scrollTo(0,0);return}
  $("saveMsg").textContent="";
- if(m&&GUNS.find(g=>g.id===m[1]&&!g.soon)){st.g=m[1];st.b=+m[2];reset();d.hidden=false;f.hidden=true;draw();scrollTo(0,0)}else{d.hidden=true;f.hidden=false;results()}}
+ if(m&&GUNS.find(g=>g.id===m[1]&&!g.soon)){st.g=m[1];st.b=+m[2];reset();d.hidden=false;f.hidden=true;draw();scrollTo(0,0)}else{d.hidden=true;f.hidden=false;results();if(location.hash==="#partners")requestAnimationFrame(()=>$("partners").scrollIntoView({behavior:"smooth"}))}}
 $("sf").addEventListener("submit",e=>{e.preventDefault();results()});$("q").addEventListener("input",results);
 $("back").addEventListener("click",()=>{location.hash="";});
 addEventListener("hashchange",route);
