@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e6d8b8,#17140f);--card:light-dark(#f4ecda,#221e17);--ink:light-dark(#1d1a15,#efe6d2);--mute:light-dark(#5e5545,#b3a78f);--line:light-dark(#cdbb95,#3a3328);--acc:#e2541b;--ok:light-dark(#2f6b2a,#7cc46f);--bad:light-dark(#a3271c,#ff8a7a);--tan:#c2a878}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#f6f3ee;--card:#ffffff;--ink:#262421;--mute:#6e685e;--line:#e2dbcf;--acc:#8b6a40;--acc2:#b99668;--soft:#efe7da;--ok:#2f6b2a;--bad:#a3271c;--tan:#c2a878}
+:root[data-theme]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Saira Condensed",Impact,sans-serif;line-height:1.05;margin:0}
@@ -49,14 +49,14 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
 </div>
 
 <style>
-header{background:#1d1a15;color:#efe6d2}
+header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
 .logo{font:800 26px "Saira Condensed",sans-serif;letter-spacing:.5px}.logo b{color:var(--acc)}
 header small{color:#b3a78f}
 .logo{text-decoration:none;color:inherit}
 .topnav{display:flex;gap:6px}
-.topnav a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:20px;color:#efe6d2;text-decoration:none;font-weight:600}
-.topnav a[aria-current=page]{background:#efe6d2;color:#1d1a15}
+.topnav a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:20px;color:var(--ink);text-decoration:none;font-weight:600}
+.topnav a[aria-current=page]{background:var(--soft);color:var(--ink)}
 .guns{display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px}
 .guns button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:600}
 .guns button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -132,34 +132,37 @@ header small{color:#b3a78f}
 </style>
 <style>
 .web .conly{display:none!important}
+.wonly{display:none}.web .wonly{display:block}
+#shareWeb button[type=submit]{min-height:50px;border:0;border-radius:25px;background:var(--acc);color:#fff;font:700 17px Barlow,sans-serif;cursor:pointer}
+.subf textarea{padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:16px Barlow,sans-serif;color:var(--ink);resize:vertical}
 .card .cart{position:relative}
 .ptag{position:absolute;top:8px;left:8px;padding:3px 9px;border-radius:12px;background:rgba(20,17,13,.72);color:#efe6d2;font:600 12px Barlow,sans-serif;font-style:normal;letter-spacing:.02em}
 .pvnote{margin:10px 2px 0;font-size:14px;color:#cfc4ad;line-height:1.45}.pvnote b{color:#ff9a6b}
-.partners{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:center;margin:34px 0 10px;max-width:1100px;padding:26px;border-radius:20px;background:radial-gradient(ellipse at 20% 0%,#3a3631 0%,#1d1a15 70%);color:#efe6d2;scroll-margin-top:80px}
-.partners small{color:#ff7a45;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.partners{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:center;margin:34px 0 10px;max-width:1100px;padding:26px;border-radius:20px;background:var(--soft);color:var(--ink);border:1px solid var(--line);scroll-margin-top:80px}
+.partners small{color:var(--acc);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
 .partners h2{font:800 clamp(28px,4.4vw,40px)/1.05 "Saira Condensed",sans-serif;margin:6px 0 10px}
-.partners p{color:#d8cfbd;line-height:1.5;margin:0 0 12px}
+.partners p{color:var(--mute);line-height:1.5;margin:0 0 12px}
 .partners ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:10px}
-.partners li{padding-left:18px;position:relative;color:#d8cfbd;line-height:1.45}.partners li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:#ff7a45}
-.partners li b{color:#fff}
-.pt-cta a{color:#ff9a6b;font-weight:700}
+.partners li{padding-left:18px;position:relative;color:var(--mute);line-height:1.45}.partners li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:2px;background:var(--acc2)}
+.partners li b{color:var(--ink)}
+.pt-cta a{color:var(--acc);font-weight:700}
 .pt-stats{display:grid;gap:10px}
-.pt-stats div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px}
-.pt-stats b{display:block;font:800 40px/1 "Saira Condensed",sans-serif;color:#ff7a45}.pt-stats span{color:#cfc4ad;font-size:14px}
+.pt-stats div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.pt-stats b{display:block;font:800 40px/1 "Saira Condensed",sans-serif;color:var(--acc)}.pt-stats span{color:var(--mute);font-size:14px}
 @media(max-width:720px){.partners{grid-template-columns:1fr}.pt-stats{grid-template-columns:repeat(2,1fr)}.pt-stats b{font-size:30px}}
 footer .flinks{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px}footer .flinks a{color:inherit;font-weight:600}
 </style>
 <style>
-.acctBtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-left:8px;padding:0 14px;border-radius:20px;border:1.5px solid rgba(239,230,210,.5);background:transparent;color:#efe6d2;font:600 15px Barlow,sans-serif;cursor:pointer}
-.acctBtn:hover{background:rgba(255,255,255,.08)}
+.acctBtn{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-left:8px;padding:0 14px;border-radius:20px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.acctBtn:hover{background:var(--soft)}
 header .wrap{display:flex;align-items:center}header .topnav{margin-left:auto}
 .ov{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(12,10,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .ov[hidden]{display:none}
-.ovc{position:relative;width:min(420px,100%);background:#f3ead8;color:#1d1a15;border-radius:20px;padding:26px 22px 22px;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:ovIn .35s cubic-bezier(.2,.8,.3,1)}
+.ovc{position:relative;width:min(420px,100%);background:#fff;color:var(--ink);border-radius:20px;padding:26px 22px 22px;box-shadow:0 20px 60px rgba(0,0,0,.45);animation:ovIn .35s cubic-bezier(.2,.8,.3,1)}
 @keyframes ovIn{from{transform:translateY(16px) scale(.97);opacity:0}}
-#age .ovc{background:radial-gradient(ellipse at 30% 0%,#3a3631,#1d1a15 70%);color:#efe6d2;text-align:center}
-#age p{color:#d8cfbd}
-.ovlogo{font:800 28px "Saira Condensed",sans-serif;margin-bottom:10px}.ovlogo b{color:#ff7a45}
+#age .ovc{background:#fff;color:var(--ink);text-align:center}
+#age p{color:var(--mute)}
+.ovlogo{font:800 28px "Saira Condensed",sans-serif;margin-bottom:10px}.ovlogo b{color:var(--acc)}
 .ovc h2{font:800 30px/1.1 "Saira Condensed",sans-serif;margin:0 0 8px}
 .ovc p{margin:0 0 16px;line-height:1.45;color:#5a5244}
 .ovb{display:flex;gap:10px}.ovb button{flex:1}
@@ -174,17 +177,30 @@ header .wrap{display:flex;align-items:center}header .topnav{margin-left:auto}
 #acctF{display:grid;gap:10px}
 #acctF label{display:grid;gap:4px;font-weight:600;font-size:14px}
 #acctF input{min-height:46px;padding:0 14px;border:1.5px solid #cdbf9f;border-radius:12px;background:#fff;font:16px Barlow,sans-serif;color:#1d1a15}
-.swap{margin:14px 0 0;text-align:center;font-size:15px}.swap button{border:0;background:none;color:#c4461a;font:700 15px Barlow,sans-serif;cursor:pointer;padding:6px}
-.amsg{margin:8px 0 0;text-align:center;font-size:14px;color:#8a3a1a;min-height:1em}
+.swap{margin:14px 0 0;text-align:center;font-size:15px}.swap button{border:0;background:none;color:var(--acc);font:700 15px Barlow,sans-serif;cursor:pointer;padding:6px}
+.amsg{margin:8px 0 0;text-align:center;font-size:14px;color:var(--bad);min-height:1em}
 body.lock{overflow:hidden}
 @media(max-width:520px){.acctBtn span{display:none}.acctBtn{padding:0 11px}}
 </style>
 <section class="wrap find" id="find">
   <h1>Find your next build</h1>
   <p class="sub">Search your gun to see every finished build, with every part priced.</p>
-  <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun model, like Glock 19X" value="" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
+  <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun, like Glock 19X" value="" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
   <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button></div>
   <div id="results"></div>
+  <div class="wonly" id="shareWeb">
+  <h2 class="rh">Share your build</h2>
+  <form name="build-submit" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" class="subf">
+    <input type="hidden" name="form-name" value="build-submit">
+    <p hidden><label>Leave this empty<input name="bot-field"></label></p>
+    <p class="sub">Show off your setup. Send a photo and the parts you used, and we'll check it before it goes up.</p>
+    <div class="two"><label>Gun model<input name="gun" required placeholder="Glock 19X" maxlength="60"></label><label>Build name<input name="build" required placeholder="Night Ops" maxlength="60"></label></div>
+    <div class="two"><label>Your name or handle<input name="name" required maxlength="40"></label><label>Email (optional, so we can reply)<input name="email" type="email" maxlength="80"></label></div>
+    <label>Photo of your build<input name="photo" type="file" accept="image/*" required></label>
+    <label>Parts you used<textarea name="parts" rows="4" maxlength="1500" placeholder="One per line, like: RMR plate, Pro-Arms comp, X300 light"></textarea></label>
+    <button type="submit">Send for review</button>
+  </form>
+  </div>
   <h2 class="rh">How Loadout Gallery works</h2>
   <ol class="how">
     <li><b>Search your gun</b><span>Type your model to see every finished build for it.</span></li>
@@ -248,9 +264,9 @@ body.lock{overflow:hidden}
 .ars{padding:26px 18px 40px}
 .ars h1{font-size:clamp(34px,6vw,52px)}
 .astats{display:flex;gap:10px;margin:14px 0 18px;max-width:640px}
-.astats div{flex:1 1 0;background:#1d1a15;color:#efe6d2;border-radius:14px;padding:12px 14px}
-.astats b{display:block;font:800 clamp(24px,6vw,34px)/1.1 "Saira Condensed",sans-serif;color:#ff7a45}
-.astats span{font-size:14px;color:#cfc4ad}
+.astats div{flex:1 1 0;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px}
+.astats b{display:block;font:800 clamp(24px,6vw,34px)/1.1 "Saira Condensed",sans-serif;color:var(--acc)}
+.astats span{font-size:14px;color:var(--mute)}
 .acard{position:relative}.acard .card{width:100%}
 .acard .rm{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border:0;border-radius:18px;background:rgba(20,17,13,.78);color:#efe6d2;font-size:13px;font-weight:600}
 .acard .rm.sure{background:#a3271c;color:#fff}
@@ -259,7 +275,7 @@ body.lock{overflow:hidden}
 .empty a{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 18px;border-radius:22px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
 .saveb{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;max-width:520px}
 .saveb input{flex:1;min-width:160px;min-height:48px;padding:0 16px;border:2px solid var(--ink);border-radius:24px;background:var(--card);color:var(--ink);font:16px Barlow,sans-serif}
-.saveb button{min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#1d1a15;color:#efe6d2;font-weight:600}
+.saveb button{min-height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--ink);color:#fff;font-weight:600}
 .saveb button:disabled{opacity:.5}
 #saveMsg{width:100%;margin:2px 0 0;font-size:14px;color:var(--mute)}
 #saveMsg a{color:var(--acc);font-weight:600}
@@ -285,7 +301,7 @@ body.lock{overflow:hidden}
 .total strong{font:800 clamp(52px,9vw,84px)/1 "Saira Condensed",sans-serif}
 .total span{color:var(--mute)}
 .blurb{max-width:60ch;margin:12px 0 0}
-.pic{position:relative;background:#2a2723;border-radius:14px;overflow:hidden;color:#1d1a15}
+.pic{position:relative;background:#ece6db;border-radius:14px;overflow:hidden;color:#1d1a15}
 #photo{width:100%;height:auto;display:block;cursor:pointer;background:#8c8984}
 .mv{transform-box:fill-box;transform-origin:center}
 
@@ -305,19 +321,19 @@ body.lock{overflow:hidden}
 .ex #m-bar{animation:barO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-bar{animation:barI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
 .spin{transform-box:fill-box;transform-origin:center}@keyframes spO{0%,6%{transform:scaleY(1)}10%{transform:scaleY(.78)}14%{transform:scaleY(1)}18%{transform:scaleY(.78)}22%{transform:scaleY(1)}26%{transform:scaleY(.78)}30%{transform:scaleY(1)}34%,100%{transform:scaleY(1)}}@keyframes spI{0%,6%{transform:scaleY(1)}10%{transform:scaleY(.78)}14%{transform:scaleY(1)}18%{transform:scaleY(.78)}22%{transform:scaleY(1)}26%{transform:scaleY(.78)}30%{transform:scaleY(1)}34%,100%{transform:scaleY(1)}}.ex .spin{animation:spO 2.6s linear both}.as .spin{animation:spI 2.6s linear reverse both}
 .tag{opacity:0;transition:opacity .2s;font:600 20px Barlow,sans-serif;fill:#efe6d2}
-.tag .tp{font:800 28px "Saira Condensed",sans-serif;fill:#ff7a45}
+.tag .tp{font:800 28px "Saira Condensed",sans-serif;fill:#e3c79c}
 .ex .tag{cursor:pointer}.ex .tag{opacity:1;transition:opacity .5s 2.4s}
 .att.hide{display:none}
 #photo .jg{display:none}[data-look=jungle] #photo .jg{display:inline}[data-look=jungle] #photo .nj{display:none}
 #photo .hm{display:none}[data-look=hitman] #photo .hm{display:inline}[data-look=hitman] #photo .ds,[data-look=hitman] #a-comp,[data-look=hitman] #a-mw{display:none}
-.pill{fill:rgba(20,17,13,.82);stroke:#e2541b;stroke-opacity:.7;stroke-width:1.2}
-.ld{stroke:#ff7a45;stroke-width:1.6;stroke-dasharray:3 3}.dotk{fill:#ff7a45}
+.pill{fill:rgba(38,36,33,.88);stroke:#b99668;stroke-opacity:.7;stroke-width:1.2}
+.ld{stroke:#8b6a40;stroke-width:1.6;stroke-dasharray:3 3}.dotk{fill:#8b6a40}
 #rig{transform-box:view-box}
 @keyframes shk{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,0)}}
 .as #rig{animation:shk .22s 2.45s}
 .flt{opacity:0;transition:opacity .4s}.ex .flt{opacity:1;transition-delay:.9s}.asm{transition:opacity .3s .9s}.ex .asm{opacity:0;transition-delay:.7s}
 @media (prefers-reduced-motion:reduce){.ex .mv,.as .mv,.ex .spin,.as .spin{animation-duration:1ms!important}.ex .tag{transition-delay:0s}}
-.ctrl{display:flex;gap:10px;align-items:center;padding:12px;background:#2a2723}
+.ctrl{display:flex;gap:10px;align-items:center;padding:12px;background:#ece6db}
 p.hint{position:absolute;left:14px;top:10px;margin:0;font-size:13px;color:#3d3a35}
 p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,84,27,.55)}50%{box-shadow:0 0 0 10px rgba(226,84,27,0)}}
@@ -387,7 +403,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
 .card .cart{display:block;background:#bdbab4}.card .cart svg{display:block;width:100%;height:auto}
 .pt{transform-box:view-box;transition:transform .35s cubic-bezier(.7,0,1,.55)}
 .ex #artBox .pt,.stage.off .pt{transform:translate(var(--dx),var(--dy)) rotate(var(--r,0deg));transition:transform 1s cubic-bezier(.16,1,.3,1)}
-.parts{background:var(--card);border-top:4px solid var(--ink);padding:26px 0 36px}
+.parts{background:var(--card);border-top:1px solid var(--line);padding:26px 0 36px}
 .parts h2{font-size:clamp(30px,4vw,40px);margin-bottom:4px}
 .parts .sub{margin:0 0 18px}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -414,7 +430,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
 </div></section>
 
 <style>
-footer{background:#1d1a15;color:#cfc4ad;padding:24px 0 34px;font-size:14px}
+footer{background:#ebe5da;color:#5d574d;padding:24px 0 34px;font-size:14px}
 footer p{max-width:75ch;margin:0 0 8px}
 </style>
 </div>
