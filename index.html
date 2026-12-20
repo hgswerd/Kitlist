@@ -184,11 +184,6 @@ body.lock{overflow:hidden}
   <p class="sub">Search your gun to see every finished build, with every part priced.</p>
   <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun model, like Glock 19X" value="" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
   <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button></div>
-  <div class="stage" id="stage" data-look="jungle">
-    <div class="bob"><div class="spinner" id="showWrap"></div><div class="fx" id="fx" aria-hidden="true"></div></div>
-    <div class="cap"><div><small id="capGun">Featured build</small><b id="capName"></b></div><span id="capPrice"></span></div>
-    <div class="dots" id="sdots" aria-hidden="true"></div>
-  </div>
   <div id="results"></div>
   <h2 class="rh">How Loadout Gallery works</h2>
   <ol class="how">
@@ -642,60 +637,6 @@ $("saveF").addEventListener("submit",async e=>{e.preventDefault();const m=$("sav
  if(db&&uid){const t=setTimeout(()=>{if(!ready){failed=true;render()}},10000);
   try{db.collection("data/users/"+uid).onSnapshot(s=>{items=s.docs.map(d=>d.data());ready=true;failed=false;clearTimeout(t);render()},()=>{clearTimeout(t);failed=true;render()})}catch(e){clearTimeout(t);failed=true}}
  render()})();
-}
-</script>
-<script>
-{
-/* Homepage showcase. To add another gun later, give it a build with its own layered art and add {g:"gunId",b:buildIndex} here. */
-const SHOWCASE=[{g:"g19x",b:1},{g:"g19x",b:0},{g:"g19x",b:2}];
-/* viewBox shows the gun taken apart; "zoom" frames the assembled gun inside it */
-const VB={desert:{B:[-150,-125,940,535],zoom:"translateY(-7.3%) scale(1.24)"},hitman:{B:[-260,-170,1010,600],zoom:"translateY(-8.8%) scale(1.22)"}};VB.jungle=VB.desert;
-const $=i=>document.getElementById(i),stage=$("stage"),wrap=$("showWrap"),fx=$("fx");
-const src=$("photo"),svg=src.cloneNode(true);svg.id="show";svg.removeAttribute("aria-label");svg.setAttribute("aria-hidden","true");
-svg.querySelectorAll(".tag").forEach(t=>t.remove());
-svg.querySelectorAll('rect[fill="url(#spot)"],rect[fill="url(#grid)"]').forEach(r=>r.remove());
-svg.querySelectorAll("[filter]").forEach(e=>e.removeAttribute("filter"));
-svg.querySelectorAll("[id]").forEach(e=>e.id="s_"+e.id);
-svg.querySelectorAll("[fill]").forEach(e=>{const v=e.getAttribute("fill");if(v.startsWith("url(#"))e.setAttribute("fill",v.replace("url(#","url(#s_"))});
-const hitw=document.createElement("div");hitw.className="hitw";hitw.appendChild(svg);const artW=document.createElement("div");artW.className="artw";hitw.appendChild(artW);wrap.appendChild(hitw);
-const dots=$("sdots");dots.innerHTML=SHOWCASE.map(()=>"<i></i>").join("");
-const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
-let i=0,cur=SHOWCASE[0];
-const wait=ms=>new Promise(r=>setTimeout(r,ms));
-async function idle(){while(document.hidden||$("find").hidden)await wait(400)}
-function setStage(item){const K=window.KL,g=K.GUNS.find(x=>x.id===item.g),b=g.builds[item.b],look=b.look||"desert",v=VB[VB[look]?look:"desert"];cur=item;
- stage.dataset.look=look;stage.classList.remove("off");svg.style.display=g.art?"none":"";artW.innerHTML=g.art?ART.render(g.type,b.art):"";
- const keys=new Set(b.slots.map(x=>x[2]).filter(Boolean));
- ["dot","light","mw"].forEach(k=>svg.querySelector("#s_a-"+k)?.classList.toggle("hide",!keys.has(k)));
- svg.setAttribute("viewBox",v.B.join(" "));svg.style.setProperty("--ar",(v.B[2]/v.B[3]).toFixed(3));svg.style.setProperty("--zin",v.zoom);
- const tot=b.slots.reduce((a,x,j)=>a+K.S[K.pickOf(item.b,x,j)].p,0),from=b.slots.some((x,j)=>K.S[K.pickOf(item.b,x,j)].from);
- $("capGun").textContent=g.n.replace(/^VFC /,"");$("capName").textContent=b.n+" build";$("capPrice").textContent="$"+tot.toFixed(0)+(from?"+":"");
- [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===i))}
-const R=(a,b)=>a+Math.random()*(b-a);
-function burst(){if(RM)return;let h='<i class="gl"></i>';
- for(let k=0;k<28;k++){const x=R(-170,170),y=R(-40,60);h+=`<i class="em" style="--s:${R(3,7).toFixed(1)}px;--x0:${x|0}px;--y0:${y|0}px;--x1:${(x+R(-50,50))|0}px;--y1:${(y-R(70,190))|0}px;--t:${R(.9,1.6).toFixed(2)}s;--d:${R(0,.25).toFixed(2)}s"></i>`}
- for(let k=0;k<9;k++){const x=R(-190,190),y=R(-50,60);h+=`<i class="sm" style="--s:${R(130,220)|0}px;--x0:${x|0}px;--y0:${y|0}px;--x1:${(x*1.35)|0}px;--y1:${(y-R(40,110))|0}px;--t:${R(1.2,1.8).toFixed(2)}s;--d:${R(0,.15).toFixed(2)}s"></i>`}
- fx.innerHTML=h;setTimeout(()=>{fx.innerHTML=""},2200)}
-/* one smooth double spin; the next build is swapped in while the gun is edge-on */
-function twirl(next){return new Promise(res=>{if(RM){next();return res()}
- const D=1250,t0=performance.now();let swapped=false,fired=false;
- const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
- const step=now=>{const t=Math.min(1,(now-t0)/D),e=ease(t),ang=720*e,b=Math.sin(Math.PI*t);
-  wrap.style.transform=`translateY(${(-16*b).toFixed(2)}px) rotateY(${ang.toFixed(2)}deg) scale(${(1-.1*b).toFixed(4)})`;
-  if(!fired&&ang>=250){fired=true;burst();stage.classList.add("swap")}
-  if(!swapped&&ang>=450){swapped=true;next();stage.classList.remove("swap")}
-  if(t<1)requestAnimationFrame(step);else{wrap.style.transform="";res()}};
- requestAnimationFrame(step)})}
-async function loop(){
- setStage(SHOWCASE[0]);
- while(true){await idle();
-  await wait(RM?2500:700);
-  if(!RM){stage.classList.add("off");await wait(1700);await idle();
-   stage.classList.remove("off");await wait(320);
-   hitw.classList.remove("hit");void hitw.offsetWidth;hitw.classList.add("hit");await wait(700)}
-  i=(i+1)%SHOWCASE.length;
-  await twirl(()=>setStage(SHOWCASE[i]))}}
-const go=()=>window.KL?loop():setTimeout(go,100);go();
 }
 </script>
 <script>
