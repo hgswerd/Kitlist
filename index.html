@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KitList airsoft builds</title>
+<meta name="claude:search" content="A prototype airsoft build planner with Desert, Jungle and Hitman builds, community builds and a private My Arsenal page for saved guns. Search a gun model to see a grid of finished builds, tap one, then pick a build style to see every part for the kit, the total price, which store sells each part, whether it was in stock when checked, and why it fits the gun. A photo of the built pistol plays a takedown animation, with the mag dropping, the comp unscrewing and the slide lifting off, and labels each part with its price. Similar to a PC part picker for airsoft.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e6d8b8,#17140f);--card:light-dark(#f4ecda,#221e17);--ink:light-dark(#1d1a15,#efe6d2);--mute:light-dark(#5e5545,#b3a78f);--line:light-dark(#cdbb95,#3a3328);--acc:#e2541b;--ok:light-dark(#2f6b2a,#7cc46f);--bad:light-dark(#a3271c,#ff8a7a);--tan:#c2a878}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:#1d1a15;color:#efe6d2}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap}
+.logo{font:800 26px "Saira Condensed",sans-serif;letter-spacing:.5px}.logo b{color:var(--acc)}
+header small{color:#b3a78f}
+.logo{text-decoration:none;color:inherit}
+.topnav{display:flex;gap:6px}
+.topnav a{min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:20px;color:#efe6d2;text-decoration:none;font-weight:600}
+.topnav a[aria-current=page]{background:#efe6d2;color:#1d1a15}
+.guns{display:flex;gap:8px;overflow-x:auto;padding:12px 0 14px}
+.guns button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-weight:600}
+.guns button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.guns button:disabled{opacity:.5;cursor:default}
+</style>
+<header><div class="wrap"><a class="logo" href="#">Kit<b>List</b></a><nav class="topnav" aria-label="Main"><a href="#" aria-current="page">Builds</a><a href="#arsenal">My Arsenal</a></nav></div></header>
+<style>
+.find{padding:26px 18px 40px}
+.find h1{font-size:clamp(34px,6vw,52px)}
+.find .sub{margin:6px 0 16px}
+#sf{display:flex;gap:8px;max-width:640px}
+#q{flex:1;min-height:52px;padding:0 18px;font:500 17px Barlow,sans-serif;border:2px solid var(--ink);border-radius:26px;background:var(--card);color:var(--ink)}
+#q:focus{outline:3px solid var(--acc);outline-offset:2px}
+#sf button{min-height:52px;padding:0 22px;border:0;border-radius:26px;background:var(--acc);color:#fff;font-weight:600}
+.rh{margin:26px 0 12px;font:800 24px "Saira Condensed",sans-serif}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px;max-width:1100px}
+.card{display:block;text-align:left;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 0 var(--line);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.card img{display:block;width:100%;aspect-ratio:640/404;object-fit:cover;background:#bdbab4}
+.card div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px;padding:10px 14px 12px}
+.card b{font:800 22px "Saira Condensed",sans-serif}.card span{font:800 22px "Saira Condensed",sans-serif;color:var(--acc)}
+.card small{display:block;color:var(--mute);font-size:13px;padding:0 14px 12px;margin-top:-6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.chips span{color:var(--mute);font-size:14px}
+.chips button{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-size:14px;font-weight:600}
+.how{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;max-width:1100px;counter-reset:n}
+.how li{counter-increment:n;background:var(--card);border-radius:14px;padding:16px 16px 16px 60px;position:relative}
+.how li::before{content:counter(n);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:16px;background:var(--acc);color:#fff;font:800 18px/32px "Saira Condensed",sans-serif;text-align:center}
+.how b{display:block;font-size:17px}.how span{color:var(--mute);font-size:15px}
+.soon{padding:18px;border:2px dashed var(--line);border-radius:14px;color:var(--mute)}
+.back{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 14px;border:2px solid var(--ink);border-radius:22px;background:transparent;font-weight:600}
+</style>
+<section class="wrap find" id="find">
+  <h1>Find a build</h1>
+  <p class="sub">Search your gun to see every finished build, then tap one to take it apart.</p>
+  <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun model, like Glock 19X" value="Glock 19X" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
+  <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button><button type="button">AAP-01</button><button type="button">Hi-Capa</button><button type="button">M4</button></div>
+  <div id="results"></div>
+  <h2 class="rh">How KitList works</h2>
+  <ol class="how">
+    <li><b>Search your gun</b><span>Type your model to see every finished build for it.</span></li>
+    <li><b>Pick a build</b><span>Compare looks and total prices side by side.</span></li>
+    <li><b>Take it apart</b><span>See each part come off with its price, then get the exact store link for every piece.</span></li>
+  </ol>
+<style>
+.subf{max-width:720px;background:var(--card);border-radius:14px;padding:18px;display:grid;gap:12px}
+.subf label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.subf input{min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Barlow,sans-serif;width:100%}
+.subf input[type=file]{padding:8px}
+.subf .sub{margin:0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.subf fieldset{border:2px dashed var(--line);border-radius:10px;padding:12px;display:grid;gap:10px;margin:0}
+.subf legend{font-weight:600;padding:0 6px}
+.prt{display:grid;grid-template-columns:2fr 1.2fr .8fr 2fr auto;gap:6px;align-items:center}
+@media(max-width:640px){.prt{grid-template-columns:1fr 1fr}.prt input:first-child,.prt input:nth-child(4){grid-column:1/-1}}
+.prt button,.ghost{min-height:44px;padding:0 14px;border:2px solid var(--line);border-radius:8px;background:transparent;font-weight:600}
+#subBtn{min-height:52px;border:0;border-radius:26px;background:var(--acc);color:#fff;font-weight:600}
+.subf :disabled{opacity:.5;cursor:default}
+#prev{max-width:100%;max-height:240px;border-radius:10px;object-fit:cover}
+#subMsg{margin:0;font-weight:600}
+.cb details{padding:0 14px 12px}.cb summary{cursor:pointer;color:var(--acc);font-weight:600;min-height:32px}
+.cb ul,.rv ul{margin:6px 0 0;padding-left:18px;font-size:14px}
+.rv{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;padding:14px;background:var(--card);border-radius:14px;margin-bottom:10px;max-width:1100px}
+.rv img{width:100%;border-radius:8px}
+.acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.acts button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:transparent;font-weight:600}
+.acts .ok{background:var(--ok);border-color:var(--ok);color:#fff}
+@media(max-width:560px){.rv{grid-template-columns:1fr}}
+</style>
+  <div id="comm" hidden><h2 class="rh">Community builds</h2><div class="grid" id="commGrid"></div></div>
+  <div id="review" hidden><h2 class="rh">Waiting for review <span id="revN"></span></h2><p class="sub">Approve a build to show it under Community builds. Rejecting deletes it and its photo.</p><div id="revList"></div></div>
+  <h2 class="rh">Share your build</h2>
+  <form id="subf" class="subf">
+    <p class="sub" id="subNote">Upload a photo and list the parts you added. Every build is checked before it goes up.</p>
+    <div class="two"><label>Gun model<input name="gun" required placeholder="Glock 19X" maxlength="60"></label><label>Build name<input name="bname" required placeholder="Night Ops" maxlength="60"></label></div>
+    <label>Your name or handle<input name="by" required maxlength="40"></label>
+    <label>Photo of your build<input name="photo" type="file" accept="image/*" required></label>
+    <img id="prev" alt="Preview of your photo" hidden>
+    <fieldset><legend>Parts you added</legend><div id="prow" style="display:grid;gap:10px"></div><button type="button" id="addp" class="ghost">+ Add a part</button></fieldset>
+    <button type="submit" id="subBtn">Send for review</button>
+    <p id="subMsg" role="status"></p>
+  </form>
+</section>
+<style>
+.ars{padding:26px 18px 40px}
+.ars h1{font-size:clamp(34px,6vw,52px)}
+.astats{display:flex;gap:10px;margin:14px 0 18px;max-width:640px}
+.astats div{flex:1 1 0;background:#1d1a15;color:#efe6d2;border-radius:14px;padding:12px 14px}
+.astats b{display:block;font:800 clamp(24px,6vw,34px)/1.1 "Saira Condensed",sans-serif;color:#ff7a45}
+.astats span{font-size:14px;color:#cfc4ad}
+.acard{position:relative}.acard .card{width:100%}
+.acard .rm{position:absolute;top:8px;right:8px;min-height:36px;padding:0 12px;border:0;border-radius:18px;background:rgba(20,17,13,.78);color:#efe6d2;font-size:13px;font-weight:600}
+.acard .rm.sure{background:#a3271c;color:#fff}
+.empty{background:var(--card);border-radius:14px;padding:22px;max-width:640px}
+.empty .sub{margin:6px 0 0}
+.empty a{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;padding:0 18px;border-radius:22px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600}
+.saveb{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;max-width:520px}
+.saveb input{flex:1;min-width:160px;min-height:48px;padding:0 16px;border:2px solid var(--ink);border-radius:24px;background:var(--card);color:var(--ink);font:16px Barlow,sans-serif}
+.saveb button{min-height:48px;padding:0 20px;border:0;border-radius:24px;background:#1d1a15;color:#efe6d2;font-weight:600}
+.saveb button:disabled{opacity:.5}
+#saveMsg{width:100%;margin:2px 0 0;font-size:14px;color:var(--mute)}
+#saveMsg a{color:var(--acc);font-weight:600}
+</style>
+<section class="wrap ars" id="arsenal" hidden>
+  <h1>My Arsenal</h1>
+  <p class="sub">Every build you save lands here, with its exact parts and what your whole collection is worth. Only you can see your arsenal.</p>
+  <div class="astats" id="astats" hidden><div><b id="aCount">0</b><span>guns saved</span></div><div><b id="aValue">$0</b><span>collection value</span></div><div><b id="aParts">0</b><span>parts in total</span></div></div>
+  <div class="grid" id="aGrid"></div>
+  <div id="aEmpty"></div>
+</section>
+<div id="detail" hidden>
+<div class="wrap"><button class="back" id="back" type="button">← All builds</button></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding:8px 0 28px}
+.hero h1{font-size:clamp(36px,6vw,56px)}
+.sub{color:var(--mute);margin:6px 0 16px}
+.builds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.builds button{min-height:44px;padding:0 16px;border:2px solid var(--ink);background:transparent;border-radius:6px;font-weight:600}
+.builds button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.total strong{font:800 clamp(52px,9vw,84px)/1 "Saira Condensed",sans-serif}
+.total span{color:var(--mute)}
+.blurb{max-width:60ch;margin:12px 0 0}
+.pic{position:relative;background:#2a2723;border-radius:14px;overflow:hidden;color:#1d1a15}
+#photo{width:100%;height:auto;display:block;cursor:pointer;background:#8c8984}
+.mv{transform-box:fill-box;transform-origin:center}
+
+@keyframes magO{0%{transform:translate(0px,0px)}24%{transform:translate(78px,222px)}32%{transform:translate(78px,222px)}50%{transform:translate(176px,14px) rotate(19.3deg)}100%{transform:translate(176px,14px) rotate(19.3deg)}}@keyframes magI{0%{transform:translate(0px,0px)}24%{transform:translate(78px,222px)}32%{transform:translate(78px,222px)}50%{transform:translate(176px,14px) rotate(19.3deg)}100%{transform:translate(176px,14px) rotate(19.3deg)}}
+@keyframes supO{0%{transform:translate(0px,0px)}6%{transform:translate(0px,0px)}36%{transform:translate(-44px,0px)}58%{transform:translate(-70px,-150px)}100%{transform:translate(-70px,-150px)}}@keyframes supI{0%{transform:translate(0px,0px)}6%{transform:translate(0px,0px)}36%{transform:translate(-44px,0px)}58%{transform:translate(-70px,-150px)}100%{transform:translate(-70px,-150px)}}
+.ex #m-sup{animation:supO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-sup{animation:supI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+.ex #m-mag{animation:magO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-mag{animation:magI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+@keyframes compO{0%{transform:translate(0px,0px) }6%{transform:translate(0px,0px) }34%{transform:translate(-26px,0px) }54%{transform:translate(-80px,-30px) }100%{transform:translate(-80px,-30px) }}@keyframes compI{0%{transform:translate(0px,0px) }6%{transform:translate(0px,0px) }34%{transform:translate(-26px,0px) }54%{transform:translate(-80px,-30px) }100%{transform:translate(-80px,-30px) }}
+.ex #m-comp{animation:compO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-comp{animation:compI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+@keyframes lightO{0%{transform:translate(0px,0px) }14%{transform:translate(0px,0px) }36%{transform:translate(-46px,0px) }58%{transform:translate(-50px,130px) }100%{transform:translate(-50px,130px) }}@keyframes lightI{0%{transform:translate(0px,0px) }14%{transform:translate(0px,0px) }36%{transform:translate(-46px,0px) }58%{transform:translate(-50px,130px) }100%{transform:translate(-50px,130px) }}
+.ex #m-light{animation:lightO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-light{animation:lightI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+@keyframes mwO{0%{transform:translate(0px,0px) }28%{transform:translate(0px,0px) }52%{transform:translate(-30px,92px) }100%{transform:translate(-30px,92px) }}@keyframes mwI{0%{transform:translate(0px,0px) }28%{transform:translate(0px,0px) }52%{transform:translate(-30px,92px) }100%{transform:translate(-30px,92px) }}
+.ex #m-mw{animation:mwO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-mw{animation:mwI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+@keyframes slideO{0%{transform:translate(0px,0px) }44%{transform:translate(0px,0px) }66%{transform:translate(-40px,0px) }88%{transform:translate(-40px,-100px) }100%{transform:translate(-40px,-100px) }}@keyframes slideI{0%{transform:translate(0px,0px) }44%{transform:translate(0px,0px) }66%{transform:translate(-40px,0px) }88%{transform:translate(-40px,-100px) }100%{transform:translate(-40px,-100px) }}
+.ex #m-slide{animation:slideO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-slide{animation:slideI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+@keyframes barO{0%{transform:translate(0px,0px) }44%{transform:translate(0px,0px) }66%{transform:translate(-40px,0px) }88%{transform:translate(-40px,-46px) }100%{transform:translate(-40px,-46px) }}@keyframes barI{0%{transform:translate(0px,0px) }44%{transform:translate(0px,0px) }66%{transform:translate(-40px,0px) }88%{transform:translate(-40px,-46px) }100%{transform:translate(-40px,-46px) }}
+.ex #m-bar{animation:barO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-bar{animation:barI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+.spin{transform-box:fill-box;transform-origin:center}@keyframes spO{0%,6%{transform:scaleY(1)}10%{transform:scaleY(.78)}14%{transform:scaleY(1)}18%{transform:scaleY(.78)}22%{transform:scaleY(1)}26%{transform:scaleY(.78)}30%{transform:scaleY(1)}34%,100%{transform:scaleY(1)}}@keyframes spI{0%,6%{transform:scaleY(1)}10%{transform:scaleY(.78)}14%{transform:scaleY(1)}18%{transform:scaleY(.78)}22%{transform:scaleY(1)}26%{transform:scaleY(.78)}30%{transform:scaleY(1)}34%,100%{transform:scaleY(1)}}.ex .spin{animation:spO 2.6s linear both}.as .spin{animation:spI 2.6s linear reverse both}
+.tag{opacity:0;transition:opacity .2s;font:600 20px Barlow,sans-serif;fill:#efe6d2}
+.tag .tp{font:800 28px "Saira Condensed",sans-serif;fill:#ff7a45}
+.ex .tag{cursor:pointer}.ex .tag{opacity:1;transition:opacity .5s 2.4s}
+.att.hide{display:none}
+#photo .jg{display:none}[data-look=jungle] #photo .jg{display:inline}[data-look=jungle] #photo .nj{display:none}
+#photo .hm{display:none}[data-look=hitman] #photo .hm{display:inline}[data-look=hitman] #photo .ds,[data-look=hitman] #a-comp,[data-look=hitman] #a-mw{display:none}
+.pill{fill:rgba(20,17,13,.82);stroke:#e2541b;stroke-opacity:.7;stroke-width:1.2}
+.ld{stroke:#ff7a45;stroke-width:1.6;stroke-dasharray:3 3}.dotk{fill:#ff7a45}
+#rig{transform-box:view-box}
+@keyframes shk{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,0)}}
+.as #rig{animation:shk .22s 2.45s}
+.flt{opacity:0;transition:opacity .4s}.ex .flt{opacity:1;transition-delay:.9s}.asm{transition:opacity .3s .9s}.ex .asm{opacity:0;transition-delay:.7s}
+@media (prefers-reduced-motion:reduce){.ex .mv,.as .mv,.ex .spin,.as .spin{animation-duration:1ms!important}.ex .tag{transition-delay:0s}}
+.ctrl{display:flex;gap:10px;align-items:center;padding:12px;background:#2a2723}
+.hint{position:absolute;left:14px;top:10px;margin:0;font-size:13px;color:#3d3a35}
+.hint{transition:opacity .3s}.ex .hint{opacity:0}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(226,84,27,.55)}50%{box-shadow:0 0 0 10px rgba(226,84,27,0)}}
+#explode.hint{animation:pulse 1.8s ease-in-out 3}
+#explode{flex:1;min-height:48px;padding:0 16px;border:0;border-radius:24px;background:var(--acc);color:#fff;font-weight:600}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="wrap hero">
+  <div>
+    <h1 id="gunName"></h1>
+    <p class="sub" id="gunNote"></p>
+    <div class="builds" id="builds" role="group" aria-label="Choose a build"></div>
+    <div class="total"><strong id="total">$0</strong><span id="count"></span></div>
+    <p class="blurb" id="blurb"></p>
+    <form class="saveb" id="saveF"><input id="nick" maxlength="40" placeholder="Name your gun, like Night Ops" aria-label="Name for this gun" autocomplete="off"><button type="submit" id="saveBtn">Save to my arsenal</button><p id="saveMsg" role="status"></p></form>
+  </div>
+  <div class="pic" id="pic">
+    <svg id="photo" viewBox="0 0 640 404" role="img" aria-label="The finished build. Tap to take it apart and see each part's price.">
+      <defs>
+        <radialGradient id="spot" cx="50%" cy="45%" r="62%"><stop class="s0" offset="0" stop-color="#d6d3cd"/><stop class="s1" offset="1" stop-color="#8c8984"/></radialGradient>
+        <linearGradient id="fde" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4bb8c"/><stop offset="1" stop-color="#9a8058"/></linearGradient>
+        <linearGradient id="magg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94805f"/><stop offset=".5" stop-color="#b09a74"/><stop offset="1" stop-color="#7d6a4c"/></linearGradient>
+        <linearGradient id="steel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b665e"/><stop offset=".35" stop-color="#2f2c28"/><stop offset=".7" stop-color="#1a1816"/><stop offset="1" stop-color="#3a3631"/></linearGradient>
+        <pattern id="thr" width="4" height="30" patternUnits="userSpaceOnUse"><rect width="4" height="30" fill="#2a2724"/><rect width="1.6" height="30" fill="#77716a"/></pattern>
+        <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#000" stroke-opacity=".05"/></pattern>
+        <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-opacity=".45"/></filter>
+      </defs>
+      <rect x="-200" y="-200" width="1100" height="900" fill="url(#spot)"/>
+      <rect x="-200" y="-200" width="1100" height="900" fill="url(#grid)"/>
+      <g id="rig">
+      <ellipse cx="320" cy="392" rx="250" ry="12" fill="#000" opacity=".22"/>
+      <g class="mv" id="m-mag"><g transform="translate(486,381) rotate(-19.3)"><image class="ds nj" href="mag2.webp"  x="-38" y="-262" width="76" height="262" filter="url(#sh)"/><image class="jg" href="mag2_od.webp" x="-38" y="-262" width="76" height="262" filter="url(#sh)"/><image class="hm" href="mag.webp" x="-45" y="-300" width="90" height="300" filter="url(#sh)"/></g></g>
+      <image class="ds nj" href="frame.webp" x="90" y="114.1" width="460" height="264" filter="url(#sh)"/><image class="hm" href="frame_blk.webp" x="90" y="114.1" width="460" height="264" filter="url(#sh)"/><image class="jg" href="frame_od.webp" x="90" y="114.1" width="460" height="264" filter="url(#sh)"/>
+      <g class="att" id="a-mw">
+        <g class="mv" id="m-mw"><path class="asm" d="M428 365 L540 363 L545 377 L423 379 Z" fill="url(#fde)"/><path class="asm" d="M428 365 L540 363" stroke="#f3e2bf" stroke-opacity=".6" stroke-width="1.2"/><path class="asm" d="M423 379 L545 377" stroke="#3b2f1e" stroke-opacity=".5" stroke-width="1.2"/>
+        <image class="flt" href="magwell.webp" x="440" y="300" width="124" height="82"/>
+        <text class="tag" data-key="mw" data-ax="452" data-ay="336" x="372" y="318" text-anchor="middle"><tspan class="tn">Magwell</tspan><tspan class="tp" x="372" dy="26"></tspan></text></g>
+      </g>
+      <g class="mv" id="m-bar">
+        <image href="barrel.webp" x="84" y="64" width="226" height="42" filter="url(#sh)"/>
+        <text class="tag" data-key="comp" id="t-bar" data-ax="304" data-ay="84" x="336" y="100" text-anchor="start"><tspan class="tn">Threaded barrel</tspan><tspan class="tp" x="330" dy="26"></tspan></text>
+      </g>
+      <g class="mv" id="m-slide">
+        <image class="ds nj" href="slide.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/><image class="hm" href="slide_blk.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/><image class="jg" href="slide_od.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/>
+        <text class="tag" data-key="fin" id="t-fin" data-ax="200" data-ay="56" x="200" y="22" text-anchor="middle"><tspan class="tn">Cerakote finish</tspan><tspan class="tp" x="200" dy="26"></tspan></text>
+        <g class="att" id="a-dot"><image href="rmr.webp" x="412" y="12" width="95" height="52" filter="url(#sh)"/>
+        <text class="tag" data-key="dot" data-ax="500" data-ay="30" x="566" y="36" text-anchor="start"><tspan class="tn">Red dot + plate</tspan><tspan class="tp" x="566" dy="26"></tspan></text></g>
+      </g>
+      <g class="att" id="a-comp"><g class="mv" id="m-comp"><g class="spin"><image class="nj" href="comp.webp" x="64" y="63" width="50" height="49" preserveAspectRatio="none" filter="url(#sh)"/><image class="jg" href="comp_blk.webp" x="64" y="63" width="50" height="49" preserveAspectRatio="none" filter="url(#sh)"/></g>
+        <text class="tag" data-key="comp2" data-ax="89" data-ay="110" x="89" y="146" text-anchor="middle"><tspan class="tn">Comp</tspan><tspan class="tp" x="89" dy="26"></tspan></text></g></g>
+      <g class="att hm" id="a-sup"><g class="mv" id="m-sup"><g class="spin"><image href="sup.webp" x="-132" y="59" width="250" height="52" filter="url(#sh)"/></g>
+        <text class="tag" data-key="sup" data-ax="-7" data-ay="112" x="-7" y="146" text-anchor="middle"><tspan class="tn">Suppressor</tspan><tspan class="tp" x="-7" dy="26"></tspan></text></g></g>
+      <text class="tag" data-key="gun" id="t-gun" data-ax="330" data-ay="240" x="292" y="300" text-anchor="middle"><tspan class="tn">Glock 19X (gun)</tspan><tspan class="tp" x="292" dy="26"></tspan></text>
+      <text class="tag" data-key="xmag" id="t-mag" data-ax="612" data-ay="404" x="612" y="436" text-anchor="middle"><tspan class="tn">Extended mag</tspan><tspan class="tp" x="612" dy="26"></tspan></text>
+      <g class="att" id="a-light"><g class="mv" id="m-light"><image class="nj ds" href="light_de.webp" x="38" y="134" width="200" height="83" filter="url(#sh)"/><image class="hm" href="light.webp" x="38" y="134" width="200" height="83" filter="url(#sh)"/><image class="jg" href="light_tlr.webp" x="58" y="140" width="184" height="68" filter="url(#sh)"/>
+        <text class="tag" data-key="light" data-ax="138" data-ay="214" x="138" y="252" text-anchor="middle"><tspan class="tn">Light</tspan><tspan class="tp" x="138" dy="26"></tspan></text></g></g>
+      </g>
+    </svg>
+    <p class="hint" id="hint">Tap the gun to take it apart</p>
+    <div class="ctrl"><button id="explode" class="hint" type="button">Take it apart</button></div>
+  </div>
+</section>
+
+<style>
+.parts{background:var(--card);border-top:4px solid var(--ink);padding:26px 0 36px}
+.parts h2{font-size:clamp(30px,4vw,40px);margin-bottom:4px}
+.parts .sub{margin:0 0 18px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#share{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:transparent;font-weight:600}
+.row.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{background:rgba(226,84,27,.18)}100%{background:transparent}}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.slot{font:800 20px "Saira Condensed",sans-serif;color:var(--acc)}
+.nm{font-weight:600;font-size:17px}
+.meta{color:var(--mute);font-size:14px;margin-top:2px}
+.fit{font-size:14px;margin-top:6px}.fit::before{content:"✓ ";color:var(--ok);font-weight:700}
+.st{display:inline-block;font-size:13px;font-weight:600;margin-top:6px;padding:2px 8px;border-radius:4px;border:1px solid currentColor}
+.st.in{color:var(--ok)}.st.out{color:var(--bad)}.st.na{color:var(--mute)}
+.alts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.alts button{min-height:36px;padding:4px 10px;border:1px dashed var(--line);background:transparent;border-radius:6px;font-size:14px;text-align:left}
+.buy{text-align:right}
+.price{font:800 26px "Saira Condensed",sans-serif;display:block}
+.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:var(--ink);color:var(--bg);border-radius:6px;text-decoration:none;font-weight:600;margin-top:4px;white-space:nowrap}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.buy{text-align:left;display:flex;align-items:center;gap:14px}}
+</style>
+<section class="parts"><div class="wrap">
+  <div class="ph"><h2>Parts list</h2><button id="share" type="button">Copy parts list</button></div>
+  <p class="sub">Tap a dashed option to swap a part. The total updates. Tap a price on the taken-apart gun to jump to it here.</p>
+  <div id="list"></div>
+</div></section>
+
+<style>
+footer{background:#1d1a15;color:#cfc4ad;padding:24px 0 34px;font-size:14px}
+footer p{max-width:75ch;margin:0 0 8px}
+</style>
+</div>
+<footer><div class="wrap">
+  <p><b>Prototype.</b> Prices were copied from each store's product page on Dec 19, 2026. A stock label says "checked" only where the page was read that day; the rest still need the live stock checker.</p>
+  <p>Once KitList joins store affiliate programs, some links may earn a small commission at no extra cost to you. It never changes the price you pay.</p>
+  <p>Fit notes come from each store's compatibility listing. Before buying, check the part works with your exact gun version (for example, Gen 5 plates for the VFC 19X).</p>
+</div></footer>
+
+<script>
+{
+const S={raid:{n:"EMG Sun Optics Raid Pistol Dot",s:"Evike",p:159.99,u:"https://www.evike.com/products/26237/",st:"in",f:"RMR footprint, fits the plate"},
+mini:{n:"EMG Miniature Red Dot Reflex Sight",s:"Evike",p:65,u:"https://evike.com/products/103139",st:"out",f:"RMR footprint, fits the plate"},
+arc9:{n:"RGW ARC9 threaded barrel + Sparc comp (black)",s:"RedWolf",p:49.99,u:"https://www.redwolfairsoft.com/rgw-arc9-threaded-barrel-with-sparc-v2-g5-compensator-for-vfc-glock-45-19x-gbb-pistol-bk.html",st:"out",f:"Listed for VFC Glock 45 / 19X. Barrel and comp in one"},
+killer:{n:"Pro Arms Killer-style threaded barrel + comp (black)",s:"RedWolf",p:65.99,u:"https://www.redwolfairsoft.com/pro-arms-killer-style-threaded-outer-barrel-w-compensator-for-vfc-g19x-g19-gen4-g45-bk-14mm-ccw.html",st:"na",f:"Listed for VFC G19X. Drop-in, comp comes off without tools"},
+pabarrel:{n:"Pro-Arms CNC threaded outer barrel (black)",s:"Evike",p:48,u:"https://evike.com/products/14341",st:"na",f:"Listed for Elite Force (VFC) G19X. 14mm CCW threads for the comp"},
+arcomp:{n:"Pro Arms AR-style compensator (FDE)",s:"RedWolf",p:31.99,u:"https://www.redwolfairsoft.com/pro-arms-ar-style-compensator-for-umarex-vfc-g17-gen5-g19-gen-4-g19x-g45-fde.html",st:"na",f:"Listed for VFC G19X. Needs a 14mm CCW threaded barrel"},
+sotac:{n:"SOTAC X300U weapon light (DE)",s:"RedWolf",p:29.69,u:"https://redwolfairsoft.com/sotac-x300u-flashlight-weapon-light-de.html",st:"na",f:"Picatinny mount fits the 19X rail; X300 size fits the holster"},
+ne:{n:"Night Evolution X300U 500 lm (Dark Earth)",s:"Airsoft Station",p:54.95,u:"https://www.airsoftstation.com/night-evolution-x300u-500-lumens-flashlight-dark-earth",st:"na",f:"Picatinny mount fits the 19X rail; X300 size fits the holster"},
+paplate:{n:"Pro-Arms RMR mounting plate (Gen 5 version)",s:"Airsoft Extreme",p:20.69,u:"https://www.airsoftextreme.com/pro-arms-rmr-mounting-plate-for-elite-force-glock.html",st:"na",f:"Pick the Gen 5 option, which is listed for the 19X"},
+rwa:{n:"RWA Glock red dot plate with raised sights",s:"RedWolf",p:38.99,u:"https://www.redwolfairsoft.com/rwa-glock-red-dot-plates-rmr-mount-base-for-vfc-glock-exa.html",st:"na",f:"Listed for VFC 19X. Raised iron sights line up with the dot"},
+holster:{n:"Matrix adjustable Kydex holster (tan)",s:"Evike",p:29,u:"https://www.evike.com/products/111209/Matrix-Lightweight-Adjustable-Kydex-Tactical-Hardshell-Holster-for-Elite-Force-GLOCK-Series-GBB-Airsoft-Pistols/",st:"na",f:"Listed for Elite Force 19X with an X300U-size light"},
+mw:{n:"Pro Arms Killer-style magwell (FDE)",s:"RedWolf",p:39.99,u:"https://www.redwolfairsoft.com/pro-arms-killer-style-magwell-for-umarex-vfc-glock-19x-glock-17-gen-5-glock-45-gbb-airsoft-fde.html",st:"na",f:"Listed for VFC 19X. Drop-in, no cutting"},
+acsup:{n:"Angel Custom mock suppressor (black)",s:"Evike",p:28,u:"https://www.evike.com/products/49417/",st:"in",f:"14mm CCW threads, screws onto the threaded barrel. 110mm long"},
+mbsup:{n:"Madbull Whisper mock suppressor (short)",s:"Evike",p:19.95,u:"https://evike.com/products/100409",st:"in",f:"14mm CCW threads, fits the threaded barrel. 80mm long"},
+sotacbk:{n:"SOTAC X300U weapon light (black)",s:"RedWolf",p:29.69,u:"https://www.redwolfairsoft.com/sotac-x300u-flashlight-weapon-light-black.html",st:"na",f:"Picatinny mount fits the 19X rail; X300 size fits the holster"},
+holsterbk:{n:"Matrix adjustable Kydex holster (black)",s:"Evike",p:29,u:"https://www.evike.com/products/111207/",st:"na",f:"Listed for Elite Force 19X with an X300U-size light"},
+extmag:{n:"Elite Force extended gas magazine (black)",s:"Evike",p:64.95,u:"https://www.evike.com/products/91761/",st:"in",f:"Listed for Elite Force G19X, G17 and G18. About 48 rounds"},
+g19x:{n:"Umarex / Elite Force Glock 19X GBB (tan)",s:"RedWolf",p:131.99,u:"https://www.redwolfairsoft.com/redwolf/airsoft/Gas_Blow_Back_Pistols_Umarex_Umarex_Glock_19X_Tan_by_VFC.htm",st:"na",f:"The base gun. Comes with a 22-round gas mag"},
+g19xev:{n:"Elite Force Glock 19X GBB (tan)",s:"Evike",p:189.95,u:"https://www.evike.com/products/91758/",st:"na",f:"The base gun. Comes with a gas mag"},
+ckod:{n:"Cerakote service: OD green slide + frame",s:"RedWolf",p:39,from:1,u:"https://www.redwolfairsoft.com/cerakote-service-for-pistols.html",st:"na",f:"The 19X only ships in tan. Starting price; covering slide, frame and barrel costs more, so get a quote"},
+ckbk:{n:"Cerakote service: black slide + frame",s:"RedWolf",p:39,from:1,u:"https://www.redwolfairsoft.com/cerakote-service-for-pistols.html",st:"na",f:"The 19X only ships in tan. Starting price; covering slide, frame and barrel costs more, so get a quote"},
+mag:{n:"Elite Force 20rd gas magazine (tan)",s:"Evike",p:49.95,u:"https://www.evike.com/products/91759/Elite-Force-20rd-Magazine-for-GLOCK-G19X-Airsoft-GBB-Pistols-Color-Tan/",st:"na",f:"Factory magazine for the Elite Force G19X"}};
+
+const GUNS=[{id:"g19x",n:"VFC Glock 19X",note:"Elite Force / Umarex licensed, made by VFC. Gas blowback.",builds:[
+ {n:"Desert",look:"desert",d:"Comp, light, dot and magwell in tan where it's offered, for the least money. Comp is a threaded barrel plus a screw-on comp.",slots:[
+  ["Gun",["g19x","g19xev"],"gun"],["Barrel",["arc9","pabarrel"],"comp"],["Comp",["arcomp"],"comp2"],["Light",["sotac","ne"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["mini","raid"],"dot"],["Holster",["holster"]],["Magwell",["mw"],"mw"]]},
+ {n:"Jungle",look:"jungle",d:"All OD green, slide and frame, with blacked-out parts: one-piece black comp barrel, black weapon light and a black red dot.",slots:[
+  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckod"],"fin"],["Barrel + comp",["killer","arc9"],"comp"],["Light",["sotacbk","ne"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["raid","mini"],"dot"],["Holster",["holsterbk","holster"]]]},
+ {n:"Hitman",look:"hitman",d:"Blacked out and suppressed: threaded barrel, mock suppressor, black light, red dot and a long black extended mag.",slots:[
+  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"comp"],["Suppressor",["acsup","mbsup"],"sup"],["Light",["sotacbk","sotac"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["raid","mini"],"dot"],["Holster",["holsterbk","holster"]],["Extended mag",["extmag"],"xmag"]]},
+]},
+ {id:"aap",n:"AAP-01",soon:1},{id:"hc",n:"Hi-Capa",soon:1},{id:"m4",n:"M4 AEG",soon:1}];
+
+const $p=o=>(o.from?"from $":"$")+o.p.toFixed(2);
+const ST={in:"In stock · checked Dec 19",out:"Sold out online · checked Dec 19",na:"Stock not checked yet"};
+const $=i=>document.getElementById(i);
+let st={g:"g19x",b:0,pick:{}};
+
+function draw(){
+ const g=GUNS.find(x=>x.id===st.g),b=g.builds[st.b];
+ $("gunName").textContent=g.n;$("gunNote").textContent=g.note;
+ $("builds").innerHTML=g.builds.map((x,i)=>`<button data-b="${i}" aria-pressed="${i===st.b}">${x.n}</button>`).join("");
+ $("blurb").textContent=b.d;
+ let tot=0;const grp={};
+ $("list").innerHTML=b.slots.map((s,i)=>{
+  const k=`${st.b}-${i}`,opts=s[1];
+  let cur=st.pick[k]??opts.find(o=>S[o].st!=="out")??opts[0];
+  const p=S[cur];tot+=p.p;if(s[2])grp[s[2]]=(grp[s[2]]||0)+p.p
+  const alts=opts.filter(o=>o!==cur).map(o=>`<button data-k="${k}" data-o="${o}">Swap: ${S[o].n} · ${S[o].s} ${$p(S[o])}${S[o].st==="out"?" (sold out)":""}</button>`).join("");
+  return `<div class="row" data-key="${s[2]||""}"><div class="slot">${s[0]}</div><div><div class="nm">${p.n}</div><div class="meta">${p.s}</div><div class="fit">${p.f}</div><span class="st ${p.st}">${ST[p.st]}</span>${alts?`<div class="alts">${alts}</div>`:""}</div><div class="buy"><span class="price">${$p(p)}</span><a class="go" href="${p.u}" target="_blank" rel="noopener">Open at ${p.s}</a></div></div>`}).join("");
+ const anyFrom=b.slots.some((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].from);
+ $("total").textContent="$"+tot.toFixed(2)+(anyFrom?"+":"");
+ $("count").textContent=`${b.slots.length} parts · ${new Set(b.slots.map((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].s)).size} stores`;
+ ["dot","light","mw"].forEach(id=>{const g=$("a-"+id);g.classList.toggle("hide",!grp[id]);g.querySelector(".tp").textContent=grp[id]?"$"+grp[id].toFixed(2):""});
+ const look=b.look||"desert";pic.dataset.look=look;V=VB[look];photo.setAttribute("viewBox",(ex?V.B:V.A).join(" "));
+ $("t-fin").style.display=grp.fin?"":"none";if($("t-fin").previousElementSibling?.classList.contains("lbl"))$("t-fin").previousElementSibling.style.display=grp.fin?"":"none";
+ $("t-fin").querySelector(".tp").textContent=grp.fin?"from $"+grp.fin.toFixed(2):"";
+ $("t-gun").querySelector(".tp").textContent=grp.gun?"$"+grp.gun.toFixed(2):"";
+ $("t-mag").querySelector(".tn").textContent=look==="hitman"?"Extended mag":"Mag (comes with gun)";
+ $("a-sup").querySelector(".tp").textContent=grp.sup?"$"+grp.sup.toFixed(2):"";$("t-mag").querySelector(".tp").textContent=grp.xmag?"$"+grp.xmag.toFixed(2):"included";
+ const set=!grp.comp2&&look!=="hitman";$("a-comp").querySelector(".tp").textContent=grp.comp2?"$"+grp.comp2.toFixed(2):"with barrel";
+ $("t-bar").querySelector(".tn").textContent=set?"Barrel + comp set":"Threaded barrel";$("t-bar").querySelector(".tp").textContent=grp.comp?"$"+grp.comp.toFixed(2):"";
+ window.kitPills?.();
+
+ window.claude?.hot?.snapshot?.(()=>st);
+}
+const pic=$("pic"),photo=$("photo"),VB={desert:{A:[0,0,640,404],B:[-72,-104,822,604]},hitman:{A:[-150,-40,790,500],B:[-236,-150,930,700]}};VB.jungle=VB.desert;let V=VB.desert;let ex=false,raf;
+function zoom(to){cancelAnimationFrame(raf);const from=photo.getAttribute("viewBox").split(" ").map(Number),t0=performance.now(),D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1100;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?4*k**3:1-(-2*k+2)**3/2;photo.setAttribute("viewBox",from.map((v,i)=>v+(to[i]-v)*e).join(" "));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+let zt;window.kitToggle=()=>{ex=!ex;pic.classList.toggle("ex",ex);pic.classList.toggle("as",!ex);$("explode").textContent=ex?"Put it back together":"Take it apart";clearTimeout(zt);if(ex)zoom(V.B);else zt=setTimeout(()=>zoom(V.A),1500)};
+photo.addEventListener("click",e=>{const tg=e.target.closest(".tag");
+ if(ex&&tg){const t=tg.matches("text")?tg:tg.nextElementSibling,k=t?.dataset.key,row=k&&document.querySelector(`#list .row[data-key="${k}"]`);
+  if(row){row.scrollIntoView({behavior:"smooth",block:"center"});row.classList.remove("flash");void row.offsetWidth;row.classList.add("flash");return}}
+ window.kitToggle()});
+$("explode").addEventListener("click",()=>$("explode").classList.remove("hint"),{once:true});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){$("q").value=b.textContent;results()}});
+$("share").addEventListener("click",async()=>{const g=GUNS.find(x=>x.id===st.g),b=g.builds[st.b];
+ const lines=b.slots.map((s,i)=>{const o=S[pickOf(st.b,s,i)];return `- ${s[0]}: ${o.n} (${o.s}) ${$p(o)}\n  ${o.u}`});
+ const txt=`KitList: ${g.n} ${b.n} build, ${$("total").textContent}\n${lines.join("\n")}\n${location.href}`;
+ let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(err){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e2){}ta.remove()}
+ $("share").textContent=ok?"Copied!":"Copy failed";setTimeout(()=>$("share").textContent="Copy parts list",1800)});
+const NS="http://www.w3.org/2000/svg";
+function pills(){document.querySelectorAll("#photo text.tag").forEach(t=>{let g=t.previousElementSibling;if(!g||!g.classList.contains("lbl")){g=document.createElementNS(NS,"g");g.setAttribute("class","tag lbl"+(t.classList.contains("hm")?" hm":""));g.innerHTML='<line class="ld"/><circle class="dotk" r="3.5"/><rect class="pill" rx="9"/>';t.before(g)}
+ g.style.display=t.style.display;
+ const b=t.getBBox(),r=g.querySelector("rect"),x=b.x-12,y=b.y-6,w=b.width+24,h=b.height+12;Object.entries({x,y,width:w,height:h}).forEach(([k,v])=>r.setAttribute(k,v));
+ const ax=+t.dataset.ax,ay=+t.dataset.ay,px=Math.max(x,Math.min(ax,x+w)),py=Math.max(y,Math.min(ay,y+h)),l=g.querySelector("line");
+ if(!isNaN(ax)){l.setAttribute("x1",ax);l.setAttribute("y1",ay);l.setAttribute("x2",px);l.setAttribute("y2",py);g.querySelector("circle").setAttribute("cx",ax);g.querySelector("circle").setAttribute("cy",ay)}})}
+window.kitPills=pills;document.fonts?.ready.then(pills);
+document.addEventListener("click",e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.id==="explode"){window.kitToggle();return}
+ if(t.dataset.open){const [g,i]=t.dataset.open.split(":");location.hash=`build-${g}-${i}`;return}
+ if(t.dataset.b!=null){location.hash=`build-${st.g}-${t.dataset.b}`;return}
+ else if(t.dataset.k){st.pick[t.dataset.k]=t.dataset.o;draw()}
+});
+const pickOf=(bi,s,i)=>st.pick[`${bi}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0];
+const totalOf=(g,bi)=>g.builds[bi].slots.reduce((a,s,i)=>a+S[pickOf(bi,s,i)].p,0);
+const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,"");
+function results(){const q=norm($("q").value),hits=GUNS.filter(g=>!q||norm(g.n).includes(q)||q.includes(norm(g.n).replace("vfc","")));
+ const live=hits.filter(g=>!g.soon),soon=hits.filter(g=>g.soon);
+ $("results").innerHTML=(live.map(g=>`<h2 class="rh">${g.n} · ${g.builds.length} builds</h2><div class="grid">${g.builds.map((b,i)=>`<button class="card" data-open="${g.id}:${i}"><img src="thumb_${b.look}.webp" alt="${b.n} build of the ${g.n}"><div><b>${b.n}</b><span>$${totalOf(g,i).toFixed(0)}${g.builds[i].slots.some((s,j)=>S[pickOf(i,s,j)].from)?"+":""}</span></div><small>${b.slots.length} parts · tap to take it apart</small></button>`).join("")}</div>`).join(""))
+  +(soon.length?`<h2 class="rh">Coming soon</h2><div class="grid">${soon.map(g=>`<div class="soon">${g.n} builds are on the way.</div>`).join("")}</div>`:"")
+  +(!hits.length?`<p class="sub">No builds for that gun yet. Try “Glock 19X”.</p>`:"")}
+function reset(){if(ex){ex=false;pic.classList.remove("ex","as");$("explode").textContent="Take it apart";clearTimeout(zt)}}
+function route(){const m=location.hash.match(/^#build-([a-z0-9]+)-(\d+)$/);const d=$("detail"),f=$("find"),isA=location.hash==="#arsenal";
+ $("arsenal").hidden=!isA;document.querySelectorAll(".topnav a").forEach((x,i)=>i===(isA?1:0)?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
+ if(isA){d.hidden=true;f.hidden=true;window.arsRender?.();scrollTo(0,0);return}
+ $("saveMsg").textContent="";
+ if(m&&GUNS.find(g=>g.id===m[1]&&!g.soon)){st.g=m[1];st.b=+m[2];reset();d.hidden=false;f.hidden=true;draw();scrollTo(0,0)}else{d.hidden=true;f.hidden=false;results()}}
+$("sf").addEventListener("submit",e=>{e.preventDefault();results()});$("q").addEventListener("input",results);
+$("back").addEventListener("click",()=>{location.hash="";});
+addEventListener("hashchange",route);
+window.KL={S,GUNS,get st(){return st},pickOf,route};
+const start=d=>{if(d&&d.g)st=d;route()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//i.test(u||"")?u:"";
+const money=n=>"$"+(+n||0).toFixed(2);
+const tot=ps=>(ps||[]).reduce((a,p)=>a+(+p.price||0),0);
+const norm=x=>String(x||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const img=id=>"/_blob/"+encodeURIComponent(id||"");
+const li=ps=>(ps||[]).map(p=>`<li>${safeUrl(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener nofollow">${esc(p.name)}</a>`:esc(p.name)}${p.store?` · ${esc(p.store)}`:""}${p.price?` · ${money(p.price)}`:""}</li>`).join("");
+let db=null,assets=null,comm=[],pend=new Map();
+const F=$("subf"),msg=t=>$("subMsg").textContent=t;
+function partRow(){const d=document.createElement("div");d.className="prt";d.innerHTML='<input aria-label="Part name" placeholder="Part, like RMR plate" maxlength="100"><input aria-label="Store" placeholder="Store" maxlength="40"><input aria-label="Price in dollars" type="number" min="0" step="0.01" placeholder="Price"><input aria-label="Link to the part" type="url" placeholder="https:// link (optional)" maxlength="400"><button type="button" aria-label="Remove part">✕</button>';d.querySelector("button").onclick=()=>d.remove();$("prow").appendChild(d)}
+function resetRows(){$("prow").innerHTML="";partRow();partRow()}
+resetRows();$("addp").onclick=partRow;
+F.elements.photo.addEventListener("change",e=>{const f=e.target.files[0],p=$("prev");if(f){p.src=URL.createObjectURL(f);p.hidden=false}else p.hidden=true});
+async function shrink(file){try{const b=await createImageBitmap(file),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);c.getContext("2d").drawImage(b,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(x=>r(x||file),"image/jpeg",.85))}catch(e){return file}}
+function cards(){const q=norm($("q").value),list=comm.filter(b=>!q||norm(b.gun).includes(q)||q.includes(norm(b.gun)));$("comm").hidden=!list.length;
+ $("commGrid").innerHTML=list.map(b=>`<div class="card cb"><img src="${img(b.photo)}" alt="${esc(b.name)} build of the ${esc(b.gun)}" loading="lazy"><div><b>${esc(b.name)}</b><span>${money(tot(b.parts))}</span></div><small>${esc(b.gun)} · by ${esc(b.by)}</small><details><summary>${(b.parts||[]).length} parts</summary><ul>${li(b.parts)}</ul></details></div>`).join("")}
+$("q").addEventListener("input",cards);$("sf").addEventListener("submit",()=>setTimeout(cards));$("chips").addEventListener("click",()=>setTimeout(cards));
+function review(){$("review").hidden=!pend.size;$("revN").textContent=pend.size?`(${pend.size})`:"";
+ $("revList").innerHTML=[...pend.values()].sort((a,b)=>(a.sentAt||0)-(b.sentAt||0)).map(b=>`<div class="rv" data-id="${esc(b.id)}"><img src="${img(b.photo)}" alt="Submitted photo of ${esc(b.name)}"><div><b>${esc(b.name)}</b> · ${esc(b.gun)} · by ${esc(b.by)} · ${money(tot(b.parts))}<ul>${li(b.parts)}</ul><div class="acts"><button type="button" class="ok" data-act="ok">Approve</button><button type="button" data-act="no">Reject</button></div></div></div>`).join("")}
+$("revList").addEventListener("click",async e=>{const bt=e.target.closest("button[data-act]");if(!bt||!db)return;const id=bt.closest(".rv").dataset.id,b=pend.get(id);if(!b)return;bt.disabled=true;
+ try{if(bt.dataset.act==="ok"){await db.doc("community/"+id).set({...b,approvedAt:Date.now()});await db.doc("submissions/"+id).delete()}
+  else{await db.doc("submissions/"+id).delete();try{await assets?.delete(b.photo)}catch(x){}}}
+ catch(err){bt.disabled=false;bt.textContent="Only the owner can do this"}});
+F.addEventListener("submit",async e=>{e.preventDefault();if(!db||!assets)return;const el=F.elements;
+ const parts=[...$("prow").children].map(r=>{const i=r.querySelectorAll("input");return{name:i[0].value.trim(),store:i[1].value.trim(),price:Math.round((+i[2].value||0)*100)/100,url:safeUrl(i[3].value.trim())}}).filter(p=>p.name);
+ if(!parts.length){msg("Add at least one part.");return}
+ const file=el.photo.files[0];if(!file){msg("Add a photo of your build.");return}
+ $("subBtn").disabled=true;msg("Uploading your photo…");
+ try{const up=await assets.upload(await shrink(file)),id=rid();
+  await db.doc("submissions/"+id).set({id,gun:el.gun.value.trim(),name:el.bname.value.trim(),by:el.by.value.trim(),photo:up.id,parts,sentAt:Date.now()});
+  F.reset();$("prev").hidden=true;resetRows();msg("Thanks! Your build was sent for review.")}
+ catch(err){msg("Couldn't send it: "+(err?.message||"please try again"))}
+ finally{$("subBtn").disabled=false}});
+(async()=>{const c=window.claude;
+ try{db=c?.use?await c.use("db"):null}catch(e){db=null}
+ try{assets=c?.use?await c.use("assets"):null}catch(e){assets=null}
+ if(db){db.collection("community").onSnapshot(s=>{comm=s.docs.map(d=>d.data()).sort((a,b)=>(b.approvedAt||0)-(a.approvedAt||0));cards()},()=>{});
+  try{db.collection("submissions").onSnapshot(s=>{pend=new Map(s.docs.map(d=>{const v=d.data();return[v.id,v]}));review()},()=>{$("review").hidden=true})}catch(e){}}
+ if(!db||!assets){$("subNote").textContent=db?"Sending builds is invite-only for now. Ask the site owner for an invite.":"Sign in to Claude to send your build.";[...F.elements].forEach(x=>x.disabled=true)}
+})();
+}
+</script>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const K=()=>window.KL;
+let db=null,uid=null,items=[],ready=false,failed=false;
+const money=n=>"$"+Math.round(n).toLocaleString();
+const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const buildOf=it=>{const g=K().GUNS.find(x=>x.id===it.gun);return g&&g.builds&&g.builds[it.b]?{g,b:g.builds[it.b]}:null};
+const itemTotal=it=>{const x=buildOf(it);if(!x)return 0;return x.b.slots.reduce((a,s,i)=>{const o=K().S[(it.picks||[])[i]]||K().S[s[1][0]];return a+(o?o.p:0)},0)};
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+function empty(title,body,link){const w=$("aEmpty");w.innerHTML="";const box=el("div","empty");box.append(el("b","",title),el("p","sub",body));if(link){const a=el("a","",link);a.href="#";box.append(a)}w.append(box)}
+function render(){const grid=$("aGrid");grid.innerHTML="";$("aEmpty").innerHTML="";
+ if(!db||!uid){$("astats").hidden=true;empty("Sign in to start your arsenal.","Your arsenal uses your Claude account. Open this page while you're signed in to claude.ai, and your saved guns follow you to any device.");return}
+ if(failed){$("astats").hidden=true;empty("Couldn't load your arsenal.","Check your connection and open this page again.");return}
+ if(!ready){$("astats").hidden=true;$("aEmpty").append(el("p","sub","Loading your arsenal…"));return}
+ const list=items.filter(buildOf).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
+ $("astats").hidden=!list.length;
+ $("aCount").textContent=list.length;$("aValue").textContent=money(list.reduce((a,it)=>a+itemTotal(it),0));$("aParts").textContent=list.reduce((a,it)=>a+buildOf(it).b.slots.length,0);
+ if(!list.length){empty("Your arsenal is empty.","Open any build, give it a name and tap \"Save to my arsenal\". It shows up here with all its parts.","Browse builds");return}
+ list.forEach(it=>{const x=buildOf(it),w=el("div","acard"),c=el("button","card");c.type="button";c.dataset.arsopen=it.id;
+  const im=el("img");im.src="thumb_"+(x.b.look||"desert")+".webp";im.alt="";const row=el("div");row.append(el("b","",it.nick||x.b.n),el("span","",money(itemTotal(it))));
+  const when=it.savedAt?new Date(it.savedAt).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"";
+  c.append(im,row,el("small","",`${x.g.n} · ${x.b.n} · ${x.b.slots.length} parts${when?" · saved "+when:""}`));
+  const rm=el("button","rm","Remove");rm.type="button";rm.dataset.arsrm=it.id;w.append(c,rm);grid.append(w)})}
+window.arsRender=render;
+$("aGrid").addEventListener("click",async e=>{const o=e.target.closest("[data-arsopen]"),r=e.target.closest("[data-arsrm]");
+ if(r){e.stopPropagation();if(!r.classList.contains("sure")){r.classList.add("sure");r.textContent="Tap again to remove";setTimeout(()=>{if(r.isConnected){r.classList.remove("sure");r.textContent="Remove"}},3500);return}
+  r.disabled=true;try{await db.doc("data/users/"+uid+"/"+r.dataset.arsrm).delete()}catch(err){r.disabled=false;r.textContent="Couldn't remove"}return}
+ if(o){const it=items.find(x=>x.id===o.dataset.arsopen);if(!it)return;const x=buildOf(it);(it.picks||[]).forEach((p,i)=>{if(K().S[p])K().st.pick[`${it.b}-${i}`]=p});
+  const h=`#build-${it.gun}-${it.b}`;if(location.hash===h)K().route();else location.hash=h}});
+$("saveF").addEventListener("submit",async e=>{e.preventDefault();const m=$("saveMsg");
+ if(!db||!uid){m.textContent="Sign in to claude.ai to save builds to your arsenal.";return}
+ const st=K().st,g=K().GUNS.find(x=>x.id===st.g),b=g.builds[st.b];
+ const id=rid(),doc={id,gun:st.g,b:st.b,picks:b.slots.map((s,i)=>K().pickOf(st.b,s,i)),nick:$("nick").value.trim().slice(0,40),savedAt:Date.now()};
+ $("saveBtn").disabled=true;m.textContent="Saving…";
+ try{await db.doc("data/users/"+uid+"/"+id).set(doc);$("nick").value="";m.textContent="";m.append("Saved! ");const a=el("a","","See it in My Arsenal");a.href="#arsenal";m.append(a)}
+ catch(err){m.textContent="Couldn't save. Saving is invite-only for now, so ask the site owner for access."}
+ finally{$("saveBtn").disabled=false}});
+(async()=>{const c=window.claude;
+ try{db=c?.use?await c.use("db"):null}catch(e){db=null}
+ try{const u=c?.use?await c.use("user"):null;uid=u?await u.id():null}catch(e){uid=null}
+ if(db&&uid){const t=setTimeout(()=>{if(!ready){failed=true;render()}},10000);
+  try{db.collection("data/users/"+uid).onSnapshot(s=>{items=s.docs.map(d=>d.data());ready=true;failed=false;clearTimeout(t);render()},()=>{clearTimeout(t);failed=true;render()})}catch(e){clearTimeout(t);failed=true}}
+ render()})();
+}
+</script>
+</body>
+</html>
