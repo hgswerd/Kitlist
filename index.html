@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KitList airsoft builds</title>
+<title>Loadout Gallery airsoft builds</title>
 <meta name="claude:search" content="A prototype airsoft build planner with Desert, Jungle and Hitman builds, community builds and a private My Arsenal page for saved guns. Search a gun model to see a grid of finished builds, tap one, then pick a build style to see every part for the kit, the total price, which store sells each part, whether it was in stock when checked, and why it fits the gun. A photo of the built pistol plays a takedown animation, with the mag dropping, the comp unscrewing and the slide lifting off, and labels each part with its price. Similar to a PC part picker for airsoft.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
@@ -34,7 +34,7 @@ header small{color:#b3a78f}
 .guns button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .guns button:disabled{opacity:.5;cursor:default}
 </style>
-<header><div class="wrap"><a class="logo" href="#">Kit<b>List</b></a><nav class="topnav" aria-label="Main"><a href="#" aria-current="page">Builds</a><a href="#arsenal">My Arsenal</a></nav></div></header>
+<header><div class="wrap"><a class="logo" href="#">Loadout<b>Gallery</b></a><nav class="topnav" aria-label="Main"><a href="#" aria-current="page">Builds</a><a href="#arsenal">My Arsenal</a></nav></div></header>
 <style>
 .find{padding:26px 18px 40px}
 .find h1{font-size:clamp(34px,6vw,52px)}
@@ -60,13 +60,51 @@ header small{color:#b3a78f}
 .soon{padding:18px;border:2px dashed var(--line);border-radius:14px;color:var(--mute)}
 .back{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 14px;border:2px solid var(--ink);border-radius:22px;background:transparent;font-weight:600}
 </style>
+<style>
+.stage{position:relative;margin:22px 0 6px;max-width:1100px;border-radius:20px;overflow:hidden;isolation:isolate;background:#222}
+.bgl{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;z-index:-1}
+.bg-jungle{background:radial-gradient(ellipse at 50% 42%,#7d8a5f 0%,#46533a 55%,#232b1d 100%)}
+.bg-desert{background:radial-gradient(ellipse at 50% 42%,#ead6ab 0%,#c4a774 55%,#8a6f48 100%)}
+.bg-hitman{background:radial-gradient(ellipse at 50% 42%,#55555c 0%,#2a2a2f 55%,#0e0e10 100%)}
+.stage[data-look=jungle] .bg-jungle,.stage[data-look=desert] .bg-desert,.stage[data-look=hitman] .bg-hitman{opacity:1}
+.bob{cursor:pointer;animation:bob 4.5s ease-in-out infinite;transition:opacity .45s}
+.bob.fade{opacity:0}
+@keyframes bob{0%,100%{transform:translateY(-6px)}50%{transform:translateY(8px)}}
+#show{display:block;width:100%;height:min(52vh,470px);min-height:240px}
+.cap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:rgba(15,13,10,.72);color:#efe6d2}
+.cap div{flex:1}.cap small{display:block;color:#cfc4ad;font-size:13px}
+.cap b{font:800 26px/1.1 "Saira Condensed",sans-serif}
+.cap span{font:800 30px "Saira Condensed",sans-serif;color:#ff7a45}
+#capGo{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--acc);color:#fff;font-weight:600}
+.dots{position:absolute;top:12px;right:14px;display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:4px;background:rgba(255,255,255,.35);transition:width .3s,background .3s}
+.dots i.on{width:22px;background:#ff7a45}
+#show .mv,#show .spin{transform-box:fill-box;transform-origin:center}
+#show .jg{display:none}[data-look=jungle] #show .jg{display:inline}[data-look=jungle] #show .nj{display:none}
+#show .hm{display:none}[data-look=hitman] #show .hm{display:inline}[data-look=hitman] #show .ds,[data-look=hitman] #s_a-comp,[data-look=hitman] #s_a-mw{display:none}
+#s_rig{transform-box:view-box}.as #s_rig{animation:shk .22s 2.45s}
+.stage.ex #s_m-sup{animation:supO 2.6s cubic-bezier(.45,0,.25,1) both}.stage.as #s_m-sup{animation:supI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+.stage.ex #s_m-mag{animation:magO 2.6s cubic-bezier(.45,0,.25,1) both}.stage.as #s_m-mag{animation:magI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+.stage.ex #s_m-comp{animation:compO 2.6s cubic-bezier(.45,0,.25,1) both}.stage.as #s_m-comp{animation:compI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+.stage.ex #s_m-light{animation:lightO 2.6s cubic-bezier(.45,0,.25,1) both}.stage.as #s_m-light{animation:lightI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+.stage.ex #s_m-mw{animation:mwO 2.6s cubic-bezier(.45,0,.25,1) both}.stage.as #s_m-mw{animation:mwI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+.stage.ex #s_m-slide{animation:slideO 2.6s cubic-bezier(.45,0,.25,1) both}.stage.as #s_m-slide{animation:slideI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+.stage.ex #s_m-bar{animation:barO 2.6s cubic-bezier(.45,0,.25,1) both}.stage.as #s_m-bar{animation:barI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
+@media (prefers-reduced-motion:reduce){.bob{animation:none}}
+</style>
 <section class="wrap find" id="find">
-  <h1>Find a build</h1>
-  <p class="sub">Search your gun to see every finished build, then tap one to take it apart.</p>
+  <h1>Find your next build</h1>
+  <p class="sub">Search your gun to see every finished build, with every part priced.</p>
   <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun model, like Glock 19X" value="Glock 19X" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
   <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button><button type="button">AAP-01</button><button type="button">Hi-Capa</button><button type="button">M4</button></div>
+  <div class="stage" id="stage" data-look="jungle">
+    <div class="bgl bg-jungle"></div><div class="bgl bg-desert"></div><div class="bgl bg-hitman"></div>
+    <div class="bob" id="showWrap" role="button" tabindex="0" aria-label="Featured build. Tap to open it."></div>
+    <div class="cap"><div><small id="capGun">Featured build</small><b id="capName"></b></div><span id="capPrice"></span><button type="button" id="capGo">See this build</button></div>
+    <div class="dots" id="sdots" aria-hidden="true"></div>
+  </div>
   <div id="results"></div>
-  <h2 class="rh">How KitList works</h2>
+  <h2 class="rh">How Loadout Gallery works</h2>
   <ol class="how">
     <li><b>Search your gun</b><span>Type your model to see every finished build for it.</span></li>
     <li><b>Pick a build</b><span>Compare looks and total prices side by side.</span></li>
@@ -366,7 +404,7 @@ $("explode").addEventListener("click",()=>$("explode").classList.remove("hint"),
 $("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){$("q").value=b.textContent;results()}});
 $("share").addEventListener("click",async()=>{const g=GUNS.find(x=>x.id===st.g),b=g.builds[st.b];
  const lines=b.slots.map((s,i)=>{const o=S[pickOf(st.b,s,i)];return `- ${s[0]}: ${o.n} (${o.s}) ${$p(o)}\n  ${o.u}`});
- const txt=`KitList: ${g.n} ${b.n} build, ${$("total").textContent}\n${lines.join("\n")}\n${location.href}`;
+ const txt=`Loadout Gallery: ${g.n} ${b.n} build, ${$("total").textContent}\n${lines.join("\n")}\n${location.href}`;
  let ok=false;try{await navigator.clipboard.writeText(txt);ok=true}catch(err){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{ok=document.execCommand("copy")}catch(e2){}ta.remove()}
  $("share").textContent=ok?"Copied!":"Copy failed";setTimeout(()=>$("share").textContent="Copy parts list",1800)});
 const NS="http://www.w3.org/2000/svg";
@@ -496,6 +534,46 @@ $("saveF").addEventListener("submit",async e=>{e.preventDefault();const m=$("sav
  if(db&&uid){const t=setTimeout(()=>{if(!ready){failed=true;render()}},10000);
   try{db.collection("data/users/"+uid).onSnapshot(s=>{items=s.docs.map(d=>d.data());ready=true;failed=false;clearTimeout(t);render()},()=>{clearTimeout(t);failed=true;render()})}catch(e){clearTimeout(t);failed=true}}
  render()})();
+}
+</script>
+<script>
+{
+/* Homepage showcase. To add another gun later, give it a build with its own layered art and add {g:"gunId",b:buildIndex} here. */
+const SHOWCASE=[{g:"g19x",b:1},{g:"g19x",b:0},{g:"g19x",b:2}];
+const VB={desert:{A:[-60,-40,760,428],B:[-150,-125,940,535]},hitman:{A:[-170,-60,830,467],B:[-260,-170,1010,600]}};VB.jungle=VB.desert;
+const $=i=>document.getElementById(i),stage=$("stage"),wrap=$("showWrap");
+const src=$("photo"),svg=src.cloneNode(true);svg.id="show";svg.removeAttribute("aria-label");svg.setAttribute("aria-hidden","true");
+svg.querySelectorAll(".tag").forEach(t=>t.remove());
+const spot=svg.querySelector('rect[fill="url(#spot)"]');spot&&spot.remove();const grid=svg.querySelector('rect[fill="url(#grid)"]');grid&&grid.remove();
+svg.querySelectorAll("[id]").forEach(e=>e.id="s_"+e.id);
+svg.querySelectorAll("[filter],[fill]").forEach(e=>["filter","fill"].forEach(a=>{const v=e.getAttribute(a);if(v&&v.startsWith("url(#"))e.setAttribute(a,v.replace("url(#","url(#s_"))}));
+wrap.appendChild(svg);
+const dots=$("sdots");dots.innerHTML=SHOWCASE.map(()=>"<i></i>").join("");
+const RM=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let raf,i=0,cur=SHOWCASE[0];
+function zoom(to,D){cancelAnimationFrame(raf);const from=svg.getAttribute("viewBox").split(" ").map(Number),t0=performance.now();D=RM?1:D;
+ const step=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?4*k**3:1-(-2*k+2)**3/2;svg.setAttribute("viewBox",from.map((v,j)=>v+(to[j]-v)*e).join(" "));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function idle(){while(document.hidden||$("find").hidden)await wait(500)}
+function setStage(item){const K=window.KL,g=K.GUNS.find(x=>x.id===item.g),b=g.builds[item.b],look=b.look||"desert";cur=item;
+ stage.dataset.look=look;stage.classList.remove("ex","as");
+ const keys=new Set(b.slots.map(x=>x[2]).filter(Boolean));
+ ["dot","light","mw"].forEach(k=>svg.querySelector("#s_a-"+k)?.classList.toggle("hide",!keys.has(k)));
+ svg.setAttribute("viewBox",VB[look].A.join(" "));
+ const tot=b.slots.reduce((a,x,j)=>a+K.S[K.pickOf(item.b,x,j)].p,0),from=b.slots.some((x,j)=>K.S[K.pickOf(item.b,x,j)].from);
+ $("capGun").textContent=g.n.replace(/^VFC /,"");$("capName").textContent=b.n+" build";$("capPrice").textContent="$"+tot.toFixed(0)+(from?"+":"");
+ [...dots.children].forEach((d,j)=>d.classList.toggle("on",j===i))}
+async function loop(){
+ while(true){await idle();const item=SHOWCASE[i],look=window.KL.GUNS.find(x=>x.id===item.g).builds[item.b].look||"desert";
+  setStage(item);wrap.classList.remove("fade");
+  if(!RM){await wait(1800);await idle();
+   stage.classList.add("ex");zoom(VB[look].B,1100);await wait(4200);await idle();
+   stage.classList.remove("ex");stage.classList.add("as");setTimeout(()=>zoom(VB[look].A,1100),1500);await wait(3400)}
+  else await wait(4000);
+  wrap.classList.add("fade");await wait(450);i=(i+1)%SHOWCASE.length}}
+const open=()=>{location.hash=`build-${cur.g}-${cur.b}`};
+wrap.addEventListener("click",open);wrap.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open()}});$("capGo").addEventListener("click",open);
+const go=()=>window.KL?loop():setTimeout(go,100);go();
 }
 </script>
 </body>
