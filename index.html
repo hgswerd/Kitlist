@@ -428,7 +428,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
 .slot{font:800 20px "Saira Condensed",sans-serif;color:var(--acc)}
 .nm{font-weight:600;font-size:17px}
 .meta{color:var(--mute);font-size:14px;margin-top:2px}
-.fit{font-size:14px;margin-top:6px}.fit::before{content:"✓ ";color:var(--ok);font-weight:700}.fit.warn::before{content:"! ";color:var(--bad)}.nx{margin-top:8px;padding:8px 10px;border-left:3px solid #b8862b;background:#f7eedb;border-radius:4px;font-size:14px;color:#4a3b1f}
+.fit{font-size:14px;margin-top:6px}.fit::before{content:"✓ ";color:var(--ok);font-weight:700}.nopic{aspect-ratio:640/404;display:grid;place-content:center;gap:6px;text-align:center;padding:24px;color:var(--mute);background:repeating-linear-gradient(135deg,#ece6dc 0 14px,#e6dfd3 14px 28px)}.nopic b{font:700 26px Barlow,sans-serif;color:var(--ink)}.fit.warn::before{content:"! ";color:var(--bad)}.nx{margin-top:8px;padding:8px 10px;border-left:3px solid #b8862b;background:#f7eedb;border-radius:4px;font-size:14px;color:#4a3b1f}
 .st{display:inline-block;font-size:13px;font-weight:600;margin-top:6px;padding:2px 8px;border-radius:4px;border:1px solid currentColor}
 .st.in{color:var(--ok)}.st.out{color:var(--bad)}.st.na{color:var(--mute)}
 .alts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
@@ -514,9 +514,10 @@ function draw(){
  $("total").textContent="$"+tot.toFixed(2)+(anyFrom?"+":"");
  $("count").textContent=`${b.slots.length} parts · ${(n=>n+(n===1?" store":" stores"))(new Set(b.slots.map((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].s)).size)}`;
  ["dot","light","mw"].forEach(id=>{const g=$("a-"+id);g.classList.toggle("hide",!grp[id]);g.querySelector(".tp").textContent=grp[id]?"$"+grp[id].toFixed(2):""});
- const isArt=!!b.cut;photo.style.display=isArt?"none":"";$("artBox").hidden=!isArt;
- if(isArt){const pr={};b.slots.forEach((s,i)=>{if(s[2]){const o=S[pickOf(st.b,s,i)];pr[s[2]]=$p(o)}});const ck=st.g+st.b+JSON.stringify(pr);if($("artBox").dataset.k!==ck){$("artBox").dataset.k=ck;const cl={};b.slots.forEach((s,i)=>{if(s[2]&&S[pickOf(st.b,s,i)].nx)cl[s[2]]=1});$("artBox").innerHTML=CUT({...b,close:Object.keys(cl).length?cl:null},pr)}}
- const look=isArt?"desert":(b.look||"desert");pic.dataset.look=look;V=isArt?{A:b.cut.A,B:b.cut.B}:VB[look];tgt().setAttribute("viewBox",(ex?V.B:V.A).join(" "));
+ const noPic=!!g.comm&&!b.cut,isArt=!!b.cut||noPic;photo.style.display=isArt?"none":"";$("artBox").hidden=!isArt;$("explode").hidden=noPic;$("hint").hidden=noPic;
+ if(noPic){$("artBox").dataset.k="";$("artBox").innerHTML=`<div class="nopic"><b>Planned build</b><span>No photo yet. Every part below is checked to fit this gun and links to the store.</span></div>`}
+ if(isArt&&!noPic){const pr={};b.slots.forEach((s,i)=>{if(s[2]){const o=S[pickOf(st.b,s,i)];pr[s[2]]=$p(o)}});const ck=st.g+st.b+JSON.stringify(pr);if($("artBox").dataset.k!==ck){$("artBox").dataset.k=ck;const cl={};b.slots.forEach((s,i)=>{if(s[2]&&S[pickOf(st.b,s,i)].nx)cl[s[2]]=1});$("artBox").innerHTML=CUT({...b,close:Object.keys(cl).length?cl:null},pr)}}
+ const look=isArt?"desert":(b.look||"desert");pic.dataset.look=look;V=b.cut?{A:b.cut.A,B:b.cut.B}:VB[look];tgt().setAttribute("viewBox",(ex?V.B:V.A).join(" "));
  $("t-fin").style.display=grp.fin?"":"none";if($("t-fin").previousElementSibling?.classList.contains("lbl"))$("t-fin").previousElementSibling.style.display=grp.fin?"":"none";
  $("t-fin").querySelector(".tp").textContent=grp.fin?"from $"+grp.fin.toFixed(2):"";
  $("t-gun").querySelector(".tp").textContent=grp.gun?"$"+grp.gun.toFixed(2):"";
@@ -533,7 +534,7 @@ const tgt=()=>photo.style.display==="none"?($("cutSvg")||photo):photo;
 function zoom(to){cancelAnimationFrame(raf);const el=tgt(),from=el.getAttribute("viewBox").split(" ").map(Number),t0=performance.now(),D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1100;
  const step=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?4*k**3:1-(-2*k+2)**3/2;el.setAttribute("viewBox",from.map((v,i)=>v+(to[i]-v)*e).join(" "));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}
 let zt;window.kitToggle=()=>{ex=!ex;pic.classList.toggle("ex",ex);pic.classList.toggle("as",!ex);$("explode").textContent=ex?"Put it back together":"Take it apart";clearTimeout(zt);if(ex)zoom(V.B);else zt=setTimeout(()=>zoom(V.A),1500)};
-const picClick=e=>{const tg=e.target.closest(".tag");
+const picClick=e=>{if(photo.style.display==="none"&&!$("cutSvg"))return;const tg=e.target.closest(".tag");
  if(ex&&tg){const t=tg.matches("text")?tg:tg.nextElementSibling,k=t?.dataset.key,row=k&&document.querySelector(`#list .row[data-key="${k}"]`);
   if(row){row.scrollIntoView({behavior:"smooth",block:"center"});row.classList.remove("flash");void row.offsetWidth;row.classList.add("flash");return}}
  window.kitToggle()};
