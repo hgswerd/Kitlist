@@ -32,7 +32,7 @@ window.COMMUNITY = [
         dir: "community/henrys-build/",
         A: [50,-205,1920,1212], B: [-320,-440,2700,1705],
         layers: [
-          {k:"mag",   img:"cut_mag.webp",   x:894, y:360, w:170, h:471, o1:[0,260],  o2:[-300,380], key:"cmag",   tag:[1110,640,"start",1064,600], name:"Mag"},
+          {k:"mag",   img:"cut_mag.webp",   x:1590,y:520, w:170, h:471, o1:[0,30],   o2:[-20,60],  key:"cmag",   tag:[1575,800,"end",1590,780], name:"Mag"},
           {k:"grip",  img:"cut_grip.webp",  x:518, y:310, w:272, h:95,  o1:[0,90],   o2:[500,330], key:"cgrip", tag:[654,450,"middle",654,402], name:"Foregrip"},
           {k:"base",  img:"cut_base.webp",  x:308, y:142, w:1199,h:461, key:"cgun", tag:[760,470,"middle",700,330], name:"Calico Jack M4 (gun)"},
           {k:"stock", img:"cut_stock.webp", x:1503,y:235, w:444, h:310, o1:[110,0],  o2:[330,330], key:"cstock", tag:[1725,620,"middle",1725,545], name:"Stock"},
