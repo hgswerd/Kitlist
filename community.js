@@ -22,9 +22,9 @@ window.COMMUNITY = [
                nx:"The builder listed \"Mag\". This is the Calico Jack's own tan mag, which matches the photo. The pull tab on the bottom of the builder's mag is an add-on that isn't included."}
   },
   gun: {
-    id: "cjm4", comm: {by:"Hgswerd", added:"2026-12-20"},
+    id: "cjm4", comm: {by:"Hgswerd", added:"2026-12-20", real:true},
     n: "Matrix \"Calico Jack\" M4",
-    note: "Community build by Hgswerd. Metal M4 AEG made by Double Eagle.",
+    note: "Real build by Hgswerd, from their own photos. Metal M4 AEG made by Double Eagle.",
     builds: [{
       n: "Henry's build", look: "cj-henry",
       d: "Tan Calico Jack with a SIG red dot, a mock PEQ-15 box, an angled M-LOK foregrip, a long mock suppressor and a PRS-style stock. Multicam wraps on the handguard and grip. The builder didn't name every exact part, so parts marked \"Closest match\" fit this gun but may not be the exact ones in the photos.",
