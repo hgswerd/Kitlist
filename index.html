@@ -339,6 +339,8 @@ body.lock{overflow:hidden}
 @keyframes mwO{0%{transform:translate(0px,0px) }28%{transform:translate(0px,0px) }52%{transform:translate(-30px,92px) }100%{transform:translate(-30px,92px) }}@keyframes mwI{0%{transform:translate(0px,0px) }28%{transform:translate(0px,0px) }52%{transform:translate(-30px,92px) }100%{transform:translate(-30px,92px) }}
 .ex #m-mw{animation:mwO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-mw{animation:mwI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
 @keyframes slideO{0%{transform:translate(0px,0px) }44%{transform:translate(0px,0px) }66%{transform:translate(-40px,0px) }88%{transform:translate(-40px,-100px) }100%{transform:translate(-40px,-100px) }}@keyframes slideI{0%{transform:translate(0px,0px) }44%{transform:translate(0px,0px) }66%{transform:translate(-40px,0px) }88%{transform:translate(-40px,-100px) }100%{transform:translate(-40px,-100px) }}
+#a-brl{opacity:0;transition:opacity .2s}.ex #a-brl{opacity:1;transition:opacity .5s 1.5s}
+@keyframes dotO{0%,70%{transform:translate(0,0)}100%{transform:translate(40px,-12px)}}@keyframes dotI{0%,70%{transform:translate(0,0)}100%{transform:translate(40px,-12px)}}.ex #m-dot{animation:dotO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-dot{animation:dotI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
 .ex #m-slide{animation:slideO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-slide{animation:slideI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
 
 
@@ -394,15 +396,17 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
         <image class="flt" href="magwell.webp" x="440" y="300" width="124" height="82"/>
         <text class="tag" data-key="mw" data-ax="452" data-ay="336" x="372" y="318" text-anchor="middle"><tspan class="tn">Magwell</tspan><tspan class="tp" x="372" dy="26"></tspan></text></g>
       </g>
-      <g class="att" id="a-comp"><g class="mv" id="m-comp"><image href="guns/g19x/barrel.webp" x="96" y="57" width="250" height="51" filter="url(#sh)"/><g class="spin"><image class="nj" href="comp.webp" x="58" y="64" width="58" height="38" preserveAspectRatio="none" filter="url(#sh)"/><image class="jg" href="comp_blk.webp" x="61" y="65" width="55" height="46" preserveAspectRatio="none" filter="url(#sh)"/></g>
-        <text class="tag" data-key="comp" data-ax="89" data-ay="110" x="89" y="146" text-anchor="middle"><tspan class="tn">Barrel + comp</tspan><tspan class="tp" x="89" dy="26"></tspan></text></g></g>
-      <g class="att hm" id="a-sup"><g class="mv" id="m-sup"><image href="guns/g19x/barrel.webp" x="96" y="57" width="250" height="51" filter="url(#sh)"/><g class="spin"><image href="sup.webp" x="-132" y="59" width="250" height="52" filter="url(#sh)"/></g>
-        <text class="tag" data-key="sup" data-ax="-7" data-ay="112" x="-7" y="146" text-anchor="middle"><tspan class="tn">Barrel + suppressor</tspan><tspan class="tp" x="-7" dy="26"></tspan></text></g></g>
+      <g class="att brl" id="a-brl"><image href="guns/g19x/barrel.webp" x="96" y="57" width="250" height="51" filter="url(#sh)"/>
+        <text class="tag" data-key="brl" id="t-brl" data-ax="346" data-ay="84" x="356" y="78" text-anchor="start"><tspan class="tn">Threaded barrel</tspan><tspan class="tp" x="356" dy="26"></tspan></text></g>
+      <g class="att" id="a-comp"><g class="mv" id="m-comp"><g class="spin"><image class="nj" href="comp.webp" x="58" y="64" width="58" height="38" preserveAspectRatio="none" filter="url(#sh)"/><image class="jg" href="comp_blk.webp" x="61" y="65" width="55" height="46" preserveAspectRatio="none" filter="url(#sh)"/></g>
+        <text class="tag" data-key="comp" data-ax="89" data-ay="110" x="89" y="146" text-anchor="middle"><tspan class="tn">Comp</tspan><tspan class="tp" x="89" dy="26"></tspan></text></g></g>
+      <g class="att hm" id="a-sup"><g class="mv" id="m-sup"><g class="spin"><image href="sup.webp" x="-132" y="59" width="250" height="52" filter="url(#sh)"/></g>
+        <text class="tag" data-key="sup" data-ax="-7" data-ay="112" x="-7" y="146" text-anchor="middle"><tspan class="tn">Suppressor</tspan><tspan class="tp" x="-7" dy="26"></tspan></text></g></g>
       <g class="mv" id="m-slide">
         <image class="ds nj" href="slide.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/><image class="hm" href="slide_blk.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/><image class="jg" href="slide_od.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/>
         <text class="tag" data-key="fin" id="t-fin" data-ax="200" data-ay="56" x="200" y="22" text-anchor="middle"><tspan class="tn">Cerakote finish</tspan><tspan class="tp" x="200" dy="26"></tspan></text>
-        <g class="att" id="a-dot"><image href="rmr.webp" x="412" y="12" width="95" height="52" filter="url(#sh)"/>
-        <text class="tag" data-key="dot" data-ax="500" data-ay="30" x="566" y="36" text-anchor="start"><tspan class="tn">Red dot + plate</tspan><tspan class="tp" x="566" dy="26"></tspan></text></g>
+        <g class="att" id="a-dot"><g class="mv" id="m-dot"><image href="rmr.webp" x="412" y="12" width="95" height="52" filter="url(#sh)"/>
+        <text class="tag" data-key="dot" data-ax="500" data-ay="30" x="566" y="36" text-anchor="start"><tspan class="tn">Red dot + plate</tspan><tspan class="tp" x="566" dy="26"></tspan></text></g></g>
       </g>
       <text class="tag" data-key="gun" id="t-gun" data-ax="330" data-ay="240" x="292" y="300" text-anchor="middle"><tspan class="tn">Glock 19X (gun)</tspan><tspan class="tp" x="292" dy="26"></tspan></text>
       <text class="tag" data-key="xmag" id="t-mag" data-ax="612" data-ay="404" x="612" y="436" text-anchor="middle"><tspan class="tn">Extended mag</tspan><tspan class="tp" x="612" dy="26"></tspan></text>
@@ -492,11 +496,11 @@ mag:{n:"Elite Force 20rd gas magazine (tan)",s:"Evike",p:49.95,u:"https://www.ev
 
 const GUNS=[{id:"g19x",n:"VFC Glock 19X",note:"Elite Force / Umarex licensed, made by VFC. Gas blowback.",builds:[
  {n:"Desert",look:"desert",d:"Comp, light, dot and magwell in tan where it's offered, for the least money. Comp is a threaded barrel plus a screw-on comp.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Barrel",["pabarrel"],"comp"],["Comp",["pmmfde","arcomp"],"comp"],["Light",["sotac","ne"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Magwell",["mw"],"mw"]]},
+  ["Gun",["g19x","g19xev"],"gun"],["Barrel",["pabarrel"],"brl"],["Comp",["pmmfde","arcomp"],"comp"],["Light",["sotac","ne"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Magwell",["mw"],"mw"]]},
  {n:"Jungle",look:"jungle",d:"All OD green, slide and frame, with blacked-out parts: black threaded barrel and comp, black weapon light and an RMR-style red dot.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckod"],"fin"],["Barrel",["pabarrel"],"comp"],["Comp",["pmmbk"],"comp"],["Light",["wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"]]},
+  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckod"],"fin"],["Barrel",["pabarrel"],"brl"],["Comp",["pmmbk"],"comp"],["Light",["wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"]]},
  {n:"Hitman",look:"hitman",d:"Blacked out and suppressed: threaded barrel, mock suppressor, black light, red dot and a long black extended mag.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"sup"],["Suppressor",["acsup","mbsup"],"sup"],["Light",["wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Extended mag",["extmag"],"xmag"]]},
+  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"brl"],["Suppressor",["acsup","mbsup"],"sup"],["Light",["wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Extended mag",["extmag"],"xmag"]]},
 ]}];
 (window.LG_GUNS||[]).forEach(c=>{Object.assign(S,c.parts);GUNS.push(c.gun)});
 (window.COMMUNITY||[]).forEach(c=>{Object.assign(S,c.parts);GUNS.push(c.gun)});
@@ -532,7 +536,7 @@ function draw(){
  $("t-gun").querySelector(".tp").textContent=grp.gun?"$"+grp.gun.toFixed(2):"";
  $("t-mag").querySelector(".tn").textContent=look==="hitman"?"Extended mag":"Mag (comes with gun)";
  $("a-sup").querySelector(".tp").textContent=grp.sup?"$"+grp.sup.toFixed(2):"";$("t-mag").querySelector(".tp").textContent=grp.xmag?"$"+grp.xmag.toFixed(2):"included";
- $("a-comp").style.display=grp.comp?"":"none";$("a-comp").querySelector(".tp").textContent=grp.comp?"$"+grp.comp.toFixed(2):"";
+ $("a-comp").style.display=grp.comp?"":"none";$("a-brl").style.display=grp.brl?"":"none";$("t-brl").querySelector(".tp").textContent=grp.brl?"$"+grp.brl.toFixed(2):"";$("a-comp").querySelector(".tp").textContent=grp.comp?"$"+grp.comp.toFixed(2):"";
  window.kitPills?.();
 
  window.claude?.hot?.snapshot?.(()=>st);
