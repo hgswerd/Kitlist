@@ -3,7 +3,7 @@
    Parts: n name, s store, p price, u link, st stock status (in/out/na), f fit check against the gun, m:1 = matched from the photo (builder didn't name it), incl:1 = comes with the gun.
    cut: real-photo cutouts (from the builder's own photos) placed in one coordinate space. x,y = where the part sits on the gun.
         o1 = first move (slide off), o2 = where it ends up when taken apart. tag = label spot [x, y, anchor, ax, ay]. */
-window.COMMUNITY = [
+/* EXAMPLE ENTRY (format reference only, not shown on the site). Copy this shape for new builds:
 {
   parts: {
     cj_gun:   {n:"Matrix \"Calico Jack\" Metal M4 AEG (Carbine / Advanced Receiver)", s:"Evike", p:255, u:"https://www.evike.com/products/21567/Matrix-Calico-Jack-Metal-M4-Airsoft-AEG-Rifle-w-M-LOK-Handguard-and-MOSFET-Model-Carbine-Advanced-Receiver/", st:"na", f:"The base gun. Made by Double Eagle, 380-410 FPS, M-LOK handguard, comes with a 180rd mid-cap mag",
@@ -48,6 +48,8 @@ window.COMMUNITY = [
     }]
   }
 }
+*/
+window.COMMUNITY = [
 ];
 
 /* Draws a community build's take-apart picture from its cutouts. */
