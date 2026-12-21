@@ -197,7 +197,7 @@ body.lock{overflow:hidden}
   <h1>Find your next build</h1>
   <p class="sub">Search your gun to see every finished build, with every part priced.</p>
   <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun, like Glock 19X" value="" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
-  <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button></div>
+  <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button><button type="button">AAP-01</button><button type="button">Hi-Capa</button><button type="button">M4</button><button type="button">AK47</button><button type="button">Sniper</button></div>
   <div id="sortbar" class="sortbar" hidden>
     <label>Sort by<select id="sSort"><option value="plo">Price: low to high</option><option value="phi">Price: high to low</option><option value="upg">Upgrade cost: low to high</option><option value="new">Newest</option></select></label>
     <label>Show<select id="sShow"><option value="all">All builds</option><option value="off">Official builds</option><option value="comm">Community builds</option><option value="real">Real builds</option><option value="plan">Planned builds</option></select></label>
@@ -237,12 +237,12 @@ body.lock{overflow:hidden}
       <p>Players don't shop for one part at a time. They shop for a look. Loadout Gallery shows complete builds for each gun, with every part priced and linked straight to the product page.</p>
       <ul>
         <li><b>Built to send buyers to you.</b> Every part in a build links to your product page, so one build can mean several sales.</li>
-        <li><b>Photo-first.</b> Every build uses real photos and gets the take-apart view you see on our Glock 19X builds. Your product photos let us add many more guns.</li>
+        <li><b>Photo-first.</b> Every build uses real photos and gets the take-apart view, from budget starter guns to high-end builds. Your product photos let us add many more guns.</li>
         <li><b>Honest pricing.</b> Prices and stock come from your product feed, with links clearly disclosed.</li>
       </ul>
       <p class="pt-cta">Partner with us: <a href="mailto:hello@loadoutgallery.com">hello@loadoutgallery.com</a></p>
     </div>
-    <div class="pt-stats"><div><b>3</b><span>finished builds</span></div><div><b>10</b><span>different parts</span></div></div>
+    <div class="pt-stats"><div><b id="ptB">28</b><span>finished builds</span></div><div><b id="ptP">60</b><span>different parts</span></div></div>
   </div>
 <style>
 .subf{max-width:720px;background:var(--card);border-radius:14px;padding:18px;display:grid;gap:12px}
@@ -394,16 +394,16 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
         <image class="flt" href="magwell.webp" x="440" y="300" width="124" height="82"/>
         <text class="tag" data-key="mw" data-ax="452" data-ay="336" x="372" y="318" text-anchor="middle"><tspan class="tn">Magwell</tspan><tspan class="tp" x="372" dy="26"></tspan></text></g>
       </g>
+      <g class="att" id="a-comp"><g class="mv" id="m-comp"><image href="guns/g19x/barrel.webp" x="96" y="57" width="250" height="51" filter="url(#sh)"/><g class="spin"><image class="nj" href="comp.webp" x="58" y="64" width="58" height="38" preserveAspectRatio="none" filter="url(#sh)"/><image class="jg" href="comp_blk.webp" x="61" y="65" width="55" height="46" preserveAspectRatio="none" filter="url(#sh)"/></g>
+        <text class="tag" data-key="comp" data-ax="89" data-ay="110" x="89" y="146" text-anchor="middle"><tspan class="tn">Barrel + comp</tspan><tspan class="tp" x="89" dy="26"></tspan></text></g></g>
+      <g class="att hm" id="a-sup"><g class="mv" id="m-sup"><image href="guns/g19x/barrel.webp" x="96" y="57" width="250" height="51" filter="url(#sh)"/><g class="spin"><image href="sup.webp" x="-132" y="59" width="250" height="52" filter="url(#sh)"/></g>
+        <text class="tag" data-key="sup" data-ax="-7" data-ay="112" x="-7" y="146" text-anchor="middle"><tspan class="tn">Barrel + suppressor</tspan><tspan class="tp" x="-7" dy="26"></tspan></text></g></g>
       <g class="mv" id="m-slide">
         <image class="ds nj" href="slide.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/><image class="hm" href="slide_blk.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/><image class="jg" href="slide_od.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/>
         <text class="tag" data-key="fin" id="t-fin" data-ax="200" data-ay="56" x="200" y="22" text-anchor="middle"><tspan class="tn">Cerakote finish</tspan><tspan class="tp" x="200" dy="26"></tspan></text>
         <g class="att" id="a-dot"><image href="rmr.webp" x="412" y="12" width="95" height="52" filter="url(#sh)"/>
         <text class="tag" data-key="dot" data-ax="500" data-ay="30" x="566" y="36" text-anchor="start"><tspan class="tn">Red dot + plate</tspan><tspan class="tp" x="566" dy="26"></tspan></text></g>
       </g>
-      <g class="att" id="a-comp"><g class="mv" id="m-comp"><g class="spin"><image class="nj" href="comp.webp" x="58" y="64" width="58" height="38" preserveAspectRatio="none" filter="url(#sh)"/><image class="jg" href="comp_blk.webp" x="61" y="65" width="55" height="46" preserveAspectRatio="none" filter="url(#sh)"/></g>
-        <text class="tag" data-key="comp" data-ax="89" data-ay="110" x="89" y="146" text-anchor="middle"><tspan class="tn">Barrel + comp</tspan><tspan class="tp" x="89" dy="26"></tspan></text></g></g>
-      <g class="att hm" id="a-sup"><g class="mv" id="m-sup"><g class="spin"><image href="sup.webp" x="-132" y="59" width="250" height="52" filter="url(#sh)"/></g>
-        <text class="tag" data-key="sup" data-ax="-7" data-ay="112" x="-7" y="146" text-anchor="middle"><tspan class="tn">Barrel + suppressor</tspan><tspan class="tp" x="-7" dy="26"></tspan></text></g></g>
       <text class="tag" data-key="gun" id="t-gun" data-ax="330" data-ay="240" x="292" y="300" text-anchor="middle"><tspan class="tn">Glock 19X (gun)</tspan><tspan class="tp" x="292" dy="26"></tspan></text>
       <text class="tag" data-key="xmag" id="t-mag" data-ax="612" data-ay="404" x="612" y="436" text-anchor="middle"><tspan class="tn">Extended mag</tspan><tspan class="tp" x="612" dy="26"></tspan></text>
       <g class="att" id="a-light"><g class="mv" id="m-light"><image class="nj ds" href="light_de.webp" x="38" y="134" width="200" height="83" filter="url(#sh)"/><image class="hm jg" href="light.webp" x="38" y="134" width="200" height="83" filter="url(#sh)"/>
@@ -459,6 +459,7 @@ footer p{max-width:75ch;margin:0 0 8px}
   <p class="flinks"><a href="#partners">For affiliate marketing</a><a href="disclosure.html">Affiliate disclosure</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms of use</a><a href="mailto:hello@loadoutgallery.com">Contact: hello@loadoutgallery.com</a></p>
 </div></footer>
 
+<script src="guns.js"></script>
 <script src="community.js"></script>
 <script>
 {
@@ -497,8 +498,12 @@ const GUNS=[{id:"g19x",n:"VFC Glock 19X",note:"Elite Force / Umarex licensed, ma
   ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckod"],"fin"],["Barrel",["pabarrel"],"comp"],["Comp",["pmmbk"],"comp"],["Light",["wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Holster",["holsterbk","holster"]]]},
  {n:"Hitman",look:"hitman",d:"Blacked out and suppressed: threaded barrel, mock suppressor, black light, red dot and a long black extended mag.",slots:[
   ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"sup"],["Suppressor",["acsup","mbsup"],"sup"],["Light",["wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Holster",["holsterbk","holster"]],["Extended mag",["extmag"],"xmag"]]},
+ {n:"Budget",look:"desert",thumb:"g19xbudget",d:"The cheapest way to run the 19X: the gun, a holster made for it and one spare mag. Add parts later.",slots:[
+  ["Gun",["g19x","g19xev"],"gun"],["Holster",["holster","holsterbk"]],["Spare mag",["mag"]]]},
 ]}];
+(window.LG_GUNS||[]).forEach(c=>{Object.assign(S,c.parts);GUNS.push(c.gun)});
 (window.COMMUNITY||[]).forEach(c=>{Object.assign(S,c.parts);GUNS.push(c.gun)});
+{const of=GUNS.filter(g=>!g.comm),ks=new Set();of.forEach(g=>g.builds.forEach(b=>b.slots.forEach(sl=>sl[1].forEach(k=>ks.add(k)))));const eb=document.getElementById("ptB"),ep=document.getElementById("ptP");if(eb)eb.textContent=of.reduce((n,g)=>n+g.builds.length,0);if(ep)ep.textContent=ks.size}
 
 const $p=o=>o.incl?"Included":(o.from?"from $":"$")+o.p.toFixed(2);
 const ST={in:"In stock · checked Dec 19",out:"Sold out online · checked Dec 19",na:"Stock not checked yet"};
@@ -523,7 +528,7 @@ function draw(){
  ["dot","light","mw"].forEach(id=>{const g=$("a-"+id);g.classList.toggle("hide",!grp[id]);g.querySelector(".tp").textContent=grp[id]?"$"+grp[id].toFixed(2):""});
  const noPic=!!g.comm&&!b.cut,isArt=!!b.cut||noPic;photo.style.display=isArt?"none":"";$("artBox").hidden=!isArt;$("explode").hidden=noPic;$("hint").hidden=noPic;
  if(noPic){$("artBox").dataset.k="";$("artBox").innerHTML=`<div class="nopic"><b>Planned build</b><span>No photo yet. Every part below is checked to fit this gun and links to the store.</span></div>`}
- if(isArt&&!noPic){const pr={};b.slots.forEach((s,i)=>{if(s[2]){const o=S[pickOf(st.b,s,i)];pr[s[2]]=$p(o)}});const ck=st.g+st.b+JSON.stringify(pr);if($("artBox").dataset.k!==ck){$("artBox").dataset.k=ck;const cl={};b.slots.forEach((s,i)=>{if(s[2]&&S[pickOf(st.b,s,i)].nx)cl[s[2]]=1});$("artBox").innerHTML=CUT({...b,close:Object.keys(cl).length?cl:null},pr)}}
+ if(isArt&&!noPic){const pr={};b.slots.forEach((s,i)=>{if(s[2]){const o=S[pickOf(st.b,s,i)];pr[s[2]]=$p(o)}});const ck=st.g+st.b+JSON.stringify(pr);if($("artBox").dataset.k!==ck){$("artBox").dataset.k=ck;const cl={};b.slots.forEach((s,i)=>{if(s[2]&&S[pickOf(st.b,s,i)].nx)cl[s[2]]=1});$("artBox").innerHTML=CUT({...b,comm:g.comm,close:Object.keys(cl).length?cl:null},pr)}}
  const look=isArt?"desert":(b.look||"desert");pic.dataset.look=look;V=b.cut?{A:b.cut.A,B:b.cut.B}:VB[look];tgt().setAttribute("viewBox",(ex?V.B:V.A).join(" "));
  $("t-fin").style.display=grp.fin?"":"none";if($("t-fin").previousElementSibling?.classList.contains("lbl"))$("t-fin").previousElementSibling.style.display=grp.fin?"":"none";
  $("t-fin").querySelector(".tp").textContent=grp.fin?"from $"+grp.fin.toFixed(2):"";
@@ -569,7 +574,7 @@ document.addEventListener("click",e=>{
 const pickOf=(bi,s,i)=>st.pick[`${bi}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0];
 const totalOf=(g,bi)=>g.builds[bi].slots.reduce((a,s,i)=>a+S[pickOf(bi,s,i)].p,0);
 const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,"");
-const card=(g,b,i)=>`<button class="card" data-open="${g.id}:${i}">${g.art?`<i class="cart" role="img" aria-label="${b.n} build of the ${g.n}, preview art">${ART.render(g.type,b.art,{shadow:1})}<em class="ptag">Preview art</em></i>`:`<img src="thumb_${b.look}.webp" alt="${b.n} build of the ${g.n}">`}<div><b>${b.n}</b><span>$${totalOf(g,i).toFixed(0)}${g.builds[i].slots.some((s,j)=>S[pickOf(i,s,j)].from)?"+":""}</span></div><small>${g.n} · ${g.comm?`${g.comm.real?"Real build":"Planned build"} by ${g.comm.by}`:`Official build · ${b.slots.length} parts`}</small></button>`;
+const card=(g,b,i)=>`<button class="card" data-open="${g.id}:${i}">${g.art?`<i class="cart" role="img" aria-label="${b.n} build of the ${g.n}, preview art">${ART.render(g.type,b.art,{shadow:1})}<em class="ptag">Preview art</em></i>`:`<img src="thumb_${b.thumb||b.look}.webp" alt="${b.n} build of the ${g.n}">`}<div><b>${b.n}</b><span>$${totalOf(g,i).toFixed(0)}${g.builds[i].slots.some((s,j)=>S[pickOf(i,s,j)].from)?"+":""}</span></div><small>${g.n} · ${g.comm?`${g.comm.real?"Real build":"Planned build"} by ${g.comm.by}`:`Official build · ${b.slots.length} parts`}</small></button>`;
 const OFFICIAL_ADDED="2026-12-19";
 function results(){const q=norm($("q").value),match=g=>!q||norm(g.n).includes(q)||q.includes(norm(g.n).replace("vfc",""))||(g.comm&&norm(g.n).replace(/matrix|calicojack/g,"").includes(q));
  const hits=GUNS.filter(g=>match(g)),live=hits.filter(g=>!g.soon),soon=hits.filter(g=>g.soon);

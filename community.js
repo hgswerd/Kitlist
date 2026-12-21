@@ -67,7 +67,7 @@ window.CUT = function (b, prices) {
     const tag = t ? `<text class="tag" data-key="${L.key}" data-ax="${t[3]}" data-ay="${t[4]}" x="${t[0]}" y="${t[1]}" text-anchor="${t[2]}"><tspan class="tn">${esc(nm)}</tspan><tspan class="tp" x="${t[0]}" dy="84">${esc(pr || "")}</tspan></text>` : "";
     body += `<g class="mv" id="${id}"><image href="${esc(c.dir + L.img)}" x="${L.x}" y="${L.y}" width="${L.w}" height="${L.h}" filter="url(#csh)"/>${tag}</g>`;
   });
-  return `<svg id="cutSvg" viewBox="${c.A.join(" ")}" role="img" aria-label="The finished build, made from the builder's photos. Tap to take it apart and see each part's price.">
+  return `<svg id="cutSvg" viewBox="${c.A.join(" ")}" role="img" aria-label="${b.comm?"The finished build, made from the builder's photos.":"The finished build, made from real product photos."} Tap to take it apart and see each part's price.">
 <style>${css}#cutSvg .tag{font-size:60px}#cutSvg .tag .tp{font-size:84px}#cutSvg .pill{stroke-width:3.6}#cutSvg .ld{stroke-width:4.8;stroke-dasharray:9 9}#cutSvg .dotk{r:10px}.as #rigc{animation:shk .22s 2.45s}#cutSvg .mv{transform-box:view-box}#cutSvg .lbl:has(+ .lg) .dotk,#cutSvg .lbl:has(+ .lg) .ld{display:none}#cutSvg .lg .tn{fill:#f3d9a4}</style>
 <defs><radialGradient id="cspot" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#d6d3cd"/><stop offset="1" stop-color="#8c8984"/></radialGradient>
 <pattern id="cgrid" width="72" height="72" patternUnits="userSpaceOnUse"><path d="M72 0H0V72" fill="none" stroke="#000" stroke-opacity=".05" stroke-width="3"/></pattern>
