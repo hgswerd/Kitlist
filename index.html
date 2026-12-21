@@ -493,13 +493,11 @@ mag:{n:"Elite Force 20rd gas magazine (tan)",s:"Evike",p:49.95,u:"https://www.ev
 
 const GUNS=[{id:"g19x",n:"VFC Glock 19X",note:"Elite Force / Umarex licensed, made by VFC. Gas blowback.",builds:[
  {n:"Desert",look:"desert",d:"Comp, light, dot and magwell in tan where it's offered, for the least money. Comp is a threaded barrel plus a screw-on comp.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Barrel",["pabarrel"],"comp"],["Comp",["pmmfde","arcomp"],"comp"],["Light",["sotac","ne"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Holster",["holster"]],["Magwell",["mw"],"mw"]]},
+  ["Gun",["g19x","g19xev"],"gun"],["Barrel",["pabarrel"],"comp"],["Comp",["pmmfde","arcomp"],"comp"],["Light",["sotac","ne"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Magwell",["mw"],"mw"]]},
  {n:"Jungle",look:"jungle",d:"All OD green, slide and frame, with blacked-out parts: black threaded barrel and comp, black weapon light and an RMR-style red dot.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckod"],"fin"],["Barrel",["pabarrel"],"comp"],["Comp",["pmmbk"],"comp"],["Light",["wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Holster",["holsterbk","holster"]]]},
+  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckod"],"fin"],["Barrel",["pabarrel"],"comp"],["Comp",["pmmbk"],"comp"],["Light",["wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"]]},
  {n:"Hitman",look:"hitman",d:"Blacked out and suppressed: threaded barrel, mock suppressor, black light, red dot and a long black extended mag.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"sup"],["Suppressor",["acsup","mbsup"],"sup"],["Light",["wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Holster",["holsterbk","holster"]],["Extended mag",["extmag"],"xmag"]]},
- {n:"Budget",look:"desert",thumb:"g19xbudget",d:"The cheapest way to run the 19X: the gun, a holster made for it and one spare mag. Add parts later.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Holster",["holster","holsterbk"]],["Spare mag",["mag"]]]},
+  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"sup"],["Suppressor",["acsup","mbsup"],"sup"],["Light",["wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Extended mag",["extmag"],"xmag"]]},
 ]}];
 (window.LG_GUNS||[]).forEach(c=>{Object.assign(S,c.parts);GUNS.push(c.gun)});
 (window.COMMUNITY||[]).forEach(c=>{Object.assign(S,c.parts);GUNS.push(c.gun)});
