@@ -314,7 +314,7 @@ body.lock{overflow:hidden}
 <div class="wrap"><button class="back" id="back" type="button">← All builds</button></div>
 
 <style>
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding:8px 0 28px}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;padding:8px 18px 28px}
 .hero h1{font-size:clamp(36px,6vw,56px)}
 .sub{color:var(--mute);margin:6px 0 16px}
 .builds{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
@@ -526,7 +526,7 @@ function draw(){
   return `<div class="row" data-key="${s[2]||""}"><div class="slot">${s[0]}</div><div><div class="nm">${p.n}</div><div class="meta">${p.s}</div><div class="fit${p.warn?" warn":""}">${p.warn?"Fit not confirmed: ":""}${p.f}</div><span class="st ${p.st}">${ST[p.st]}</span>${p.nx?`<div class="nx"><b>Closest match, may not be the exact part.</b> ${p.nx}</div>`:""}${alts?`<div class="alts">${alts}</div>`:""}</div><div class="buy"><span class="price">${$p(p)}</span><a class="go" href="${p.u}" target="_blank" rel="noopener">Open at ${p.s}</a></div></div>`}).join("");
  const anyFrom=b.slots.some((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].from);
  $("total").textContent="$"+tot.toFixed(2)+(anyFrom?"+":"");
- $("count").textContent=`${b.slots.length} parts · ${(n=>n+(n===1?" store":" stores"))(new Set(b.slots.map((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].s)).size)}`;
+ $("count").textContent=`${b.slots.length} part${b.slots.length===1?"":"s"} · ${(n=>n+(n===1?" store":" stores"))(new Set(b.slots.map((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].s)).size)}`;
  ["dot","light","mw"].forEach(id=>{const g=$("a-"+id);g.classList.toggle("hide",!grp[id]);g.querySelector(".tp").textContent=grp[id]?"$"+grp[id].toFixed(2):""});
  const noPic=!!g.comm&&!b.cut,isArt=!!b.cut||noPic;photo.style.display=isArt?"none":"";$("artBox").hidden=!isArt;$("explode").hidden=noPic;$("hint").hidden=noPic;
  if(noPic){$("artBox").dataset.k="";$("artBox").innerHTML=`<div class="nopic"><b>Planned build</b><span>No photo yet. Every part below is checked to fit this gun and links to the store.</span></div>`}
@@ -576,7 +576,7 @@ document.addEventListener("click",e=>{
 const pickOf=(bi,s,i)=>st.pick[`${bi}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0];
 const totalOf=(g,bi)=>g.builds[bi].slots.reduce((a,s,i)=>a+S[pickOf(bi,s,i)].p,0);
 const norm=x=>x.toLowerCase().replace(/[^a-z0-9]/g,"");
-const card=(g,b,i)=>`<button class="card" data-open="${g.id}:${i}">${g.art?`<i class="cart" role="img" aria-label="${b.n} build of the ${g.n}, preview art">${ART.render(g.type,b.art,{shadow:1})}<em class="ptag">Preview art</em></i>`:`<img src="thumb_${b.thumb||b.look}.webp" alt="${b.n} build of the ${g.n}">`}<div><b>${b.n}</b><span>$${totalOf(g,i).toFixed(0)}${g.builds[i].slots.some((s,j)=>S[pickOf(i,s,j)].from)?"+":""}</span></div><small>${g.n} · ${g.comm?`${g.comm.real?"Real build":"Planned build"} by ${g.comm.by}`:`Official build · ${b.slots.length} parts`}</small></button>`;
+const card=(g,b,i)=>`<button class="card" data-open="${g.id}:${i}">${g.art?`<i class="cart" role="img" aria-label="${b.n} build of the ${g.n}, preview art">${ART.render(g.type,b.art,{shadow:1})}<em class="ptag">Preview art</em></i>`:`<img src="thumb_${b.thumb||b.look}.webp" alt="${b.n} build of the ${g.n}">`}<div><b>${b.n}</b><span>$${totalOf(g,i).toFixed(0)}${g.builds[i].slots.some((s,j)=>S[pickOf(i,s,j)].from)?"+":""}</span></div><small>${g.n} · ${g.comm?`${g.comm.real?"Real build":"Planned build"} by ${g.comm.by}`:`Official build · ${b.slots.length} part${b.slots.length===1?"":"s"}`}</small></button>`;
 const OFFICIAL_ADDED="2026-12-19";
 function results(){const q=norm($("q").value),match=g=>!q||norm(g.n).includes(q)||q.includes(norm(g.n).replace("vfc",""))||(g.comm&&norm(g.n).replace(/matrix|calicojack/g,"").includes(q));
  const hits=GUNS.filter(g=>match(g)),live=hits.filter(g=>!g.soon),soon=hits.filter(g=>g.soon);
@@ -594,7 +594,7 @@ function route(){const m=location.hash.match(/^#build-([a-z0-9]+)-(\d+)$/);const
  $("arsenal").hidden=!isA;document.querySelectorAll(".topnav a").forEach((x,i)=>i===(isA?1:0)?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
  if(isA){d.hidden=true;f.hidden=true;window.arsRender?.();scrollTo(0,0);return}
  $("saveMsg").textContent="";
- if(m&&GUNS.find(g=>g.id===m[1]&&!g.soon)){st.g=m[1];st.b=+m[2];reset();d.hidden=false;f.hidden=true;draw();scrollTo(0,0)}else{d.hidden=true;f.hidden=false;results();if(location.hash==="#partners")requestAnimationFrame(()=>$("partners").scrollIntoView({behavior:"smooth"}))}}
+ if(m&&GUNS.find(g=>g.id===m[1]&&!g.soon&&g.builds&&g.builds[+m[2]])){st.g=m[1];st.b=+m[2];reset();d.hidden=false;f.hidden=true;draw();scrollTo(0,0)}else{d.hidden=true;f.hidden=false;results();if(location.hash==="#partners")requestAnimationFrame(()=>$("partners").scrollIntoView({behavior:"smooth"}))}}
 $("sf").addEventListener("submit",e=>{e.preventDefault();results()});$("q").addEventListener("input",results);
 $("back").addEventListener("click",()=>{location.hash="";});
 addEventListener("hashchange",route);
@@ -672,7 +672,7 @@ function render(){const grid=$("aGrid");grid.innerHTML="";$("aEmpty").innerHTML=
  list.forEach(it=>{const x=buildOf(it),w=el("div","acard"),c=el("button","card");c.type="button";c.dataset.arsopen=it.id;
   const im=el("img");im.src="thumb_"+(x.b.look||"desert")+".webp";im.alt="";const row=el("div");row.append(el("b","",it.nick||x.b.n),el("span","",money(itemTotal(it))));
   const when=it.savedAt?new Date(it.savedAt).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"";
-  c.append(im,row,el("small","",`${x.g.n} · ${x.b.n} · ${x.b.slots.length} parts${when?" · saved "+when:""}`));
+  c.append(im,row,el("small","",`${x.g.n} · ${x.b.n} · ${x.b.slots.length} part${x.b.slots.length===1?"":"s"}${when?" · saved "+when:""}`));
   const rm=el("button","rm","Remove");rm.type="button";rm.dataset.arsrm=it.id;w.append(c,rm);grid.append(w)})}
 window.arsRender=render;
 $("aGrid").addEventListener("click",async e=>{const o=e.target.closest("[data-arsopen]"),r=e.target.closest("[data-arsrm]");
