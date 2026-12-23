@@ -405,7 +405,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
       <g class="mv" id="m-slide">
         <image class="ds nj" href="slide.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/><image class="hm" href="slide_blk.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/><image class="jg" href="slide_od.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/>
         <text class="tag" data-key="fin" id="t-fin" data-ax="200" data-ay="56" x="200" y="22" text-anchor="middle"><tspan class="tn">Cerakote finish</tspan><tspan class="tp" x="200" dy="26"></tspan></text>
-        <g class="att" id="a-dot"><g class="mv" id="m-dot"><image href="rmr.webp" x="412" y="12" width="95" height="52" filter="url(#sh)"/>
+        <g class="att" id="a-dot"><g class="mv" id="m-dot"><image class="ds nj" href="rmr_de.webp" x="412" y="12" width="95" height="52" filter="url(#sh)"/><image class="hm jg" href="rmr.webp" x="412" y="12" width="95" height="52" filter="url(#sh)"/>
         <text class="tag" data-key="dot" data-ax="500" data-ay="30" x="566" y="36" text-anchor="start"><tspan class="tn">Red dot + plate</tspan><tspan class="tp" x="566" dy="26"></tspan></text></g></g>
       </g>
       <text class="tag" data-key="gun" id="t-gun" data-ax="330" data-ay="240" x="292" y="300" text-anchor="middle"><tspan class="tn">Glock 19X (gun)</tspan><tspan class="tp" x="292" dy="26"></tspan></text>
@@ -468,7 +468,8 @@ footer p{max-width:75ch;margin:0 0 8px}
 <script>
 {
 const S={
-sotacrmr:{n:"SOTAC Adjustable RMR red dot (grey)",s:"RedWolf",p:31.99,u:"https://www.redwolfairsoft.com/sotac-adjustable-rmr-red-dot-sight-grey.html",st:"na",f:"RMR footprint, fits the plate. Comes with a Glock mount too",nx:"Same RMR shape as the dot in the photo, but RedWolf sells it in grey, not black."},
+sotacfde:{n:"SOTAC RMR red dot (FDE tan)",s:"SOTAC Gear",p:50,u:"https://www.sotacgear.com/red-dot-sight/718-sotac-red-dot-sight-rmr-fde-color-mil-specver.html",st:"in",chk:"Dec 23",f:"RMR footprint, fits the plate. Take off the rail mount it comes with. Ships from overseas, so it can take weeks"},
+sotacrmr:{n:"SOTAC Adjustable RMR red dot (grey)",s:"RedWolf",p:31.99,u:"https://www.redwolfairsoft.com/sotac-adjustable-rmr-red-dot-sight-grey.html",st:"na",f:"RMR footprint, fits the plate. Comes with a Glock mount too",nx:"Same RMR shape as the dot in the photo, but this one is grey, so the color won't match."},
 wadsnbk:{n:"WADSN X300 pistol light (black)",s:"RedWolf",p:33.99,u:"https://www.redwolfairsoft.com/wadsn-x300-pistol-weapon-tactical-light-black.html",st:"in",f:"Comes with two rail mounts, fits the 19X rail; X300 size fits the holster"},
 pmmfde:{n:"Pro Arms PMM compensator (FDE)",s:"RedWolf",p:46.99,u:"https://www.redwolfairsoft.com/pro-arms-aluminum-cnc-pmm-compensator-for-umarex-vfc-g19x-g19-gen-4-g17-gen-5-gbb-pistol-fde-14mm-ccw.html",st:"na",f:"Listed for VFC G19X. Threads onto the 14mm CCW barrel and locks with a screw",nx:"Same slab style as the comp in the photo. The exact brand pictured isn't confirmed."},
 pmmbk:{n:"Pro Arms PMM compensator (black)",s:"RedWolf",p:46.99,u:"https://www.redwolfairsoft.com/pro-arms-aluminum-cnc-pmm-compensator-for-umarex-vfc-g19x-g19-gen-4-g17-gen-5-gbb-pistol-black-14mm-ccw.html",st:"na",f:"Listed for VFC G19X. Threads onto the 14mm CCW barrel and locks with a screw",nx:"Same slab style as the comp in the photo. The exact brand pictured isn't confirmed."},
@@ -497,7 +498,7 @@ mag:{n:"Elite Force 20rd gas magazine (tan)",s:"Evike",p:49.95,u:"https://www.ev
 
 const GUNS=[{id:"g19x",n:"VFC Glock 19X",note:"Elite Force / Umarex licensed, made by VFC. Gas blowback.",builds:[
  {n:"Desert",look:"desert",d:"Comp, light, dot and magwell in tan where it's offered, for the least money. Comp is a threaded barrel plus a screw-on comp.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Barrel",["pabarrel"],"brl"],["Comp",["pmmfde","arcomp"],"comp"],["Light",["sotac","ne"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"],["Magwell",["mw"],"mw"]]},
+  ["Gun",["g19x","g19xev"],"gun"],["Barrel",["pabarrel"],"brl"],["Comp",["pmmfde","arcomp"],"comp"],["Light",["sotac","ne"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacfde","sotacrmr","raid","mini"],"dot"],["Magwell",["mw"],"mw"]]},
  {n:"Jungle",look:"jungle",d:"All OD green, slide and frame, with blacked-out parts: black threaded barrel and comp, black weapon light and an RMR-style red dot.",slots:[
   ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckod"],"fin"],["Barrel",["pabarrel"],"brl"],["Comp",["pmmbk"],"comp"],["Light",["wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacrmr","raid","mini"],"dot"]]},
  {n:"Hitman",look:"hitman",d:"Blacked out and suppressed: threaded barrel, mock suppressor, black light, red dot and a long black extended mag.",slots:[
@@ -523,7 +524,7 @@ function draw(){
   let cur=st.pick[k]??opts.find(o=>S[o].st!=="out")??opts[0];
   const p=S[cur];tot+=p.p;if(s[2])grp[s[2]]=(grp[s[2]]||0)+p.p
   const alts=opts.filter(o=>o!==cur).map(o=>`<button data-k="${k}" data-o="${o}">Swap: ${S[o].n} · ${S[o].s} ${$p(S[o])}${S[o].st==="out"?" (sold out)":""}</button>`).join("");
-  return `<div class="row" data-key="${s[2]||""}"><div class="slot">${s[0]}</div><div><div class="nm">${p.n}</div><div class="meta">${p.s}</div><div class="fit${p.warn?" warn":""}">${p.warn?"Fit not confirmed: ":""}${p.f}</div><span class="st ${p.st}">${ST[p.st]}</span>${p.nx?`<div class="nx"><b>Closest match, may not be the exact part.</b> ${p.nx}</div>`:""}${alts?`<div class="alts">${alts}</div>`:""}</div><div class="buy"><span class="price">${$p(p)}</span><a class="go" href="${p.u}" target="_blank" rel="noopener">Open at ${p.s}</a></div></div>`}).join("");
+  return `<div class="row" data-key="${s[2]||""}"><div class="slot">${s[0]}</div><div><div class="nm">${p.n}</div><div class="meta">${p.s}</div><div class="fit${p.warn?" warn":""}">${p.warn?"Fit not confirmed: ":""}${p.f}</div><span class="st ${p.st}">${p.chk?ST[p.st].replace(/checked .*/,"checked "+p.chk):ST[p.st]}</span>${p.nx?`<div class="nx"><b>Closest match, may not be the exact part.</b> ${p.nx}</div>`:""}${alts?`<div class="alts">${alts}</div>`:""}</div><div class="buy"><span class="price">${$p(p)}</span><a class="go" href="${p.u}" target="_blank" rel="noopener">Open at ${p.s}</a></div></div>`}).join("");
  const anyFrom=b.slots.some((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].from);
  $("total").textContent="$"+tot.toFixed(2)+(anyFrom?"+":"");
  $("count").textContent=`${b.slots.length} part${b.slots.length===1?"":"s"} · ${(n=>n+(n===1?" store":" stores"))(new Set(b.slots.map((s,i)=>S[st.pick[`${st.b}-${i}`]??s[1].find(o=>S[o].st!=="out")??s[1][0]].s)).size)}`;
