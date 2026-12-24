@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loadout Gallery airsoft builds</title>
-<meta name="claude:search" content="A prototype airsoft build planner with Desert, Jungle and Hitman builds, community builds and a private My Arsenal page for saved guns. Search a gun model to see a grid of finished builds, tap one, then pick a build style to see every part for the kit, the total price, which store sells each part, whether it was in stock when checked, and why it fits the gun. A photo of the built pistol plays a takedown animation, with the mag dropping, the comp unscrewing and the slide lifting off, and labels each part with its price. Similar to a PC part picker for airsoft.">
+<meta name="claude:search" content="A prototype airsoft build planner with Desert, Jungle and Hitman builds, community builds a private My Arsenal page for guns you own and submitted, and a Workbench for putting together builds just for fun. Search a gun model to see a grid of finished builds, tap one, then pick a build style to see every part for the kit, the total price, which store sells each part, whether it was in stock when checked, and why it fits the gun. A photo of the built pistol plays a takedown animation, with the mag dropping, the comp unscrewing and the slide lifting off, and labels each part with its price. Similar to a PC part picker for airsoft.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap">
 <style>
@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
   <div class="ovc">
     <button type="button" class="ovx" id="acctX" aria-label="Close">&times;</button>
     <div id="acctIn">
-      <h2 id="acctT">Sign in to Loadout Gallery</h2><p id="acctSub">Save builds to your arsenal and open them on any device.</p>
+      <h2 id="acctT">Sign in to Loadout Gallery</h2><p id="acctSub">Keep the guns you own in your arsenal, and save Workbench builds.</p>
       <button type="button" class="sso" id="aGoogle"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Continue with Google</button>
       <div class="or" id="aOr"><span>or use email</span></div>
       <form id="acctF" novalidate>
@@ -62,7 +62,7 @@ header small{color:#b3a78f}
 .guns button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .guns button:disabled{opacity:.5;cursor:default}
 </style>
-<header><div class="wrap"><a class="logo" href="#">Loadout<b>Gallery</b></a><nav class="topnav" aria-label="Main"><a href="#" aria-current="page">Builds</a><a href="#arsenal">My Arsenal</a></nav><button type="button" id="acctBtn" class="acctBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="acctLbl">Sign in</span></button></div></header>
+<header><div class="wrap"><a class="logo" href="#">Loadout<b>Gallery</b></a><nav class="topnav" aria-label="Main"><a href="#" aria-current="page">Builds</a><a href="#arsenal">My Arsenal</a><a href="#workbench">Workbench</a></nav><button type="button" id="acctBtn" class="acctBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="acctLbl">Sign in</span></button></div></header>
 <style>
 .find{padding:26px 18px 40px}
 .find h1{font-size:clamp(34px,6vw,52px)}
@@ -200,7 +200,7 @@ body.lock{overflow:hidden}
 </style>
 <section class="wrap find" id="find">
   <h1>Find your next build</h1>
-  <p class="sub">Search your gun to see every finished build, with every part priced. Or <a href="#builder" class="inl">build your own</a>.</p>
+  <p class="sub">Search your gun to see every finished build, with every part priced. Or build your own on the <a href="#workbench" class="inl">Workbench</a>.</p>
   <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun, like Glock 19X" value="" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
   <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button></div>
   <div id="sortbar" class="sortbar" hidden>
@@ -213,9 +213,9 @@ body.lock{overflow:hidden}
   <div class="wonly" id="shareWeb">
   <h2 class="rh">Share your build</h2>
   <form name="build-submit" id="buildForm" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" class="subf">
-    <input type="hidden" name="form-name" value="build-submit">
+    <input type="hidden" name="form-name" value="build-submit"><input type="hidden" name="ref" id="bfRef">
     <p hidden><label>Leave this empty<input name="bot-field"></label></p>
-    <p class="sub">Share your setup. Every build is checked before it goes up. You'll need a clear photo of your gun and a link to every part, so people can buy it.</p>
+    <p class="sub">Share your setup. Every build is checked before it goes up. You'll need a clear photo of your gun and a link to every part, so people can buy it. Your gun also goes in My Arsenal when you're signed in.</p>
     <div class="two"><div class="gpick"><label for="gunQ">Gun model</label><input id="gunQ" type="text" role="combobox" aria-expanded="false" aria-controls="gunList" aria-autocomplete="list" autocomplete="off" placeholder="Start typing, like Glock" required><input type="hidden" name="gun" id="gunVal"><ul id="gunList" role="listbox" hidden></ul><small id="gunHelp">Pick your gun from the list.</small></div><label>Build name<input name="build" required placeholder="Night Ops" maxlength="60"></label></div>
     <div class="two"><label>Your name or handle<input name="name" required maxlength="40"></label><label>Email (optional, so we can reply)<input name="email" type="email" maxlength="80"></label></div>
     <fieldset><legend>Parts on your build</legend><p class="sub">Add each part you put on the gun: pick what kind of part it is, then paste the link to that exact part on any airsoft store (Evike, Redwolf, Airsoft Station, Amazon…). We check every link to make sure it's a real part that fits your gun. Up to 15 parts.</p>
@@ -299,6 +299,7 @@ body.lock{overflow:hidden}
 .ars{padding:26px 18px 40px}
 .ars h1{font-size:clamp(34px,6vw,52px)}
 .astats{display:flex;gap:10px;margin:14px 0 18px;max-width:640px}
+.astats[hidden]{display:none}#aGrid:not(:empty)+#aEmpty:not(:empty){margin-top:14px}
 .astats div{flex:1 1 0;background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:14px;padding:12px 14px}
 .astats b{display:block;font:800 clamp(24px,6vw,34px)/1.1 "Saira Condensed",sans-serif;color:var(--acc)}
 .astats span{font-size:14px;color:var(--mute)}
@@ -317,25 +318,36 @@ body.lock{overflow:hidden}
 </style>
 <section class="wrap ars" id="arsenal" hidden>
   <div class="arsh"><div><h1>My Arsenal</h1>
-  <p class="sub">Build guns from parts that fit, save them here, and see what each one would cost. Only you can see your arsenal.</p></div><a class="bigb" href="#builder">+ Build a gun</a></div>
-  <div class="astats" id="astats" hidden><div><b id="aCount">0</b><span>guns saved</span></div><div><b id="aValue">$0</b><span>total price</span></div><div><b id="aParts">0</b><span>parts in total</span></div></div>
+  <p class="sub">The guns you really own. Submit one and it's kept here. Once it's checked, it goes in the community too.</p></div><a class="bigb" href="#share">+ Add a gun you own</a></div>
+  <p class="anote" id="aNote" role="status" hidden></p>
+  <div class="astats" id="astats" hidden><div><b id="aCount">0</b><span>guns you own</span></div><div><b id="aLive">0</b><span>in the community</span></div><div><b id="aWait">0</b><span>being checked</span></div></div>
   <div class="grid" id="aGrid"></div>
   <div id="aEmpty"></div>
 </section>
 <section class="wrap ars" id="builder" hidden>
-  <a class="back" href="#arsenal">← My Arsenal</a>
-  <div id="bPick"><h1>Build a gun</h1><p class="sub">Pick your gun, then add parts. You'll only see parts that are listed to fit it.</p><div class="grid" id="bGuns"></div></div>
+  <div id="bPick"><h1>Workbench</h1><p class="sub">Just for fun. Pick a gun, add parts that fit, and see how it looks and what it costs. These builds stay private and never go in the community.</p><h2 class="rh">Start a new build</h2><div class="grid" id="bGuns"></div>
+    <h2 class="rh">Your saved builds</h2><div class="grid" id="wGrid"></div><div id="wEmpty"></div></div>
   <div id="bWork" hidden>
+    <a class="back" href="#workbench">← Workbench</a>
     <div class="bw"><div class="bleft"><div class="bstage" id="bStage"></div><p class="bnote" id="bNote"></p>
       <div class="btot"><div><strong id="bTotal">$0</strong><span id="bSub"></span></div><button type="button" id="bReset" class="ghost2">Start over</button></div></div>
     <div class="bright"><h1 id="bName"></h1><p class="sub" id="bNoteG"></p><div id="bCats"></div>
-      <form class="saveb" id="bSave"><input id="bNick" maxlength="40" placeholder="Name your build, like Night Ops" aria-label="Name for this build" autocomplete="off"><button type="submit" id="bSaveBtn">Save to my arsenal</button><p id="bMsg" role="status"></p></form></div></div>
+      <form class="saveb" id="bSave"><input id="bNick" maxlength="40" placeholder="Name your build, like Night Ops" aria-label="Name for this build" autocomplete="off"><button type="submit" id="bSaveBtn">Save to my Workbench</button><p id="bMsg" role="status"></p></form></div></div>
     <div class="blist"><div class="ph"><h2>What to buy</h2><button type="button" id="bCopy" class="ghost2">Copy parts list</button></div><p class="sub">Every part in this build, with its price and store link.</p><div id="bList"></div></div>
   </div>
 </section>
 <style>
 .inl{color:var(--acc);font-weight:600}
 .arsh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.anote{margin:14px 0 0;padding:12px 16px;border-radius:12px;background:#e9f0df;color:#2f4a1c;max-width:640px;font-weight:600}
+.own{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 0 var(--line);position:relative}
+.own>img,.own .noph{display:block;width:100%;aspect-ratio:640/404;object-fit:cover;background:#bdbab4}.own .noph{display:grid;place-items:center;color:#5d5a55;font-weight:600}
+.own .ob{padding:10px 14px 12px}.own .ob b{display:block;font:800 22px "Saira Condensed",sans-serif;overflow-wrap:anywhere}.own .ob small{display:block;color:var(--mute);font-size:13px}
+.badge{display:inline-block;margin:6px 0 2px;padding:3px 10px;border-radius:12px;font-size:13px;font-weight:600;background:#efe3c8;color:#5f4615}.badge.on{background:#dcebcb;color:#2f4a1c}
+.acard .badge{position:absolute;top:8px;left:8px;margin:0;pointer-events:none}
+.own details{margin-top:4px;font-size:14px}.own summary{min-height:36px;display:flex;align-items:center;cursor:pointer;font-weight:600;color:var(--acc)}.own summary::before{content:"+";width:16px}.own details[open] summary::before{content:"\2212"}
+.own ul{margin:0;padding:0 0 4px;list-style:none}.own li a{display:flex;align-items:center;min-height:36px;color:var(--ink)}
+@media(max-width:600px){header .topnav{order:3;width:100%;margin:0 0 8px;justify-content:space-between}header .topnav a{padding:0 12px}.acctBtn{margin-left:auto}}
 .bigb{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 #builder .back{margin-bottom:12px;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
 .bw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}
@@ -422,7 +434,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
     <div class="builds" id="builds" role="group" aria-label="Choose a build"></div>
     <div class="total"><strong id="total">$0</strong><span id="count"></span></div>
     <p class="blurb" id="blurb"></p>
-    <form class="saveb" id="saveF"><input id="nick" maxlength="40" placeholder="Name your gun, like Night Ops" aria-label="Name for this gun" autocomplete="off"><button type="submit" id="saveBtn">Save to my arsenal</button><p id="saveMsg" role="status"></p></form>
+    <form class="saveb" id="saveF"><input id="nick" maxlength="40" placeholder="Name your gun, like Night Ops" aria-label="Name for this gun" autocomplete="off"><button type="submit" id="saveBtn">Save to my Workbench</button><p id="saveMsg" role="status"></p></form>
   </div>
   <div class="pic" id="pic">
     <svg id="photo" viewBox="0 0 640 404" role="img" aria-label="The finished build. Tap to take it apart and see each part's price.">
@@ -641,12 +653,13 @@ function results(){const q=norm($("q").value),match=g=>!q||norm(g.n).includes(q)
   +(!hits.length?`<p class="sub">No builds for that gun yet. Try “Glock 19X”.</p>`:"")}
 ["sSort","sShow","sMax"].forEach(id=>$(id).addEventListener("change",results));
 function reset(){if(ex){ex=false;pic.classList.remove("ex","as");$("explode").textContent="Take it apart";clearTimeout(zt)}}
-function route(){const m=location.hash.match(/^#build-([a-z0-9]+)-(\d+)$/);const d=$("detail"),f=$("find"),isA=location.hash==="#arsenal",isB=/^#builder(-|$)/.test(location.hash);
+function route(){const m=location.hash.match(/^#build-([a-z0-9]+)-(\d+)$/);const d=$("detail"),f=$("find"),isA=/^#(arsenal$|mine-)/.test(location.hash),isB=/^#workbench(-|$)/.test(location.hash);
+ if(/^#builder(-|$)/.test(location.hash)){location.replace(location.hash.replace("builder","workbench"));return}
  if(location.hash==="#build-g17-1"){location.replace("#build-g17-0");return}
- $("arsenal").hidden=!isA;$("builder").hidden=!isB;document.querySelectorAll(".topnav a").forEach((x,i)=>i===(isA||isB?1:0)?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
+ $("arsenal").hidden=!isA;$("builder").hidden=!isB;document.querySelectorAll(".topnav a").forEach((x,i)=>i===(isA?1:isB?2:0)?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
  if(isA||isB){d.hidden=true;f.hidden=true;isA?window.arsRender?.():window.bldRoute?.();scrollTo(0,0);return}
  $("saveMsg").textContent="";
- if(m&&GUNS.find(g=>g.id===m[1]&&!g.soon&&g.builds&&g.builds[+m[2]])){st.g=m[1];st.b=+m[2];reset();d.hidden=false;f.hidden=true;draw();scrollTo(0,0)}else{d.hidden=true;f.hidden=false;results();if(location.hash==="#partners")requestAnimationFrame(()=>$("partners").scrollIntoView({behavior:"smooth"}))}}
+ if(m&&GUNS.find(g=>g.id===m[1]&&!g.soon&&g.builds&&g.builds[+m[2]])){st.g=m[1];st.b=+m[2];reset();d.hidden=false;f.hidden=true;draw();scrollTo(0,0)}else{d.hidden=true;f.hidden=false;results();if(location.hash==="#partners")requestAnimationFrame(()=>$("partners").scrollIntoView({behavior:"smooth"}));if(location.hash==="#share")requestAnimationFrame(()=>$("shareWeb").scrollIntoView())}}
 $("sf").addEventListener("submit",e=>{e.preventDefault();results()});$("q").addEventListener("input",results);
 $("back").addEventListener("click",()=>{location.hash="";});
 addEventListener("hashchange",route);
@@ -750,6 +763,11 @@ const shrink=file=>new Promise(res=>{if(!file||!file.size||!file.type.startsWith
   c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);
   c.toBlob(b=>res(b?new File([b],(file.name||"photo").replace(/\.[^.]+$/,"")+".jpg",{type:"image/jpeg"}):file),"image/jpeg",.85)};
  img.onerror=()=>{URL.revokeObjectURL(url);res(file)};img.src=url});
+/* small copy of the photo for the sender's own arsenal */
+const small=file=>new Promise(res=>{const url=URL.createObjectURL(file),img=new Image(),end=v=>{URL.revokeObjectURL(url);res(v)};
+ img.onload=()=>{const k=Math.min(1,640/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(img.naturalWidth*k));c.height=Math.max(1,Math.round(img.naturalHeight*k));
+  c.getContext("2d").drawImage(img,0,0,c.width,c.height);for(const q of [.75,.6,.45,.3]){const d=c.toDataURL("image/jpeg",q);if(d.length<9e4)return end(d)}end("")};
+ img.onerror=()=>end("");img.src=url});
 /* Parts rows: "+ Add part" shows the next row (up to 15). Hidden rows stay disabled so they aren't sent. */
 const rows=[...f.querySelectorAll(".prow")],add=document.getElementById("padd"),cnt=document.getElementById("pcount");
 const BAD=/(^|\.)(youtube\.com|youtu\.be|tiktok\.com|instagram\.com|facebook\.com|reddit\.com|google\.[a-z.]+|bit\.ly|tinyurl\.com|t\.co|discord\.(gg|com)|x\.com|twitter\.com|pinterest\.com)$/i;
@@ -770,9 +788,12 @@ pv.onload=()=>{pv.hidden=false};inp.addEventListener("change",show);q("phX").add
 f&&f.addEventListener("submit",async e=>{e.preventDefault();f.querySelectorAll(".prow:not([hidden]) input[type=url]").forEach(checkUrl);if(!f.reportValidity())return;
  if(!document.getElementById("phIn").files[0]){const n=document.getElementById("phN"),b=document.getElementById("phs");n.textContent="Add a clear photo of your gun on an empty background to send your build.";n.classList.add("bad");b.classList.add("bad");b.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("phIn").focus({preventScroll:true});return}
  go.disabled=true;go.textContent="Sending…";msg.textContent="";
- try{const fd=new FormData(f);
+ try{const ref=document.getElementById("bfRef");ref.value=ref.value||[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,"0")).join("");const fd=new FormData(f);
+  const mine={own:true,id:ref.value,model:fd.get("gun"),name:fd.get("build").trim(),parts:[...f.querySelectorAll(".prow:not([hidden])")].map(r=>({t:r.querySelector("select").value,u:r.querySelector("input[type=url]").value.trim()})),photo:await small(document.getElementById("phIn").files[0])};
   for(const [k,v] of [...fd.entries()])if(v instanceof File){if(!v.size){fd.delete(k);continue}fd.set(k,await shrink(v))}
-  const r=await fetch("/",{method:"POST",body:fd});if(!r.ok)throw new Error(r.status);location.href="/thanks.html"}
+  const r=await fetch("/",{method:"POST",body:fd});if(!r.ok)throw new Error(r.status);
+  f.reset();ref.value="";document.getElementById("gunVal").value="";document.getElementById("gunQ").setCustomValidity("Pick your gun from the list");document.querySelector(".gpick").classList.remove("ok");rows.forEach((r,i)=>{if(i)setOn(r,false)});sync();document.getElementById("phIn").dispatchEvent(new Event("change"));go.disabled=false;go.textContent="Send for review";
+  window.arsSent(mine)}
  catch(err){msg.textContent="That didn't send. Check your connection and try again.";go.disabled=false;go.textContent="Send for review"}});
 }
 </script>

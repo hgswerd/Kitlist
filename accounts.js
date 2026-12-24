@@ -9,8 +9,8 @@ const tell=()=>subs.forEach(f=>f(user));
 /* is sign-in switched on, and which ways? */
 const check=()=>checked||(checked=A.getSettings().then(s=>settings=s).catch(()=>{checked=null;return null}));
 const soon="Accounts are opening soon. Sign-in isn't switched on yet.";
-const T={in:["Sign in to Loadout Gallery","Save builds to your arsenal and open them on any device.","Sign in","New here?","Create an account"],
- up:["Create your account","It's free. Your arsenal is private to you.","Create account","Already have an account?","Sign in"],
+const T={in:["Sign in to Loadout Gallery","Keep the guns you own in your arsenal, and save Workbench builds.","Sign in","New here?","Create an account"],
+ up:["Create your account","It's free. Keep the guns you own in your arsenal, and save Workbench builds.","Create account","Already have an account?","Sign in"],
  forgot:["Reset your password","Enter your email and we'll send you a link to pick a new one.","Send reset link","Remembered it?","Sign in"],
  reset:["Pick a new password","Choose a new password for your account.","Save new password","",""]};
 function setMode(m){mode=m;const t=T[m];$("acctT").textContent=t[0];$("acctSub").textContent=t[1];$("aGo").textContent=t[2];$("aSwapT").textContent=t[3];$("aSwap").textContent=t[4];
@@ -54,12 +54,12 @@ $("acctF").addEventListener("submit",async e=>{e.preventDefault();const em=$("aE
  catch(err){say(nice(err))}
  finally{go.disabled=false;go.textContent=mode==="in"||mode==="up"||mode==="forgot"||mode==="reset"?T[mode][2]:was}});
 $("aOut").addEventListener("click",async()=>{try{await A.logout()}catch(e){}user=null;tell();show();close()});
-$("aDel").addEventListener("click",async e=>{const b=e.currentTarget;if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Tap again to delete your account and arsenal for good";return}
+$("aDel").addEventListener("click",async e=>{const b=e.currentTarget;if(!b.classList.contains("sure")){b.classList.add("sure");b.textContent="Tap again to delete your account and everything saved in it";return}
  b.disabled=true;try{await A.refreshSession();const r=await fetch("/api/arsenal?account=1",{method:"DELETE"});if(!r.ok)throw 0;try{await A.logout()}catch(x){}user=null;tell();show();close()}
  catch(x){$("aOutMsg").textContent="Couldn't delete it. Try again, or email hello@loadoutgallery.com."}finally{b.disabled=false}});
 window.LG={get user(){return user},get known(){return known},open,onUser(f){subs.push(f);if(known)f(user)},
  async api(method,q="",body){await A.refreshSession().catch(()=>{});const r=await fetch("/api/arsenal"+q,{method,headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});
-  if(r.status===401){user=null;tell();show()}if(!r.ok){const t=await r.json().catch(()=>({}));throw Object.assign(new Error(t.error||"Couldn't reach your arsenal."),{status:r.status})}return r.json()}};
+  if(r.status===401){user=null;tell();show()}if(!r.ok){const t=await r.json().catch(()=>({}));throw Object.assign(new Error(t.error||"Couldn't reach your saved guns."),{status:r.status})}return r.json()}};
 /* finish Google sign-in, email confirmation and password reset links */
 (async()=>{let cb=null;const tok=/(access|confirmation|recovery|invite|email_change)_token=|[#&]error=/.test(location.hash);
  try{cb=await A.handleAuthCallback()}catch(e){if(tok){history.replaceState(null,"",location.pathname);open().then(()=>say("That link has expired or was already used. Sign in, or ask for a new one."))}}
@@ -67,6 +67,6 @@ window.LG={get user(){return user},get known(){return known},open,onUser(f){subs
  try{user=cb&&cb.user||await A.getUser()}catch(e){user=null}
  known=true;tell();show();
  if(cb){let b="";try{b=sessionStorage.getItem("lg_back")||"";sessionStorage.removeItem("lg_back")}catch(e){}
-  if(cb.type==="recovery"){setMode("reset");open()}else location.hash=/^#(build|arsenal)/.test(b)?b:"#arsenal"}
+  if(cb.type==="recovery"){setMode("reset");open()}else location.hash=/^#(build|arsenal|workbench|mine|share)/.test(b)?b:"#arsenal"}
 })();
 }

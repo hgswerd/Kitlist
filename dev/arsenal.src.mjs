@@ -1,4 +1,6 @@
-// Each signed-in person's private arsenal. One stored record per saved gun, filed under their account id.
+// Each signed-in person's saved guns, filed under their account id. Two kinds:
+//   own: a gun they really own and submitted (shown in My Arsenal). Its id is the same "ref" sent with the community form.
+//   everything else: a Workbench build, just for fun, never shown to anyone else.
 //   GET /api/arsenal            list my guns
 //   POST /api/arsenal           save a gun (new, or same id to update it)
 //   DELETE /api/arsenal?id=x    remove one
@@ -6,11 +8,26 @@
 import { getUser, admin } from "@netlify/identity";
 import { getStore } from "@netlify/blobs";
 
-const MAX = 60;
+const MAX = 60, MAX_OWN = 20;
 const json = (b, status = 200) => new Response(JSON.stringify(b), { status, headers: { "Content-Type": "application/json", "Cache-Control": "private, no-store" } });
 const ID = /^[a-z0-9]{6,40}$/, KEY = /^[A-Za-z0-9_-]{1,40}$/;
 
+const line = (s, n) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
+function cleanOwn(d) {
+  if (!ID.test(d.id || "")) return null;
+  const out = { id: d.id, own: true, model: line(d.model, 60), name: line(d.name, 60), parts: [], photo: "", savedAt: Date.now() };
+  if (!out.model || !Array.isArray(d.parts) || d.parts.length > 15) return null;
+  for (const p of d.parts) {
+    let u; try { u = new URL(String(p?.u)); } catch { return null; }
+    if (!/^https?:$/.test(u.protocol) || u.href.length > 600) return null;
+    out.parts.push({ t: line(p.t, 40), u: u.href });
+  }
+  if (d.photo) { if (typeof d.photo !== "string" || !/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(d.photo)) return null; out.photo = d.photo; }
+  return out;
+}
+
 function clean(d) {
+  if (d && typeof d === "object" && d.own === true) return cleanOwn(d);
   if (!d || typeof d !== "object" || !KEY.test(d.gun || "")) return null;
   const out = { id: ID.test(d.id || "") ? d.id : crypto.randomUUID().replace(/-/g, ""), gun: d.gun, nick: String(d.nick || "").trim().slice(0, 40), savedAt: Date.now() };
   if (d.custom) {
@@ -44,12 +61,15 @@ export default async (req, context) => {
     }
     if (req.method === "POST") {
       const raw = await req.text();
-      if (raw.length > 6000) return json({ error: "That build is too big to save." }, 413);
+      if (raw.length > 110000) return json({ error: "That build is too big to save." }, 413);
       let d; try { d = clean(JSON.parse(raw)); } catch { d = null; }
+      if (d && !d.own && raw.length > 6000) return json({ error: "That build is too big to save." }, 413);
       if (!d) return json({ error: "That build couldn't be read." }, 400);
-      const { blobs } = await store.list({ prefix: mine });
-      if (blobs.length >= MAX && !blobs.some((b) => b.key === mine + d.id)) return json({ error: `Your arsenal is full (${MAX} guns). Remove one first.` }, 409);
-      await store.setJSON(mine + d.id, d);
+      // guns they own and Workbench builds are filed separately, each with its own limit
+      const dir = mine + (d.own ? "own/" : ""), { blobs } = await store.list({ prefix: mine });
+      const same = blobs.filter((b) => b.key.startsWith(mine + "own/") === !!d.own), max = d.own ? MAX_OWN : MAX;
+      if (same.length >= max && !same.some((b) => b.key === dir + d.id)) return json({ error: `${d.own ? "Your arsenal" : "Your Workbench"} is full (${max} guns). Remove one first.` }, 409);
+      await store.setJSON(dir + d.id, d);
       return json({ item: d });
     }
     if (req.method === "DELETE") {
@@ -61,7 +81,7 @@ export default async (req, context) => {
       }
       const id = url.searchParams.get("id") || "";
       if (!ID.test(id)) return json({ error: "Which gun?" }, 400);
-      await store.delete(mine + id);
+      await store.delete(mine + (url.searchParams.get("own") === "1" ? "own/" : "") + id);
       return json({ ok: true });
     }
     return json({ error: "Not allowed" }, 405);
