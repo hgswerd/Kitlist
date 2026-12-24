@@ -17,7 +17,7 @@ window.BUILDER = [
     {k:"rod",label:"Inside: guide rod",none:"Factory guide rod",opts:["grod"]}
   ],
   needs:p=>{const r=[];if(p.muz&&p.muz!=="killer"&&p.muz!=="arc9")r.push({label:"Threaded barrel",p:"pabarrel",why:"your muzzle part screws onto it"});return r},
-  sim:["pmmfde","pmmbk","arcomp","killer","arc9","acsup","mbsup","sotacrmr","mini","ne","mw","mwbk","sotac","sotacbk","wadsnbk","gmagbk"],
+  sim:["pmmfde","pmmbk","arcomp","killer","arc9","acsup","mbsup","sotacfde","sotacrmr","mini","ne","mw","mwbk","sotac","sotacbk","wadsnbk","gmagbk"],
   view:p=>{const s=p.muz==="acsup"||p.muz==="mbsup",e=p.mag==="extmag";if(p.muz==="emgsup")return e?[-245,-32,930,588]:[-245,-45,890,563];return s&&e?[-225,-30,910,575]:s?[-190,-42,810,512]:e?[-130,-30,910,575]:[0,-8,640,404]},
   draw:p=>{const s=p.fin==="ckod"?"_od":p.fin==="ckbk"?"_blk":"",L=[],G="guns/g19x/",dy=p.mw?8:0;
     L.push(p.mag==="extmag"?{h:G+"mag_ext.webp",x:346,y:84+dy,w:243.8,h2:447.7}:{h:G+(p.mag==="gmagbk"?"mag_bk":"mag_tan")+".webp",x:350,y:85+dy,w:194.6,h2:291.2});
@@ -30,8 +30,8 @@ window.BUILDER = [
     if(p.muz==="acsup")L.push({h:"sup.webp",x:-157,y:58,w:275,h2:54});
     if(p.muz==="mbsup")L.push({h:"sup.webp",x:-82,y:58,w:200,h2:54});
     L.push({h:`slide${s}.webp`,x:113.5,y:52,w:436.5,h2:62.6});
-    if(p.dot==="raid")L.push({h:G+"raid.webp",x:406,y:8.5,w:104,h2:56});else if(p.dot)L.push({h:p.dot==="sotacfde"?"rmr_de.webp":"rmr.webp",x:412,y:12,w:95,h2:52});
-    if(p.light==="tlr7de"||p.light==="tlr7bk")L.push({h:G+`tlr_${p.light.slice(4)}.webp`,x:80,y:136,w:166,h2:81});else if(p.light)L.push({h:G+(["wads2de","sotac","ne"].includes(p.light)?"light_de":"light_bk")+".webp",x:34,y:137,w:205,h2:79});
+    if(p.dot==="raid")L.push({h:G+"raid.webp",x:406,y:8.5,w:104,h2:56});else if(p.dot)L.push({h:G+(p.dot==="sotacfde"?"rmr_tan":"rmr_bk")+".webp",x:410,y:3.5,w:98,h2:61});
+    if(p.light==="tlr7de"||p.light==="tlr7bk")L.push({h:G+`tlr_${p.light.slice(4)}.webp`,x:80,y:136,w:166,h2:81});else if(p.light==="wads2de"||p.light==="wads2bk")L.push({h:G+`light_${p.light.slice(5)}.webp`,x:34,y:137,w:205,h2:79});else if(p.light)L.push({h:G+(p.light==="sotac"||p.light==="ne"?"x300_de":"x300_bk")+".webp",x:16,y:134,w:226,h2:90});
     return L}
 },
 { id:"g17", n:"Elite Force Glock 17 Gen 5", note:"Black gas blowback pistol by VFC / Elite Force", base:["g17_gun"],
@@ -54,7 +54,7 @@ window.BUILDER = [
     if(p.muz==="emgsup")L.push({h:G+"can.webp",x:0,y:0,w:605,h2:171,t:"translate(1492,151) rotate(180)"});
     if(p.muz==="acsup")m("sup.webp",893,18,486,100);
     if(p.muz==="mbsup")m("sup.webp",893,18,354,100);
-    if(p.light==="tlr7de"||p.light==="tlr7bk")m(G+`tlr_${p.light.slice(4)}.webp`,584,163,312,152);else if(p.light)m(G+(["wads2de","sotac"].includes(p.light)?"light_de":"light_bk")+".webp",597,165,385,148);
+    if(p.light==="tlr7de"||p.light==="tlr7bk")L.push({h:`guns/g17/tlr_${p.light.slice(4)}.webp`,x:584,y:163,w:312,h2:152});else if(p.light==="wads2de"||p.light==="wads2bk")m(G+`light_${p.light.slice(5)}.webp`,597,165,385,148);else if(p.light)L.push({h:"guns/g17/"+(p.light==="sotac"?"x300_de":"x300_bk")+".webp",x:590,y:160,w:425,h2:169});
     return L}
 },
 { id:"sr16", n:"VFC KAC SR16 E3 Mod 2", note:"Black gas blowback rifle by VFC", base:["bn_gun"],
@@ -88,7 +88,7 @@ window.BUILDER = [
     L.push(p.stock?I("stock",38.5,87,278.5,203.5):I("stock_f",17,93.5,307.5,194.5));
     L.push(p.grip?I("grip",362.4,185.2,103.5,150.5):I("grip_f",327.5,202,133.5,151));
     if(p.scope)L.push(I("scope",308.8,-43.5,449,125.5));
-    if(p.scope&&p.dot){L.push(I("dotmount",647.1,-36.2,69,69.5));L.push(p.dot==="sotacfde"?{h:"rmr_de.webp",x:-69,y:0,w:69,h2:38,t:"translate(647.1,-72.7) scale(-1,1)"}:p.dot==="raid"?{h:"guns/g19x/raid.webp",x:-72,y:0,w:72,h2:38.8,t:"translate(646,-73.4) scale(-1,1)"}:I("dot",647.1,-78.7,69,44))}
+    if(p.scope&&p.dot){L.push(I("dotmount",647.1,-36.2,69,69.5));L.push(p.dot==="sotacfde"?{h:"guns/g19x/rmr_tan.webp",x:-69,y:0,w:69,h2:43,t:"translate(647.1,-77.7) scale(-1,1)"}:p.dot==="raid"?{h:"guns/g19x/raid.webp",x:-72,y:0,w:72,h2:38.8,t:"translate(646,-73.4) scale(-1,1)"}:I("dot",647.1,-78.7,69,44))}
     if(p.light){L.push(I("lmount",1017,98,63.5,48));L.push(I("light",974,73,215.5,46.5))}
     return L}
 }];
