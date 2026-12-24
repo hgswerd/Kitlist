@@ -467,8 +467,8 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
         <text class="tag" data-key="brl" id="t-brl" data-ax="346" data-ay="84" x="356" y="78" text-anchor="start"><tspan class="tn">Threaded barrel</tspan><tspan class="tp" x="356" dy="26"></tspan></text></g>
       <g class="att" id="a-comp"><g class="mv" id="m-comp"><g class="spin"><image class="nj" href="guns/g19x/comp_de.webp" x="49" y="60" width="77.8" height="82.4" filter="url(#sh)"/><image class="jg" href="guns/g19x/comp_bk.webp" x="49" y="60" width="77.8" height="84.9" filter="url(#sh)"/></g>
         <text class="tag" data-key="comp" data-ax="88" data-ay="140" x="88" y="172" text-anchor="middle"><tspan class="tn">Comp</tspan><tspan class="tp" x="88" dy="26"></tspan></text></g></g>
-      <g class="att hm" id="a-sup"><g class="mv" id="m-sup"><g class="spin"><image id="supImg" href="guns/g19x/can.webp" x="-206" y="39" width="322" height="91" preserveAspectRatio="none" filter="url(#sh)"/></g>
-        <text class="tag" data-key="sup" data-ax="-45" data-ay="132" x="-45" y="166" text-anchor="middle"><tspan class="tn">Suppressor</tspan><tspan class="tp" x="-45" dy="26"></tspan></text></g></g>
+      <g class="att hm" id="a-sup"><g class="mv" id="m-sup"><g class="spin"><image id="supImg" href="guns/g19x/acsup.webp" x="-160" y="49.5" width="276" height="70" preserveAspectRatio="none" filter="url(#sh)"/></g>
+        <text class="tag" data-key="sup" data-ax="-28" data-ay="122" x="-28" y="158" text-anchor="middle"><tspan class="tn">Suppressor</tspan><tspan class="tp" x="-28" dy="26"></tspan></text></g></g>
       <g class="mv" id="m-slide">
         <image class="ds nj" href="slide.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/><image class="hm" href="slide_blk.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/><image class="jg" href="slide_od.webp" x="113.5" y="52" width="436.5" height="62.6" filter="url(#sh)"/>
         <text class="tag" data-key="fin" id="t-fin" data-ax="200" data-ay="56" x="200" y="22" text-anchor="middle"><tspan class="tn">Cerakote finish</tspan><tspan class="tp" x="200" dy="26"></tspan></text>
@@ -566,7 +566,7 @@ grod:{n:"CowCow steel guide rod + short stroke kit",s:"Evike",p:39.99,u:"https:/
 sifg:{n:"Strike Industries stacked angled grip (M-LOK)",s:"Evike",p:21.95,u:"https://www.evike.com/products/104895/",st:"in",chk:"Dec 24",f:"Bolts into any M-LOK slot. Evike can't ship it to California"},
 srhop:{n:"VFC factory hop-up assembly (Guide Hop)",s:"Airsoft GI",p:33.6,u:"https://www.airsoftgi.com/product/VFC-M4-GBBR-OEM-Complete-Hop-Up-Assembly-73975/",st:"in",chk:"Dec 24",f:"Listed for the SR16 E3. Goes inside, so it doesn't show in the picture"},
 mw:{n:"Pro Arms Killer-style magwell (FDE)",s:"SIXmm",p:43.99,u:"https://www.sixmm.com/products/pro-arms-killer-style-magwell-for-umarex-vfc-glock-19x-glock-17-gen-5-glock-45-gbb-airsoft-seriesfde",st:"out",chk:"Dec 23",f:"Listed for VFC 19X. Drop-in, no cutting",nx:"The magwell in the photo is a different maker's design. This Pro Arms one is the closest tan magwell listed for the VFC 19X."},
-acsup:{n:"Angel Custom mock suppressor (black)",s:"Evike",p:28,u:"https://www.evike.com/products/49417/",st:"in",f:"14mm CCW threads, screws onto the threaded barrel. 110mm long",nx:"The suppressor in the photo is a stand-in, so this one will look different. It has the right threads for this barrel."},
+acsup:{n:"Angel Custom mock suppressor (black)",s:"Evike",p:28,u:"https://www.evike.com/products/49417/",st:"in",chk:"Dec 24",f:"14mm CCW threads, screws onto the threaded barrel. 110mm long, 28mm wide, about as tall as the slide. Has a white Semper Fi logo on one side; the picture shows the plain side"},
 mbsup:{n:"Madbull Whisper mock suppressor (short)",s:"Evike",p:19.95,u:"https://evike.com/products/100409",st:"in",f:"14mm CCW threads, fits the threaded barrel. 80mm long",nx:"The suppressor in the photo is a stand-in, so this one will look different. It has the right threads for this barrel."},
 sotacbk:{n:"SOTAC X300U weapon light (black)",s:"RedWolf",p:32.99,u:"https://www.redwolfairsoft.com/sotac-x300u-flashlight-weapon-light-black.html",st:"na",f:"Picatinny mount fits the 19X rail; X300 size fits the holster",nx:"The photo is another brand's X300 light in the same style, so small details can differ."},
 holsterbk:{n:"Matrix adjustable Kydex holster (black)",s:"Evike",p:29,u:"https://www.evike.com/products/111207/",st:"na",f:"Listed for Elite Force 19X with an X300U-size light"},
@@ -583,7 +583,7 @@ const GUNS=[{id:"g19x",n:"VFC Glock 19X",note:"Elite Force / Umarex licensed, ma
  {n:"Jungle",look:"jungle",d:"All OD green, slide and frame, with blacked-out parts: black threaded barrel and comp, black weapon light, black mag and a black red dot.",slots:[
   ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckod"],"fin"],["Barrel",["pabarrel"],"brl"],["Comp",["comp2bk","pmmbk"],"comp"],["Light",["wads2bk","wadsnbk","sotacbk","tlr7bk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["raid","sotacrmr","mini"],"dot"],["Black mag",["gmagbk"],"xmag"]]},
  {n:"Hitman",look:"hitman",d:"Blacked out and suppressed: threaded barrel, mock suppressor, black light, red dot and a long black extended mag.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"brl"],["Suppressor",["emgsup","acsup","mbsup"],"sup"],["Light",["wads2bk","wadsnbk","sotacbk","tlr7bk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["raid","sotacrmr","mini"],"dot"],["Extended mag",["extmag"],"xmag"]]},
+  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"brl"],["Suppressor",["acsup","emgsup","mbsup"],"sup"],["Light",["wads2bk","wadsnbk","sotacbk","tlr7bk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["raid","sotacrmr","mini"],"dot"],["Extended mag",["extmag"],"xmag"]]},
 ]}];
 (window.LG_GUNS||[]).forEach(c=>{Object.assign(S,c.parts);GUNS.push(c.gun)});
 (window.COMMUNITY||[]).forEach(c=>{Object.assign(S,c.parts);GUNS.push(c.gun)});
@@ -622,13 +622,13 @@ function draw(){
  {const pk=l=>{const i=b.slots.findIndex(s=>s[0]===l);return i<0?null:pickOf(st.b,b.slots[i],i)},im=(id,h,x,y,w,ht)=>{const e=$(id);Object.entries({href:h,x,y,width:w,height:ht}).forEach(([k,v])=>e.setAttribute(k,v))},d=pk("Red dot"),u=pk("Suppressor"),l=pk("Light");
  if(l==="tlr7de"||l==="tlr7bk")im("lightImg",`guns/g19x/tlr_${l.slice(4)}.webp`,80,136,166,81);else if(l==="wads2de"||l==="wads2bk")im("lightImg",`guns/g19x/light_${l.slice(5)}.webp`,34,137,205,79);else if(l)im("lightImg",l==="sotac"||l==="ne"?"guns/g19x/x300_de.webp":"guns/g19x/x300_bk.webp",16,134,226,90);
  if(d==="raid")im("dotImg","guns/g19x/raid.webp",406,8.5,104,56);else if(d)im("dotImg",d==="sotacfde"?"guns/g19x/rmr_tan.webp":"guns/g19x/rmr_bk.webp",410,3.5,98,61);
- if(u==="emgsup")im("supImg","guns/g19x/can.webp",-206,39,322,91);else if(u)im("supImg","sup.webp",u==="mbsup"?-82:-157,58,u==="mbsup"?200:275,54)}
+ if(u==="emgsup")im("supImg","guns/g19x/can.webp",-206,39,322,91);else if(u==="acsup")im("supImg","guns/g19x/acsup.webp",-160,49.5,276,70);else if(u)im("supImg","sup.webp",-82,58,200,54)}
  $("a-comp").style.display=grp.comp?"":"none";$("a-brl").style.display=grp.brl?"":"none";$("t-brl").querySelector(".tp").textContent=grp.brl?"$"+grp.brl.toFixed(2):"";$("a-comp").querySelector(".tp").textContent=grp.comp?"$"+grp.comp.toFixed(2):"";
  window.kitPills?.();
 
  window.claude?.hot?.snapshot?.(()=>st);
 }
-const pic=$("pic"),photo=$("photo"),VB={desert:{A:[0,-9,640,404],B:[-72,-114,836,614]},hitman:{A:[-245,-32,930,588],B:[-305,-160,1115,839]}};VB.jungle=VB.desert;let V=VB.desert;let ex=false,raf;
+const pic=$("pic"),photo=$("photo"),VB={desert:{A:[0,-9,640,404],B:[-72,-114,836,614]},hitman:{A:[-225,-30,910,575],B:[-305,-160,1115,839]}};VB.jungle=VB.desert;let V=VB.desert;let ex=false,raf;
 const tgt=()=>photo.style.display==="none"?($("cutSvg")||photo):photo;
 function zoom(to){cancelAnimationFrame(raf);const el=tgt(),from=el.getAttribute("viewBox").split(" ").map(Number),t0=performance.now(),D=matchMedia("(prefers-reduced-motion:reduce)").matches?1:1100;
  const step=t=>{const k=Math.min(1,(t-t0)/D),e=k<.5?4*k**3:1-(-2*k+2)**3/2;el.setAttribute("viewBox",from.map((v,i)=>v+(to[i]-v)*e).join(" "));if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)}

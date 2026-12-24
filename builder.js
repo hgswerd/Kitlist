@@ -7,7 +7,7 @@ window.BUILDER = [
 { id:"g19x", n:"VFC Glock 19X", note:"Tan gas blowback pistol by VFC / Elite Force", base:["g19x","g19xev"],
   cats:[
     {k:"fin",label:"Color",none:"Factory tan",opts:["ckod","ckbk"]},
-    {k:"muz",label:"Muzzle",none:"Stock barrel",opts:["comp2fde","comp2bk","pmmfde","pmmbk","arcomp","killer","arc9","emgsup","acsup","mbsup"]},
+    {k:"muz",label:"Muzzle",none:"Stock barrel",opts:["comp2fde","comp2bk","pmmfde","pmmbk","arcomp","killer","arc9","acsup","emgsup","mbsup"]},
     {k:"dot",label:"Red dot",none:"Iron sights",opts:["sotacfde","sotacrmr","raid","mini"]},
     {k:"plate",label:"Dot plate",none:null,when:p=>!!p.dot,opts:["paplate","rwa"]},
     {k:"light",label:"Light",none:"No light",opts:["wads2de","wads2bk","sotac","ne","sotacbk","wadsnbk","tlr7de","tlr7bk"]},
@@ -17,7 +17,7 @@ window.BUILDER = [
     {k:"rod",label:"Inside: guide rod",none:"Factory guide rod",opts:["grod"]}
   ],
   needs:p=>{const r=[];if(p.muz&&p.muz!=="killer"&&p.muz!=="arc9")r.push({label:"Threaded barrel",p:"pabarrel",why:"your muzzle part screws onto it"});return r},
-  sim:["pmmfde","pmmbk","arcomp","killer","arc9","acsup","mbsup","sotacfde","sotacrmr","mini","ne","mw","mwbk","sotac","sotacbk","wadsnbk","gmagbk"],
+  sim:["pmmfde","pmmbk","arcomp","killer","arc9","mbsup","sotacfde","sotacrmr","mini","ne","mw","mwbk","sotac","sotacbk","wadsnbk","gmagbk"],
   view:p=>{const s=p.muz==="acsup"||p.muz==="mbsup",e=p.mag==="extmag";if(p.muz==="emgsup")return e?[-245,-32,930,588]:[-245,-45,890,563];return s&&e?[-225,-30,910,575]:s?[-190,-42,810,512]:e?[-130,-30,910,575]:[0,-8,640,404]},
   draw:p=>{const s=p.fin==="ckod"?"_od":p.fin==="ckbk"?"_blk":"",L=[],G="guns/g19x/",dy=p.mw?8:0;
     L.push(p.mag==="extmag"?{h:G+"mag_ext.webp",x:346,y:84+dy,w:243.8,h2:447.7}:{h:G+(p.mag==="gmagbk"?"mag_bk":"mag_tan")+".webp",x:350,y:85+dy,w:194.6,h2:291.2});
@@ -27,7 +27,7 @@ window.BUILDER = [
     if(["comp2fde","pmmfde","arcomp"].includes(p.muz))L.push({h:G+"comp_de.webp",x:49,y:60,w:77.8,h2:82.4});
     if(["comp2bk","pmmbk","killer","arc9"].includes(p.muz))L.push({h:G+"comp_bk.webp",x:49,y:60,w:77.8,h2:84.9});
     if(p.muz==="emgsup")L.push({h:G+"can.webp",x:-206,y:39,w:322,h2:91});
-    if(p.muz==="acsup")L.push({h:"sup.webp",x:-157,y:58,w:275,h2:54});
+    if(p.muz==="acsup")L.push({h:G+"acsup.webp",x:-160,y:49.5,w:276,h2:70});
     if(p.muz==="mbsup")L.push({h:"sup.webp",x:-82,y:58,w:200,h2:54});
     L.push({h:`slide${s}.webp`,x:113.5,y:52,w:436.5,h2:62.6});
     if(p.dot==="raid")L.push({h:G+"raid.webp",x:406,y:8.5,w:104,h2:56});else if(p.dot)L.push({h:G+(p.dot==="sotacfde"?"rmr_tan":"rmr_bk")+".webp",x:410,y:3.5,w:98,h2:61});
@@ -41,7 +41,7 @@ window.BUILDER = [
     {k:"mag",label:"Magazine",none:"Comes with one mag",opts:["gmagbk","extmag"]}
   ],
   needs:p=>p.muz?[{label:"Threaded barrel",p:"g17_brl",why:"your muzzle part screws onto it"}]:[],
-  sim:["acsup","mbsup","pmmbk","pmmfde","wadsnbk","sotacbk","sotac","gmagbk"],
+  sim:["mbsup","pmmbk","pmmfde","wadsnbk","sotacbk","sotac","gmagbk"],
   fit:{tlr7de:"Compact 500 lumen light. Comes with several rail plates; the store doesn't name the Glock 17",tlr7bk:"Compact 500 lumen light. Comes with several rail plates; the store doesn't name the Glock 17",wadsnbk:"Comes with two rail mounts. Clamps onto the Glock's front rail",sotacbk:"Picatinny mount. Clamps onto the Glock's front rail",sotac:"Picatinny mount. Clamps onto the Glock's front rail"},
   view:p=>{const s=p.muz==="g17_sup"||p.muz==="acsup"||p.muz==="mbsup",e=p.mag==="extmag";if(p.muz==="emgsup")return e?[-140,-90,1700,1075]:[-70,-160,1640,1036];return e?[-140,-90,1660,1049]:s?[-70,-140,1530,966]:[-190,-100,1300,821]},
   draw:p=>{const L=[],G="guns/g19x/",m=(h,x,y,w,h2)=>L.push({h,x:-w,y:0,w,h2,t:`translate(${x},${y}) scale(-1,1)`});
@@ -52,7 +52,7 @@ window.BUILDER = [
     L.push({h:"guns/g17/frame_nomag.webp",x:0,y:0,w:901,h2:627},{h:"guns/g17/slide.webp",x:0,y:0,w:901,h2:627});
     if(p.muz==="g17_sup")L.push({h:"guns/g17/sup.webp",x:886,y:-5,w:505,h2:145});
     if(p.muz==="emgsup")L.push({h:G+"can.webp",x:0,y:0,w:605,h2:171,t:"translate(1492,151) rotate(180)"});
-    if(p.muz==="acsup")m("sup.webp",893,18,486,100);
+    if(p.muz==="acsup")m(G+"acsup.webp",884,0,519,131);
     if(p.muz==="mbsup")m("sup.webp",893,18,354,100);
     if(p.light==="tlr7de"||p.light==="tlr7bk")L.push({h:`guns/g17/tlr_${p.light.slice(4)}.webp`,x:584,y:163,w:312,h2:152});else if(p.light==="wads2de"||p.light==="wads2bk")m(G+`light_${p.light.slice(5)}.webp`,597,165,385,148);else if(p.light)L.push({h:"guns/g17/"+(p.light==="sotac"?"x300_de":"x300_bk")+".webp",x:590,y:160,w:425,h2:169});
     return L}
