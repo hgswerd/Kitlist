@@ -93,13 +93,36 @@ function route(){const h=location.hash.match(/^#workbench(?:-([a-z0-9]+)(?:-([a-
  cur={m,p:tidy(m,p),id};$("bNick").value=nick;$("bMsg").textContent="";form();paint()}
 window.bldRoute=route;
 const fit=(m,k)=>(m.fit&&m.fit[k])||S[k].f;
-function row(m,c,k){const o=S[k];return `<label class="bop"><input type="radio" name="b_${c.k}" value="${k}"><span><b>${esc(o.n)}</b><small>${esc(o.s)}${o.st==="out"?' · <span class="so">sold out when checked</span>':""}</small><small>${esc(fit(m,k))}</small></span><em>${c.k==="base"?"":"+"}${esc($p(o).replace("from ",""))}${o.from?"+":""}</em></label>`}
-function form(){const m=cur.m;$("bPick").hidden=true;$("bWork").hidden=false;$("bName").textContent=m.n;$("bNoteG").textContent="Pick parts below. The picture and the price update as you go.";
- const all=[...(m.base.length>1?[{k:"base",label:"Where to get the gun",none:null,opts:m.base}]:[]),...m.cats];
- $("bCats").innerHTML=all.map(c=>`<fieldset class="bcat" data-c="${c.k}"><legend>${esc(c.label)}</legend><div class="bops">${c.none===null?"":`<label class="bop"><input type="radio" name="b_${c.k}" value=""><span><b>${esc(c.none)}</b></span><em>$0</em></label>`}${c.opts.filter(k=>S[k]).map(k=>row(m,c,k)).join("")}</div><p class="bauto" hidden></p></fieldset>`).join("")}
-$("bCats").addEventListener("change",e=>{const k=e.target.name.slice(2),p={...cur.p};if(e.target.value)p[k]=e.target.value;else delete p[k];cur.p=tidy(cur.m,p);$("bMsg").textContent="";paint();draft()});
+/* one searchable dropdown per kind of part. Each holds exactly one pick. */
+const allCats=m=>[...(m.base.length>1?[{k:"base",label:"Where to get the gun",none:null,opts:m.base}]:[]),...m.cats];
+const cost=(c,k)=>k?(c.k==="base"?"":"+")+$p(S[k]).replace("from ","")+(S[k].from?"+":""):"$0";
+const info=(m,c,k)=>k?`<span><b>${esc(S[k].n)}</b><small>${esc(S[k].s)}${S[k].st==="out"?' · <span class="so">sold out when checked</span>':""}</small><small>${esc(fit(m,k))}</small></span><em>${esc(cost(c,k))}</em>`:`<span><b>${esc(c.none)}</b></span><em>$0</em>`;
+let dd=null; /* the open dropdown: {c,box,act} */
+function shut(focus){if(!dd)return;const b=dd.box.querySelector(".ddb");dd.box.querySelector(".ddp").remove();b.setAttribute("aria-expanded","false");dd=null;if(focus)b.focus()}
+function open(c,box){shut();dd={c,box,act:0};const id="dd_"+c.k,p=el("div","ddp");
+ p.innerHTML=`<input class="ddq" type="search" role="combobox" aria-expanded="true" aria-controls="${id}" aria-autocomplete="list" autocomplete="off" aria-label="Search ${esc(c.label.toLowerCase())}" placeholder="Search ${esc(c.label.toLowerCase())}"><ul class="ddl" id="${id}" role="listbox" aria-label="${esc(c.label)}"></ul><p class="ddn" role="status" hidden>No parts match. Try a brand or store name.</p>`;
+ box.append(p);box.querySelector(".ddb").setAttribute("aria-expanded","true");const q=p.querySelector("input");
+ q.addEventListener("input",()=>{dd.act=q.value.trim()?0:-1;opts()});
+ q.addEventListener("keydown",e=>{const n=p.querySelectorAll("li").length;if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if(n)mark((dd.act+(e.key==="ArrowDown"?1:n-1)+n)%n)}else if(e.key==="Enter"){e.preventDefault();const li=p.querySelectorAll("li")[dd.act];if(li)choose(li.dataset.v)}});
+ const v=cur.p[c.k]||"",ks=[...(c.none===null?[]:[""]),...c.opts];dd.act=Math.max(0,ks.indexOf(v));opts();
+ /* on phones, let people see the list before the keyboard covers it */
+ if(matchMedia("(hover:hover)").matches)q.focus({preventScroll:true});
+ const r=p.getBoundingClientRect();if(r.bottom>innerHeight)scrollBy({top:Math.min(r.bottom-innerHeight+12,r.top-innerHeight*.45),behavior:"smooth"})}
+function opts(){const{c,box}=dd,m=cur.m,w=box.querySelector(".ddq").value.toLowerCase().split(/\s+/).filter(Boolean),ul=box.querySelector(".ddl");
+ const ks=[...(c.none===null||w.length?[]:[""]),...c.opts.filter(k=>{if(!S[k])return false;const t=(S[k].n+" "+S[k].s+" "+fit(m,k)).toLowerCase();return w.every(x=>t.includes(x))})];
+ ul.innerHTML=ks.map((k,i)=>`<li role="option" id="dd_${c.k}_${i}" data-v="${k}" aria-selected="${k===(cur.p[c.k]||"")}">${info(m,c,k)}</li>`).join("");box.querySelector(".ddn").hidden=!!ks.length;ul.hidden=!ks.length;mark(Math.min(dd.act,ks.length-1))}
+function mark(i){dd.act=i;const q=dd.box.querySelector(".ddq"),l=[...dd.box.querySelectorAll("li")];l.forEach((x,j)=>x.classList.toggle("act",j===i));if(l[i]){q.setAttribute("aria-activedescendant",l[i].id);const u=l[i].parentNode,a=l[i].offsetTop-u.offsetTop;if(a<u.scrollTop)u.scrollTop=a;else if(a+l[i].offsetHeight>u.scrollTop+u.clientHeight)u.scrollTop=a+l[i].offsetHeight-u.clientHeight}else q.removeAttribute("aria-activedescendant")}
+function choose(v){const k=dd.c.k,p={...cur.p};if(v)p[k]=v;else delete p[k];shut(true);cur.p=tidy(cur.m,p);$("bMsg").textContent="";paint();draft()}
+function form(){dd=null;const m=cur.m;$("bPick").hidden=true;$("bWork").hidden=false;$("bName").textContent=m.n;$("bNoteG").textContent="Pick one part from each list. The picture and the price update as you go.";
+ $("bCats").innerHTML=allCats(m).map(c=>`<fieldset class="bcat" data-c="${c.k}"><legend>${esc(c.label)}</legend><div class="dd"><button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-label="${esc(c.label)}"></button></div><p class="bauto" hidden></p></fieldset>`).join("")}
+$("bCats").addEventListener("click",e=>{const li=e.target.closest(".ddl li"),b=e.target.closest(".ddb");if(li)return choose(li.dataset.v);
+ if(b){const box=b.parentNode;if(dd&&dd.box===box)return shut();open(allCats(cur.m).find(c=>c.k===box.parentNode.dataset.c),box)}});
+$("bCats").addEventListener("keydown",e=>{if(e.key==="Escape"&&dd){e.preventDefault();shut(true)}});
+$("bCats").addEventListener("focusout",e=>{if(dd&&e.relatedTarget&&!dd.box.contains(e.relatedTarget))shut()});
+document.addEventListener("pointerdown",e=>{if(dd&&!dd.box.contains(e.target))shut()});
 function paint(){const{m,p}=cur;$("bStage").innerHTML=pic(m,p,"Your "+m.n+" build");
- m.cats.concat({k:"base"}).forEach(c=>{const f=$("bCats").querySelector(`[data-c="${c.k}"]`);if(!f)return;f.hidden=!!(c.when&&!c.when(p));f.querySelectorAll("input").forEach(i=>{i.checked=i.value===(p[c.k]||"")})});
+ allCats(m).forEach(c=>{const f=$("bCats").querySelector(`[data-c="${c.k}"]`),b=f.querySelector(".ddb"),off=!!(c.when&&!c.when(p)),v=p[c.k]||"";f.hidden=off&&!c.lock;b.disabled=off;b.classList.toggle("on",!!v&&c.k!=="base");
+  b.innerHTML=off?`<span><b>${esc(c.lock||"")}</b></span><em></em>`:info(m,c,v);b.setAttribute("aria-label",`${c.label}: ${off?c.lock||"":v?S[v].n+", "+cost(c,v):c.none}`)});
  const need=m.needs(p);$("bCats").querySelectorAll(".bauto").forEach(x=>x.hidden=true);
  const host=$("bCats").querySelector(`[data-c="${m.id==="sr16"?"dot":"muz"}"] .bauto`);if(host&&need.length){host.hidden=false;host.textContent=need.map(n=>`Added for you: ${S[n.p].n}, ${money(S[n.p].p)}, because ${n.why}.`).join(" ")}
  const L=lines(m,p),t=total(m,p),g=S[p.base].p,sim=L.filter(l=>m.sim.includes(l.p));

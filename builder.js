@@ -1,7 +1,7 @@
 /* Arsenal builder: which parts fit each gun, and how to draw them.
    Only parts whose store listing names this gun (or its thread / rail / tube size) go in here.
    cats: k id, label, none = what you get if you pick nothing, opts = part ids (from the site's parts list).
-   needs(p) = extra parts a pick requires (added and priced automatically).
+   lock = shown but switched off with this message until when(p) is true. needs(p) = extra parts a pick requires (added and priced automatically).
    draw(p) = picture layers back to front: {h:image, x,y,w,h2, t:transform}. sim = parts whose picture is the closest photo, not the exact part. */
 window.BUILDER = [
 { id:"g19x", n:"VFC Glock 19X", note:"Tan gas blowback pistol by VFC / Elite Force", base:["g19x","g19xev"],
@@ -52,7 +52,7 @@ window.BUILDER = [
 { id:"sr16", n:"VFC KAC SR16 E3 Mod 2", note:"Black gas blowback rifle by VFC", base:["bn_gun"],
   cats:[
     {k:"scope",label:"Scope",none:"Factory iron sights",opts:["bn_scope"]},
-    {k:"dot",label:"Red dot on scope",none:"No red dot",when:p=>!!p.scope,opts:["bn_dot"]},
+    {k:"dot",label:"Piggyback optic",none:"No piggyback optic",when:p=>!!p.scope,lock:"Pick a scope first",opts:["bn_dot","sotacrmr","sotacfde","raid","mini"]},
     {k:"laser",label:"Laser",none:"No laser",opts:["bn_peq"]},
     {k:"light",label:"Light",none:"No light",opts:["bn_light"]},
     {k:"muz",label:"Suppressor",none:"Factory flash hider",opts:["bn_sup"]},
@@ -60,10 +60,12 @@ window.BUILDER = [
     {k:"grip",label:"Grip",none:"Factory grip",opts:["bn_grip"]},
     {k:"mag",label:"Spare mag",none:"Comes with one mag",opts:["bn_mag"]}
   ],
-  needs:p=>p.dot&&p.scope?[{label:"Red dot mount",p:"bn_dotmt",why:"it clamps the dot onto the scope"}]:[],
-  sim:["bn_sup"],
+  needs:p=>p.dot&&p.scope?[{label:"Piggyback mount",p:"bn_dotmt",why:"it clamps the small dot onto the scope"}]:[],
+  sim:["bn_sup","sotacrmr","sotacfde","raid","mini"],
   fit:{bn_gun:"The base gun. Comes with one 30rd mag. RedWolf lists this model as not for sale in the US, so check that a store can ship it to you. About $447 before shipping",
     bn_stock:"Made for mil-spec buffer tubes, the size this rifle uses",bn_grip:"Made for AR15 / M4 lowers",
+    ...Object.fromEntries(["sotacrmr","raid","mini"].map(k=>[k,"RMR footprint, so it bolts onto the piggyback mount"])),
+    sotacfde:"RMR footprint, so it bolts onto the piggyback mount. Take off the rail mount it comes with. Ships from overseas, so it can take weeks",
     bn_mag:"VFC's own V3 mag for its M4 gas rifles"},
   view:()=>[-40,-285,1460,922],
   draw:p=>{const D="guns/sr16/",I=(h,x,y,w,h2)=>({h:D+h+".webp",x,y,w,h2}),L=[];
@@ -75,7 +77,7 @@ window.BUILDER = [
     L.push(p.stock?I("stock",38.5,87,278.5,203.5):I("stock_f",17,93.5,307.5,194.5));
     L.push(p.grip?I("grip",362.4,185.2,103.5,150.5):I("grip_f",327.5,202,133.5,151));
     if(p.scope)L.push(I("scope",308.8,-43.5,449,125.5));
-    if(p.scope&&p.dot){L.push(I("dotmount",647.1,-36.2,69,69.5));L.push(I("dot",647.1,-78.7,69,44))}
+    if(p.scope&&p.dot){L.push(I("dotmount",647.1,-36.2,69,69.5));L.push(p.dot==="sotacfde"?{h:"rmr_de.webp",x:-69,y:0,w:69,h2:38,t:"translate(647.1,-72.7) scale(-1,1)"}:I("dot",647.1,-78.7,69,44))}
     if(p.light){L.push(I("lmount",1017,98,63.5,48));L.push(I("light",974,73,215.5,46.5))}
     return L}
 }];

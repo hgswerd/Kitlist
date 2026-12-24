@@ -359,12 +359,18 @@ body.lock{overflow:hidden}
 .ghost2{flex:none;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:transparent;font-weight:600;white-space:nowrap}
 .bcat{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0}
 .bcat legend{float:left;width:100%;padding:0;margin-bottom:8px;font:800 21px "Saira Condensed",sans-serif;color:var(--acc)}
-.bops{clear:both;display:grid;gap:8px}
-.bop{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
-.bop:has(input:checked){border-color:var(--acc);background:#fdf8ef}.bop:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
-.bop input{width:20px;height:20px;margin:0;accent-color:var(--acc)}
-.bop b{display:block;font-weight:600;line-height:1.25}.bop small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}.bop em{font:800 19px "Saira Condensed",sans-serif;white-space:nowrap}
-.bop .so{color:var(--bad)}
+.dd{clear:both;position:relative}
+.ddb{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:10px;align-items:center;width:100%;min-height:52px;padding:9px 14px 9px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);text-align:left;font:16px Barlow,sans-serif;cursor:pointer}
+.ddb::after{content:"";width:9px;height:9px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}.ddb[aria-expanded=true]::after{transform:translateY(2px) rotate(225deg)}
+.ddb.on{border-color:var(--acc);background:#fdf8ef}.ddb:disabled{opacity:.6;cursor:not-allowed;background:var(--soft)}
+.ddb b,.ddl b{display:block;font-weight:600;line-height:1.25}.ddb small,.ddl small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}.ddb em,.ddl em{font:800 19px "Saira Condensed",sans-serif;white-space:nowrap}
+.ddp{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:4;padding:8px;background:#fff;border:2px solid var(--acc);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.ddq{width:100%;min-height:44px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:16px Barlow,sans-serif}
+.ddl{margin:6px 0 0;padding:0;list-style:none;max-height:300px;overflow:auto;overscroll-behavior:contain}
+.ddl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;min-height:48px;padding:9px 10px;border-radius:8px;cursor:pointer}
+.ddl li.act,.ddl li:hover{background:var(--soft)}.ddl li[aria-selected=true]{box-shadow:inset 4px 0 0 var(--acc)}
+.ddn{margin:0;padding:12px 10px;color:var(--mute)}
+.so{color:var(--bad)}
 .bauto{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--acc);background:var(--soft);border-radius:4px;font-size:14px}
 .blist{margin-top:26px}
 .acts2{display:flex;gap:4px}
@@ -531,7 +537,7 @@ footer p{max-width:75ch;margin:0 0 8px}
 {
 const S={
 sotacfde:{n:"SOTAC RMR red dot (FDE tan)",s:"SOTAC Gear",p:50,u:"https://www.sotacgear.com/red-dot-sight/718-sotac-red-dot-sight-rmr-fde-color-mil-specver.html",st:"in",chk:"Dec 23",f:"RMR footprint, fits the plate. Take off the rail mount it comes with. Ships from overseas, so it can take weeks"},
-sotacrmr:{n:"SOTAC Adjustable RMR red dot (grey)",s:"RedWolf",p:31.99,u:"https://www.redwolfairsoft.com/sotac-adjustable-rmr-red-dot-sight-grey.html",st:"na",f:"RMR footprint, fits the plate. Comes with a Glock mount too",nx:"Same RMR shape as the dot in the photo, but this one is grey, so the color won't match."},
+sotacrmr:{n:"SOTAC Adjustable RMR red dot (grey)",s:"RedWolf",p:31.99,u:"https://www.redwolfairsoft.com/sotac-adjustable-rmr-red-dot-sight-grey.html",st:"out",chk:"Dec 24",f:"RMR footprint, fits the plate. Comes with a Glock mount too",nx:"Same RMR shape as the dot in the photo, but this one is grey, so the color won't match."},
 wadsnbk:{n:"WADSN X300 pistol light (black)",s:"RedWolf",p:33.99,u:"https://www.redwolfairsoft.com/wadsn-x300-pistol-weapon-tactical-light-black.html",st:"in",f:"Comes with two rail mounts, fits the 19X rail; X300 size fits the holster"},
 pmmfde:{n:"Pro Arms PMM compensator (FDE)",s:"RedWolf",p:46.99,u:"https://www.redwolfairsoft.com/pro-arms-aluminum-cnc-pmm-compensator-for-umarex-vfc-g19x-g19-gen-4-g17-gen-5-gbb-pistol-fde-14mm-ccw.html",st:"na",f:"Listed for VFC G19X. Threads onto the 14mm CCW barrel and locks with a screw",nx:"Same slab style as the comp in the photo. The exact brand pictured isn't confirmed."},
 pmmbk:{n:"Pro Arms PMM compensator (black)",s:"RedWolf",p:46.99,u:"https://www.redwolfairsoft.com/pro-arms-aluminum-cnc-pmm-compensator-for-umarex-vfc-g19x-g19-gen-4-g17-gen-5-gbb-pistol-black-14mm-ccw.html",st:"na",f:"Listed for VFC G19X. Threads onto the 14mm CCW barrel and locks with a screw",nx:"Same slab style as the comp in the photo. The exact brand pictured isn't confirmed."},
