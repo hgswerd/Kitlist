@@ -10,14 +10,14 @@ window.BUILDER = [
     {k:"muz",label:"Muzzle",none:"Stock barrel",opts:["comp2fde","comp2bk","pmmfde","pmmbk","arcomp","killer","arc9","emgsup","acsup","mbsup"]},
     {k:"dot",label:"Red dot",none:"Iron sights",opts:["sotacfde","sotacrmr","raid","mini"]},
     {k:"plate",label:"Dot plate",none:null,when:p=>!!p.dot,opts:["paplate","rwa"]},
-    {k:"light",label:"Light",none:"No light",opts:["wads2de","wads2bk","sotac","ne","sotacbk","wadsnbk"]},
+    {k:"light",label:"Light",none:"No light",opts:["wads2de","wads2bk","sotac","ne","sotacbk","wadsnbk","tlr7de","tlr7bk"]},
     {k:"mw",label:"Magwell",none:"No magwell",opts:["mw","mwbk"]},
     {k:"mag",label:"Magazine",none:"Comes with one mag",opts:["mag","gmagbk","extmag"]},
     {k:"noz",label:"Inside: nozzle spring",none:"Factory spring",opts:["nzs"]},
     {k:"rod",label:"Inside: guide rod",none:"Factory guide rod",opts:["grod"]}
   ],
   needs:p=>{const r=[];if(p.muz&&p.muz!=="killer"&&p.muz!=="arc9")r.push({label:"Threaded barrel",p:"pabarrel",why:"your muzzle part screws onto it"});return r},
-  sim:["pmmfde","pmmbk","arcomp","killer","arc9","acsup","mbsup","sotacrmr","mini","ne","mw","mwbk","sotac","sotacbk","wadsnbk","gmagbk"],
+  sim:["pmmfde","pmmbk","arcomp","killer","arc9","acsup","mbsup","sotacrmr","mini","ne","mw","mwbk","sotac","sotacbk","wadsnbk","tlr7de","tlr7bk","gmagbk"],
   view:p=>{const s=p.muz==="acsup"||p.muz==="mbsup",e=p.mag==="extmag";if(p.muz==="emgsup")return e?[-245,-32,930,588]:[-245,-45,890,563];return s&&e?[-225,-30,910,575]:s?[-190,-42,810,512]:e?[-130,-30,910,575]:[0,-8,640,404]},
   draw:p=>{const s=p.fin==="ckod"?"_od":p.fin==="ckbk"?"_blk":"",L=[],G="guns/g19x/",dy=p.mw?8:0;
     L.push(p.mag==="extmag"?{h:G+"mag_ext.webp",x:346,y:84+dy,w:243.8,h2:447.7}:{h:G+(p.mag==="gmagbk"?"mag_bk":"mag_tan")+".webp",x:350,y:85+dy,w:194.6,h2:291.2});
@@ -31,18 +31,18 @@ window.BUILDER = [
     if(p.muz==="mbsup")L.push({h:"sup.webp",x:-82,y:58,w:200,h2:54});
     L.push({h:`slide${s}.webp`,x:113.5,y:52,w:436.5,h2:62.6});
     if(p.dot==="raid")L.push({h:G+"raid.webp",x:406,y:8.5,w:104,h2:56});else if(p.dot)L.push({h:p.dot==="sotacfde"?"rmr_de.webp":"rmr.webp",x:412,y:12,w:95,h2:52});
-    if(p.light)L.push({h:G+(["wads2de","sotac","ne"].includes(p.light)?"light_de":"light_bk")+".webp",x:34,y:137,w:205,h2:79});
+    if(p.light==="tlr7de"||p.light==="tlr7bk")L.push({h:G+`tlr_${p.light.slice(4)}.webp`,x:82,y:136,w:164,h2:84});else if(p.light)L.push({h:G+(["wads2de","sotac","ne"].includes(p.light)?"light_de":"light_bk")+".webp",x:34,y:137,w:205,h2:79});
     return L}
 },
 { id:"g17", n:"Elite Force Glock 17 Gen 5", note:"Black gas blowback pistol by VFC / Elite Force", base:["g17_gun"],
   cats:[
     {k:"muz",label:"Muzzle",none:"Stock barrel",opts:["g17_sup","emgsup","comp2bk","comp2fde","pmmbk","pmmfde","acsup","mbsup"]},
-    {k:"light",label:"Light",none:"No light",opts:["wads2bk","wads2de","wadsnbk","sotacbk","sotac"]},
+    {k:"light",label:"Light",none:"No light",opts:["wads2bk","wads2de","wadsnbk","sotacbk","sotac","tlr7bk","tlr7de"]},
     {k:"mag",label:"Magazine",none:"Comes with one mag",opts:["gmagbk","extmag"]}
   ],
   needs:p=>p.muz?[{label:"Threaded barrel",p:"g17_brl",why:"your muzzle part screws onto it"}]:[],
-  sim:["acsup","mbsup","pmmbk","pmmfde","wadsnbk","sotacbk","sotac","gmagbk"],
-  fit:{wadsnbk:"Comes with two rail mounts. Clamps onto the Glock's front rail",sotacbk:"Picatinny mount. Clamps onto the Glock's front rail",sotac:"Picatinny mount. Clamps onto the Glock's front rail"},
+  sim:["acsup","mbsup","pmmbk","pmmfde","wadsnbk","sotacbk","sotac","tlr7de","tlr7bk","gmagbk"],
+  fit:{tlr7de:"Compact 500 lumen light. Comes with several rail plates; the store doesn't name the Glock 17",tlr7bk:"Compact 500 lumen light. Comes with several rail plates; the store doesn't name the Glock 17",wadsnbk:"Comes with two rail mounts. Clamps onto the Glock's front rail",sotacbk:"Picatinny mount. Clamps onto the Glock's front rail",sotac:"Picatinny mount. Clamps onto the Glock's front rail"},
   view:p=>{const s=p.muz==="g17_sup"||p.muz==="acsup"||p.muz==="mbsup",e=p.mag==="extmag";if(p.muz==="emgsup")return e?[-140,-90,1700,1075]:[-70,-160,1640,1036];return e?[-140,-90,1660,1049]:s?[-70,-140,1530,966]:[-190,-100,1300,821]},
   draw:p=>{const L=[],G="guns/g19x/",m=(h,x,y,w,h2)=>L.push({h,x:-w,y:0,w,h2,t:`translate(${x},${y}) scale(-1,1)`});
     if(p.mag==="extmag")m(G+"mag_ext.webp",-32,30,427,760);else L.push({h:"guns/g17/mag.webp",x:49,y:111,w:331,h2:495});
@@ -54,7 +54,7 @@ window.BUILDER = [
     if(p.muz==="emgsup")L.push({h:G+"can.webp",x:0,y:0,w:605,h2:171,t:"translate(1492,151) rotate(180)"});
     if(p.muz==="acsup")m("sup.webp",893,18,486,100);
     if(p.muz==="mbsup")m("sup.webp",893,18,354,100);
-    if(p.light)m(G+(["wads2de","sotac"].includes(p.light)?"light_de":"light_bk")+".webp",597,165,385,148);
+    if(p.light==="tlr7de"||p.light==="tlr7bk")m(G+`tlr_${p.light.slice(4)}.webp`,584,163,308,158);else if(p.light)m(G+(["wads2de","sotac"].includes(p.light)?"light_de":"light_bk")+".webp",597,165,385,148);
     return L}
 },
 { id:"sr16", n:"VFC KAC SR16 E3 Mod 2", note:"Black gas blowback rifle by VFC", base:["bn_gun"],

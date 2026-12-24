@@ -477,7 +477,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
       </g>
       <text class="tag" data-key="gun" id="t-gun" data-ax="330" data-ay="240" x="292" y="300" text-anchor="middle"><tspan class="tn">Glock 19X (gun)</tspan><tspan class="tp" x="292" dy="26"></tspan></text>
       <text class="tag" data-key="xmag" id="t-mag" data-ax="612" data-ay="404" x="612" y="436" text-anchor="middle"><tspan class="tn">Extended mag</tspan><tspan class="tp" x="612" dy="26"></tspan></text>
-      <g class="att" id="a-light"><g class="mv" id="m-light"><image class="nj ds" href="guns/g19x/light_de.webp" x="34" y="137" width="205" height="79.7" filter="url(#sh)"/><image class="hm jg" href="guns/g19x/light_bk.webp" x="34" y="137" width="205" height="78.4" filter="url(#sh)"/>
+      <g class="att" id="a-light"><g class="mv" id="m-light"><image id="lightImg" href="guns/g19x/light_de.webp" x="34" y="137" width="205" height="79.7" preserveAspectRatio="none" filter="url(#sh)"/>
         <text class="tag" data-key="light" data-ax="138" data-ay="214" x="138" y="252" text-anchor="middle"><tspan class="tn">Light</tspan><tspan class="tp" x="138" dy="26"></tspan></text></g></g>
       </g>
     </svg>
@@ -552,6 +552,8 @@ ne:{n:"Night Evolution X300U 500 lm (Dark Earth)",s:"Airsoft Station",p:54.95,u:
 paplate:{n:"Pro-Arms RMR mounting plate (Gen 5 version)",s:"Airsoft Extreme",p:20.69,u:"https://www.airsoftextreme.com/pro-arms-rmr-mounting-plate-for-elite-force-glock.html",st:"na",f:"Pick the Gen 5 option, which is listed for the 19X"},
 rwa:{n:"RWA Glock red dot plate with raised sights",s:"RedWolf",p:38.99,u:"https://www.redwolfairsoft.com/rwa-glock-red-dot-plates-rmr-mount-base-for-vfc-glock-exa.html",st:"na",f:"Listed for VFC 19X. Raised iron sights line up with the dot"},
 holster:{n:"Matrix adjustable Kydex holster (tan)",s:"Evike",p:29,u:"https://www.evike.com/products/111209/Matrix-Lightweight-Adjustable-Kydex-Tactical-Hardshell-Holster-for-Elite-Force-GLOCK-Series-GBB-Airsoft-Pistols/",st:"na",f:"Listed for Elite Force 19X with an X300U-size light"},
+tlr7de:{n:"SOTAC TLR7X weapon light (FDE tan)",s:"SpecPrecision",p:55,u:"https://www.specprecision.com/tactical-flashlights/sotac-tlr7x-weapon-light.html#/color-fde",st:"in",chk:"Dec 24",f:"Compact 500 lumen light, sits about even with the muzzle. Comes with several rail plates; the store doesn't name the 19X. Too small for holsters made for an X300-size light",nx:"The photo is the same style of light from another brand, so small details will differ."},
+tlr7bk:{n:"SOTAC TLR7X weapon light (black)",s:"SpecPrecision",p:55,u:"https://www.specprecision.com/tactical-flashlights/sotac-tlr7x-weapon-light.html#/color-black",st:"in",chk:"Dec 24",f:"Compact 500 lumen light, sits about even with the muzzle. Comes with several rail plates; the store doesn't name the 19X. Too small for holsters made for an X300-size light",nx:"The photo is the same style of light from another brand, so small details will differ."},
 emgsup:{n:"EMG Guardian mock suppressor (black, mid)",s:"Evike",p:50,u:"https://www.evike.com/products/94267/",st:"in",chk:"Dec 24",f:"14mm CCW threads, screws onto the threaded barrel. 132mm long, 38mm wide. Airsoft only, won't fit a real gun"},
 mwbk:{n:"Pro Arms magwell (black)",s:"RedWolf",p:39.59,u:"https://www.redwolfairsoft.com/pro-arms-magwell-for-umarex-vfc-glock-19x-glock-17-gen-5-glock-19-gen-5-glock-45-gbb-airsoft-black.html",st:"in",chk:"Dec 23",f:"Listed for VFC 19X. Drop-in, no cutting",nx:"The photo shows a tan magwell, but the tan one made for this gun is sold out everywhere we checked. This one is black, so paint it if you want it to match."},
 comp2fde:{n:"Pro-Arms Gen 5 compensator, Type 2 (FDE)",s:"Evike",p:39,u:"https://www.evike.com/products/97816/",st:"out",chk:"Dec 24",f:"Made for Elite Force Gen 5 Glocks. Threads onto the 14mm CCW barrel"},
@@ -577,11 +579,11 @@ mag:{n:"Elite Force 20rd gas magazine (tan)",s:"Evike",p:49.95,u:"https://www.ev
 
 const GUNS=[{id:"g19x",n:"VFC Glock 19X",note:"Elite Force / Umarex licensed, made by VFC. Gas blowback.",builds:[
  {n:"Desert",look:"desert",d:"Comp, light, dot and magwell in tan where it's offered, for the least money. Comp is a threaded barrel plus a screw-on comp.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Barrel",["pabarrel"],"brl"],["Comp",["comp2fde","pmmfde","arcomp"],"comp"],["Light",["wads2de","sotac","ne"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacfde","sotacrmr","raid","mini"],"dot"],["Magwell",["mw","mwbk"],"mw"]]},
+  ["Gun",["g19x","g19xev"],"gun"],["Barrel",["pabarrel"],"brl"],["Comp",["comp2fde","pmmfde","arcomp"],"comp"],["Light",["wads2de","sotac","ne","tlr7de","tlr7bk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["sotacfde","sotacrmr","raid","mini"],"dot"],["Magwell",["mw","mwbk"],"mw"]]},
  {n:"Jungle",look:"jungle",d:"All OD green, slide and frame, with blacked-out parts: black threaded barrel and comp, black weapon light, black mag and a black red dot.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckod"],"fin"],["Barrel",["pabarrel"],"brl"],["Comp",["comp2bk","pmmbk"],"comp"],["Light",["wads2bk","wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["raid","sotacrmr","mini"],"dot"],["Black mag",["gmagbk"],"xmag"]]},
+  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckod"],"fin"],["Barrel",["pabarrel"],"brl"],["Comp",["comp2bk","pmmbk"],"comp"],["Light",["wads2bk","wadsnbk","sotacbk","tlr7bk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["raid","sotacrmr","mini"],"dot"],["Black mag",["gmagbk"],"xmag"]]},
  {n:"Hitman",look:"hitman",d:"Blacked out and suppressed: threaded barrel, mock suppressor, black light, red dot and a long black extended mag.",slots:[
-  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"brl"],["Suppressor",["emgsup","acsup","mbsup"],"sup"],["Light",["wads2bk","wadsnbk","sotacbk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["raid","sotacrmr","mini"],"dot"],["Extended mag",["extmag"],"xmag"]]},
+  ["Gun",["g19x","g19xev"],"gun"],["Finish",["ckbk"],"fin"],["Barrel",["pabarrel"],"brl"],["Suppressor",["emgsup","acsup","mbsup"],"sup"],["Light",["wads2bk","wadsnbk","sotacbk","tlr7bk"],"light"],["Dot plate",["paplate","rwa"],"dot"],["Red dot",["raid","sotacrmr","mini"],"dot"],["Extended mag",["extmag"],"xmag"]]},
 ]}];
 (window.LG_GUNS||[]).forEach(c=>{Object.assign(S,c.parts);GUNS.push(c.gun)});
 (window.COMMUNITY||[]).forEach(c=>{Object.assign(S,c.parts);GUNS.push(c.gun)});
@@ -617,7 +619,8 @@ function draw(){
  $("t-gun").querySelector(".tp").textContent=grp.gun?"$"+grp.gun.toFixed(2):"";
  $("t-mag").querySelector(".tn").textContent=look==="hitman"?"Extended mag":grp.xmag?"Black mag":"Mag (comes with gun)";{const m=$("t-mag"),h=look==="hitman",x=h?660:626;m.setAttribute("x",x);m.querySelector(".tp").setAttribute("x",x);m.dataset.ax=x;m.setAttribute("y",h?592:446);m.dataset.ay=h?560:408}
  $("a-sup").querySelector(".tp").textContent=grp.sup?"$"+grp.sup.toFixed(2):"";$("t-mag").querySelector(".tp").textContent=grp.xmag?"$"+grp.xmag.toFixed(2):"included";
- {const pk=l=>{const i=b.slots.findIndex(s=>s[0]===l);return i<0?null:pickOf(st.b,b.slots[i],i)},im=(id,h,x,y,w,ht)=>{const e=$(id);Object.entries({href:h,x,y,width:w,height:ht}).forEach(([k,v])=>e.setAttribute(k,v))},d=pk("Red dot"),u=pk("Suppressor");
+ {const pk=l=>{const i=b.slots.findIndex(s=>s[0]===l);return i<0?null:pickOf(st.b,b.slots[i],i)},im=(id,h,x,y,w,ht)=>{const e=$(id);Object.entries({href:h,x,y,width:w,height:ht}).forEach(([k,v])=>e.setAttribute(k,v))},d=pk("Red dot"),u=pk("Suppressor"),l=pk("Light");
+ if(l==="tlr7de"||l==="tlr7bk")im("lightImg",`guns/g19x/tlr_${l.slice(4)}.webp`,82,136,164,84);else if(l)im("lightImg",["wads2de","sotac","ne"].includes(l)?"guns/g19x/light_de.webp":"guns/g19x/light_bk.webp",34,137,205,79);
  if(d==="raid")im("dotImg","guns/g19x/raid.webp",406,8.5,104,56);else if(d)im("dotImg",d==="sotacfde"?"rmr_de.webp":"rmr.webp",412,12,95,52);
  if(u==="emgsup")im("supImg","guns/g19x/can.webp",-206,39,322,91);else if(u)im("supImg","sup.webp",u==="mbsup"?-82:-157,58,u==="mbsup"?200:275,54)}
  $("a-comp").style.display=grp.comp?"":"none";$("a-brl").style.display=grp.brl?"":"none";$("t-brl").querySelector(".tp").textContent=grp.brl?"$"+grp.brl.toFixed(2):"";$("a-comp").querySelector(".tp").textContent=grp.comp?"$"+grp.comp.toFixed(2):"";
