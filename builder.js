@@ -18,10 +18,10 @@ window.BUILDER = [
   sim:["arcomp","killer","arc9","acsup","mbsup","sotacrmr","raid","mini","ne","mw","sotac"],
   view:p=>{const s=p.muz==="acsup"||p.muz==="mbsup",e=p.mag==="extmag";return s?[-190,-42,810,512]:e?[-20,-14,690,436]:[0,-8,640,404]},
   draw:p=>{const s=p.fin==="ckod"?"_od":p.fin==="ckbk"?"_blk":"",L=[];
-    const ext=p.mag==="extmag",mt="translate(486,381) rotate(-19.3)";
+    const ext=p.mag==="extmag",mt=p.mw?"translate(488,387) rotate(-19.3)":"translate(486,381) rotate(-19.3)";
     L.push(ext?{h:"mag.webp",x:-45,y:-300,w:90,h2:300,t:mt}:{h:p.fin==="ckod"?"mag2_od.webp":"mag2.webp",x:-37,y:-262,w:74,h2:262,t:mt});
     L.push({h:`frame${s}.webp`,x:90,y:114.1,w:460,h2:264});
-    if(p.mw)L.push({h:"magwell.webp",x:440,y:300,w:124,h2:82});
+    if(p.mw)L.push({h:"guns/g19x/magwell.webp",x:400,y:332,w:160,h2:42});
     if(p.muz)L.push({h:"guns/g19x/barrel.webp",x:96,y:57,w:250,h2:51});
     if(p.muz==="pmmfde"||p.muz==="arcomp")L.push({h:"comp.webp",x:58,y:64,w:58,h2:38});
     if(["pmmbk","killer","arc9"].includes(p.muz))L.push({h:"comp_blk.webp",x:61,y:65,w:55,h2:46});

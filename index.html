@@ -73,7 +73,7 @@ header small{color:#b3a78f}
 #sf button{min-height:52px;padding:0 22px;border:0;border-radius:26px;background:var(--acc);color:#fff;font-weight:600}
 .rh{margin:26px 0 12px;font:800 24px "Saira Condensed",sans-serif}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px;max-width:1100px}
-.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;display:block;text-align:left;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 0 var(--line);transition:transform .2s,box-shadow .2s}
+.card{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;text-align:left;padding:0;border:0;border-radius:14px;overflow:hidden;background:var(--card);box-shadow:0 2px 0 var(--line);transition:transform .2s,box-shadow .2s}
 .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.18)}
 .card img{display:block;width:100%;aspect-ratio:640/404;object-fit:cover;background:#bdbab4}
 .card div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px;padding:10px 14px 12px}
@@ -103,7 +103,7 @@ header small{color:#b3a78f}
 .stage.off #s_m-mag{transform:translate(176px,14px) rotate(19.3deg)}
 .stage.off #s_m-comp{transform:translate(-80px,-30px) rotate(-360deg)}
 .stage.off #s_m-light{transform:translate(-50px,130px)}
-.stage.off #s_m-mw{transform:translate(-30px,92px)}
+.stage.off #s_m-mw{transform:translate(-100px,92px)}
 .stage.off #s_m-slide{transform:translate(-40px,-100px)}
 
 #show .flt{opacity:0;transition:opacity .15s}.stage.off #show .flt{opacity:1;transition:opacity .25s .1s}
@@ -385,7 +385,7 @@ body.lock{overflow:hidden}
 .ex #m-comp{animation:compO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-comp{animation:compI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
 @keyframes lightO{0%{transform:translate(0px,0px) }14%{transform:translate(0px,0px) }36%{transform:translate(-46px,0px) }58%{transform:translate(-50px,130px) }100%{transform:translate(-50px,130px) }}@keyframes lightI{0%{transform:translate(0px,0px) }14%{transform:translate(0px,0px) }36%{transform:translate(-46px,0px) }58%{transform:translate(-50px,130px) }100%{transform:translate(-50px,130px) }}
 .ex #m-light{animation:lightO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-light{animation:lightI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
-@keyframes mwO{0%{transform:translate(0px,0px) }28%{transform:translate(0px,0px) }52%{transform:translate(-30px,92px) }100%{transform:translate(-30px,92px) }}@keyframes mwI{0%{transform:translate(0px,0px) }28%{transform:translate(0px,0px) }52%{transform:translate(-30px,92px) }100%{transform:translate(-30px,92px) }}
+@keyframes mwO{0%{transform:translate(0px,0px) }28%{transform:translate(0px,0px) }52%{transform:translate(-100px,92px) }100%{transform:translate(-100px,92px) }}@keyframes mwI{0%{transform:translate(0px,0px) }28%{transform:translate(0px,0px) }52%{transform:translate(-100px,92px) }100%{transform:translate(-100px,92px) }}
 .ex #m-mw{animation:mwO 2.6s cubic-bezier(.45,0,.25,1) both}.as #m-mw{animation:mwI 2.6s cubic-bezier(.45,0,.25,1) reverse both}
 @keyframes slideO{0%{transform:translate(0px,0px) }44%{transform:translate(0px,0px) }66%{transform:translate(-40px,0px) }88%{transform:translate(-40px,-100px) }100%{transform:translate(-40px,-100px) }}@keyframes slideI{0%{transform:translate(0px,0px) }44%{transform:translate(0px,0px) }66%{transform:translate(-40px,0px) }88%{transform:translate(-40px,-100px) }100%{transform:translate(-40px,-100px) }}
 #a-brl{opacity:0;transition:opacity .2s}.ex #a-brl{opacity:1;transition:opacity .5s 1.5s}
@@ -442,7 +442,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
       <image class="ds nj" href="frame.webp" x="90" y="114.1" width="460" height="264" filter="url(#sh)"/><image class="hm" href="frame_blk.webp" x="90" y="114.1" width="460" height="264" filter="url(#sh)"/><image class="jg" href="frame_od.webp" x="90" y="114.1" width="460" height="264" filter="url(#sh)"/>
       <g class="att" id="a-mw">
         <g class="mv" id="m-mw">
-        <image class="flt" href="magwell.webp" x="440" y="300" width="124" height="82"/>
+        <image href="guns/g19x/magwell.webp" x="400" y="332" width="160" height="42"/>
         <text class="tag" data-key="mw" data-ax="452" data-ay="336" x="372" y="318" text-anchor="middle"><tspan class="tn">Magwell</tspan><tspan class="tp" x="372" dy="26"></tspan></text></g>
       </g>
       <g class="att brl" id="a-brl"><image href="guns/g19x/barrel.webp" x="96" y="57" width="250" height="51" filter="url(#sh)"/>
