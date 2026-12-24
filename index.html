@@ -32,19 +32,19 @@ button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,a:focus-vi
   <div class="ovc">
     <button type="button" class="ovx" id="acctX" aria-label="Close">&times;</button>
     <div id="acctIn">
-      <h2 id="acctT">Sign in to Loadout Gallery</h2><p>Save builds to your arsenal and share your own.</p>
-      <button type="button" class="sso" data-p="google"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Continue with Google</button>
-      <button type="button" class="sso apple" data-p="apple"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9a4.8 4.8 0 0 0-3.8-2c-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9a5 5 0 0 0-4.2 2.6c-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.5a10 10 0 0 0 1.4-2.8 4.3 4.3 0 0 1-2.1-4.1zM13.9 5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5a4 4 0 0 0-1 2.9c1 .1 2.1-.6 2.8-1.4z"/></svg>Continue with Apple</button>
-      <div class="or"><span>or use email</span></div>
+      <h2 id="acctT">Sign in to Loadout Gallery</h2><p id="acctSub">Save builds to your arsenal and open them on any device.</p>
+      <button type="button" class="sso" id="aGoogle"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.5-.2-2.2H12v4.2h5.9a5 5 0 0 1-2.2 3.3v2.7h3.6c2.1-1.9 3.3-4.8 3.3-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.8 14.2a6.6 6.6 0 0 1 0-4.3V7.1H2.1a11 11 0 0 0 0 9.9z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 0 0 2.1 7.1l3.7 2.8C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Continue with Google</button>
+      <div class="or" id="aOr"><span>or use email</span></div>
       <form id="acctF" novalidate>
-        <label>Email<input type="email" id="aEmail" autocomplete="email" required></label>
-        <label>Password<input type="password" id="aPass" autocomplete="current-password" minlength="6" required></label>
+        <label id="aEmailL">Email<input type="email" id="aEmail" autocomplete="email" required></label>
+        <label id="aPassL"><span id="aPassT">Password</span><input type="password" id="aPass" autocomplete="current-password" required></label>
         <button type="submit" class="pri" id="aGo">Sign in</button>
       </form>
-      <p class="swap"><span id="aSwapT">New here?</span> <button type="button" id="aSwap">Create an account</button></p>
+      <p class="swap" id="aForgotP"><button type="button" id="aForgot">Forgot your password?</button></p>
+      <p class="swap" id="aSwapP"><span id="aSwapT">New here?</span> <button type="button" id="aSwap">Create an account</button></p>
       <p class="amsg" id="aMsg" role="status"></p>
     </div>
-    <div id="acctOut" hidden><h2>Your account</h2><p id="aWho"></p><button type="button" class="sec" id="aOut">Sign out</button></div>
+    <div id="acctOut" hidden><h2>Your account</h2><p id="aWho"></p><button type="button" class="sec" id="aOut">Sign out</button><p class="swap"><button type="button" id="aDel" class="adel">Delete my account</button></p><p class="amsg" id="aOutMsg" role="status"></p></div>
   </div>
 </div>
 
@@ -62,7 +62,7 @@ header small{color:#b3a78f}
 .guns button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .guns button:disabled{opacity:.5;cursor:default}
 </style>
-<header><div class="wrap"><a class="logo" href="#">Loadout<b>Gallery</b></a><nav class="topnav" aria-label="Main"><a href="#" aria-current="page">Builds</a><a href="#arsenal" class="conly">My Arsenal</a></nav><button type="button" id="acctBtn" class="acctBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="acctLbl">Sign in</span></button></div></header>
+<header><div class="wrap"><a class="logo" href="#">Loadout<b>Gallery</b></a><nav class="topnav" aria-label="Main"><a href="#" aria-current="page">Builds</a><a href="#arsenal">My Arsenal</a></nav><button type="button" id="acctBtn" class="acctBtn" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span id="acctLbl">Sign in</span></button></div></header>
 <style>
 .find{padding:26px 18px 40px}
 .find h1{font-size:clamp(34px,6vw,52px)}
@@ -140,6 +140,7 @@ header small{color:#b3a78f}
 .gpick li{padding:10px 12px;border-radius:8px;cursor:pointer;font-size:16px}.gpick li[aria-selected=true],.gpick li:hover{background:var(--soft)}
 .gpick li small{color:var(--mute);margin-left:6px}.gpick #gunHelp{color:var(--mute);font-size:13px}.gpick.bad #gunHelp{color:var(--bad)}.gpick.ok #gunQ{border-color:var(--acc)}
 
+.phr{margin:0;padding-left:18px;font-size:14px;line-height:1.5}.phs.bad{border-color:var(--bad)!important}#phN.bad{color:var(--bad);font-weight:600}
 .phs{display:grid;gap:10px;padding:16px 14px;border:2px dashed var(--line);border-radius:12px}.phs>b{font-size:16px}.phs [hidden]{display:none!important}.phs #phN:empty{display:none}
 #phPrev{display:block;max-width:100%;max-height:300px;border-radius:10px;object-fit:contain}.phb{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.phs .phl{position:relative;display:inline-flex;cursor:pointer}
 .phs #phIn{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer;padding:0;border:0}.phl span{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--acc);color:#fff;font:700 16px Barlow,sans-serif}.phl input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px}
@@ -193,17 +194,18 @@ header .wrap{display:flex;align-items:center}header .topnav{margin-left:auto}
 #acctF input{min-height:46px;padding:0 14px;border:1.5px solid #cdbf9f;border-radius:12px;background:#fff;font:16px Barlow,sans-serif;color:#1d1a15}
 .swap{margin:14px 0 0;text-align:center;font-size:15px}.swap button{border:0;background:none;color:var(--acc);font:700 15px Barlow,sans-serif;cursor:pointer;padding:6px}
 .amsg{margin:8px 0 0;text-align:center;font-size:14px;color:var(--bad);min-height:1em}
+.amsg.ok{color:var(--ok)}#acctF label[hidden],.or[hidden],.sso[hidden],.swap [hidden]{display:none}#aForgotP{margin:10px 0 0}#aForgotP+.swap{margin-top:2px}.adel{color:var(--bad)!important}#age{z-index:110}
 body.lock{overflow:hidden}
 @media(max-width:520px){.acctBtn span{display:none}.acctBtn{padding:0 11px}}
 </style>
 <section class="wrap find" id="find">
   <h1>Find your next build</h1>
-  <p class="sub">Search your gun to see every finished build, with every part priced.</p>
+  <p class="sub">Search your gun to see every finished build, with every part priced. Or <a href="#builder" class="inl">build your own</a>.</p>
   <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun, like Glock 19X" value="" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
   <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button></div>
   <div id="sortbar" class="sortbar" hidden>
     <label>Sort by<select id="sSort"><option value="plo">Price: low to high</option><option value="phi">Price: high to low</option><option value="upg">Upgrade cost: low to high</option><option value="new">Newest</option></select></label>
-    <label>Show<select id="sShow"><option value="all">All builds</option><option value="off">Official builds</option><option value="comm">Community builds</option><option value="real">Real builds</option><option value="plan">Planned builds</option></select></label>
+    <label>Show<select id="sShow"><option value="all">All builds</option><option value="off">Official builds</option><option value="comm">Community builds</option><option value="real">Real builds</option></select></label>
     <label>Max price<select id="sMax"><option value="">Any price</option><option>300</option><option>400</option><option>500</option><option>750</option><option>1000</option></select></label>
   </div>
   <div id="results"></div>
@@ -213,7 +215,7 @@ body.lock{overflow:hidden}
   <form name="build-submit" id="buildForm" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" class="subf">
     <input type="hidden" name="form-name" value="build-submit">
     <p hidden><label>Leave this empty<input name="bot-field"></label></p>
-    <p class="sub">Share your setup or one you're planning. Every build is checked before it goes up, and every part needs a link so people can buy it.</p>
+    <p class="sub">Share your setup. Every build is checked before it goes up. You'll need a clear photo of your gun and a link to every part, so people can buy it.</p>
     <div class="two"><div class="gpick"><label for="gunQ">Gun model</label><input id="gunQ" type="text" role="combobox" aria-expanded="false" aria-controls="gunList" aria-autocomplete="list" autocomplete="off" placeholder="Start typing, like Glock" required><input type="hidden" name="gun" id="gunVal"><ul id="gunList" role="listbox" hidden></ul><small id="gunHelp">Pick your gun from the list.</small></div><label>Build name<input name="build" required placeholder="Night Ops" maxlength="60"></label></div>
     <div class="two"><label>Your name or handle<input name="name" required maxlength="40"></label><label>Email (optional, so we can reply)<input name="email" type="email" maxlength="80"></label></div>
     <fieldset><legend>Parts on your build</legend><p class="sub">Add each part you put on the gun: pick what kind of part it is, then paste the link to that exact part on any airsoft store (Evike, Redwolf, Airsoft Station, Amazon…). We check every link to make sure it's a real part that fits your gun. Up to 15 parts.</p>
@@ -221,10 +223,11 @@ body.lock{overflow:hidden}
       <button type="button" id="padd" class="ghost">+ Add part</button><small id="pcount">1 of 15 parts</small>
     </fieldset>
     <div class="phs" id="phs" role="group" aria-labelledby="phT">
-      <b id="phT">Add a photo of your build (optional)</b>
-      <small>All your parts linked? Send a photo of the finished gun and your build gets a "Real build" tag. No photo? It goes up as a "Planned build" with its full parts list.</small>
+      <b id="phT">Add a photo of your gun (required)</b>
+      <small>We need one clear photo of the finished gun. We cut it out of the photo, so the background has to be empty.</small>
+      <ul class="phr"><li><b>Plain, empty background.</b> A bare table, floor, wall or sheet. No clutter, gear or hands.</li><li><b>Whole gun in the shot,</b> from the side, with every part you listed on it.</li><li><b>Bright and sharp.</b> Good light, no blur, no filters.</li></ul>
       <img id="phPrev" alt="The photo you picked" hidden>
-      <div class="phb"><label class="phl"><input id="phIn" name="photo" type="file" accept="image/*"><span id="phL">+ Add build photo</span></label><button type="button" id="phX" class="prm" hidden>Remove photo</button></div>
+      <div class="phb"><label class="phl"><input id="phIn" name="photo" type="file" accept="image/*"><span id="phL">+ Add gun photo</span></label><button type="button" id="phX" class="prm" hidden>Remove photo</button></div>
       <small id="phN" role="status"></small>
     </div>
     <label>Anything else (optional)<textarea name="parts" rows="3" maxlength="1500" placeholder="Internal upgrades or extra notes"></textarea></label>
@@ -313,12 +316,49 @@ body.lock{overflow:hidden}
 #saveMsg a{color:var(--acc);font-weight:600}
 </style>
 <section class="wrap ars" id="arsenal" hidden>
-  <h1>My Arsenal</h1>
-  <p class="sub">Every build you save lands here, with its exact parts and what your whole collection is worth. Only you can see your arsenal.</p>
-  <div class="astats" id="astats" hidden><div><b id="aCount">0</b><span>guns saved</span></div><div><b id="aValue">$0</b><span>collection value</span></div><div><b id="aParts">0</b><span>parts in total</span></div></div>
+  <div class="arsh"><div><h1>My Arsenal</h1>
+  <p class="sub">Build guns from parts that fit, save them here, and see what each one would cost. Only you can see your arsenal.</p></div><a class="bigb" href="#builder">+ Build a gun</a></div>
+  <div class="astats" id="astats" hidden><div><b id="aCount">0</b><span>guns saved</span></div><div><b id="aValue">$0</b><span>total price</span></div><div><b id="aParts">0</b><span>parts in total</span></div></div>
   <div class="grid" id="aGrid"></div>
   <div id="aEmpty"></div>
 </section>
+<section class="wrap ars" id="builder" hidden>
+  <a class="back" href="#arsenal">← My Arsenal</a>
+  <div id="bPick"><h1>Build a gun</h1><p class="sub">Pick your gun, then add parts. You'll only see parts that are listed to fit it.</p><div class="grid" id="bGuns"></div></div>
+  <div id="bWork" hidden>
+    <div class="bw"><div class="bleft"><div class="bstage" id="bStage"></div><p class="bnote" id="bNote"></p>
+      <div class="btot"><div><strong id="bTotal">$0</strong><span id="bSub"></span></div><button type="button" id="bReset" class="ghost2">Start over</button></div></div>
+    <div class="bright"><h1 id="bName"></h1><p class="sub" id="bNoteG"></p><div id="bCats"></div>
+      <form class="saveb" id="bSave"><input id="bNick" maxlength="40" placeholder="Name your build, like Night Ops" aria-label="Name for this build" autocomplete="off"><button type="submit" id="bSaveBtn">Save to my arsenal</button><p id="bMsg" role="status"></p></form></div></div>
+    <div class="blist"><div class="ph"><h2>What to buy</h2><button type="button" id="bCopy" class="ghost2">Copy parts list</button></div><p class="sub">Every part in this build, with its price and store link.</p><div id="bList"></div></div>
+  </div>
+</section>
+<style>
+.inl{color:var(--acc);font-weight:600}
+.arsh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.bigb{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--acc);color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+#builder .back{margin-bottom:12px;display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:600}
+.bw{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:26px;align-items:start}
+.bleft{position:sticky;top:12px;z-index:5;background:var(--bg)}
+.bstage{border-radius:14px;overflow:hidden;background:#bdbab4}.bstage svg,.acard .card svg,#bGuns svg{display:block;width:100%;height:auto}
+.bnote{margin:8px 0 0;font-size:13px;color:var(--mute)}
+.btot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0}
+.btot strong{font:800 clamp(38px,8vw,60px)/1 "Saira Condensed",sans-serif;margin-right:10px}.btot span{color:var(--mute)}
+.ghost2{flex:none;min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:transparent;font-weight:600;white-space:nowrap}
+.bcat{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0}
+.bcat legend{float:left;width:100%;padding:0;margin-bottom:8px;font:800 21px "Saira Condensed",sans-serif;color:var(--acc)}
+.bops{clear:both;display:grid;gap:8px}
+.bop{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+.bop:has(input:checked){border-color:var(--acc);background:#fdf8ef}.bop:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.bop input{width:20px;height:20px;margin:0;accent-color:var(--acc)}
+.bop b{display:block;font-weight:600;line-height:1.25}.bop small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:2px}.bop em{font:800 19px "Saira Condensed",sans-serif;white-space:nowrap}
+.bop .so{color:var(--bad)}
+.bauto{margin:8px 0 0;padding:8px 12px;border-left:3px solid var(--acc);background:var(--soft);border-radius:4px;font-size:14px}
+.blist{margin-top:26px}
+.acts2{display:flex;gap:4px}
+@media(max-width:820px){.bw{grid-template-columns:minmax(0,1fr);gap:12px}.bleft{top:0;margin:0 -18px;padding:0 18px;border-bottom:1px solid var(--line)}.bstage{max-width:460px;margin:0 auto}.bnote{display:none}.btot{padding:6px 0}.btot strong{font-size:32px;display:block}.btot span{font-size:14px}.bstage{max-width:360px}}
+</style>
+
 <div id="detail" hidden>
 <div class="wrap"><button class="back" id="back" type="button">← All builds</button></div>
 
@@ -382,7 +422,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
     <div class="builds" id="builds" role="group" aria-label="Choose a build"></div>
     <div class="total"><strong id="total">$0</strong><span id="count"></span></div>
     <p class="blurb" id="blurb"></p>
-    <form class="saveb conly" id="saveF"><input id="nick" maxlength="40" placeholder="Name your gun, like Night Ops" aria-label="Name for this gun" autocomplete="off"><button type="submit" id="saveBtn">Save to my arsenal</button><p id="saveMsg" role="status"></p></form>
+    <form class="saveb" id="saveF"><input id="nick" maxlength="40" placeholder="Name your gun, like Night Ops" aria-label="Name for this gun" autocomplete="off"><button type="submit" id="saveBtn">Save to my arsenal</button><p id="saveMsg" role="status"></p></form>
   </div>
   <div class="pic" id="pic">
     <svg id="photo" viewBox="0 0 640 404" role="img" aria-label="The finished build. Tap to take it apart and see each part's price.">
@@ -474,6 +514,7 @@ footer p{max-width:75ch;margin:0 0 8px}
 
 <script src="guns.js"></script>
 <script src="community.js"></script>
+<script src="builder.js"></script>
 <script>
 {
 const S={
@@ -600,15 +641,16 @@ function results(){const q=norm($("q").value),match=g=>!q||norm(g.n).includes(q)
   +(!hits.length?`<p class="sub">No builds for that gun yet. Try “Glock 19X”.</p>`:"")}
 ["sSort","sShow","sMax"].forEach(id=>$(id).addEventListener("change",results));
 function reset(){if(ex){ex=false;pic.classList.remove("ex","as");$("explode").textContent="Take it apart";clearTimeout(zt)}}
-function route(){const m=location.hash.match(/^#build-([a-z0-9]+)-(\d+)$/);const d=$("detail"),f=$("find"),isA=location.hash==="#arsenal";
- $("arsenal").hidden=!isA;document.querySelectorAll(".topnav a").forEach((x,i)=>i===(isA?1:0)?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
- if(isA){d.hidden=true;f.hidden=true;window.arsRender?.();scrollTo(0,0);return}
+function route(){const m=location.hash.match(/^#build-([a-z0-9]+)-(\d+)$/);const d=$("detail"),f=$("find"),isA=location.hash==="#arsenal",isB=/^#builder(-|$)/.test(location.hash);
+ if(location.hash==="#build-g17-1"){location.replace("#build-g17-0");return}
+ $("arsenal").hidden=!isA;$("builder").hidden=!isB;document.querySelectorAll(".topnav a").forEach((x,i)=>i===(isA||isB?1:0)?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
+ if(isA||isB){d.hidden=true;f.hidden=true;isA?window.arsRender?.():window.bldRoute?.();scrollTo(0,0);return}
  $("saveMsg").textContent="";
  if(m&&GUNS.find(g=>g.id===m[1]&&!g.soon&&g.builds&&g.builds[+m[2]])){st.g=m[1];st.b=+m[2];reset();d.hidden=false;f.hidden=true;draw();scrollTo(0,0)}else{d.hidden=true;f.hidden=false;results();if(location.hash==="#partners")requestAnimationFrame(()=>$("partners").scrollIntoView({behavior:"smooth"}))}}
 $("sf").addEventListener("submit",e=>{e.preventDefault();results()});$("q").addEventListener("input",results);
 $("back").addEventListener("click",()=>{location.hash="";});
 addEventListener("hashchange",route);
-window.KL={S,GUNS,get st(){return st},pickOf,route};
+window.KL={S,GUNS,ST,$p,get st(){return st},pickOf,route};
 const start=d=>{if(d&&d.g)st=d;route()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
@@ -662,87 +704,19 @@ F.addEventListener("submit",async e=>{e.preventDefault();if(!db||!assets)return;
 
 <script>
 {
-const $=i=>document.getElementById(i);
-const K=()=>window.KL;
-let db=null,uid=null,items=[],ready=false,failed=false;
-const money=n=>"$"+Math.round(n).toLocaleString();
-const rid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const buildOf=it=>{const g=K().GUNS.find(x=>x.id===it.gun);return g&&g.builds&&g.builds[it.b]?{g,b:g.builds[it.b]}:null};
-const itemTotal=it=>{const x=buildOf(it);if(!x)return 0;return x.b.slots.reduce((a,s,i)=>{const o=K().S[(it.picks||[])[i]]||K().S[s[1][0]];return a+(o?o.p:0)},0)};
-const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
-function empty(title,body,link){const w=$("aEmpty");w.innerHTML="";const box=el("div","empty");box.append(el("b","",title),el("p","sub",body));if(link){const a=el("a","",link);a.href="#";box.append(a)}w.append(box)}
-function render(){const grid=$("aGrid");grid.innerHTML="";$("aEmpty").innerHTML="";
- if(!db||!uid){$("astats").hidden=true;empty("Sign in to start your arsenal.","Your arsenal uses your Claude account. Open this page while you're signed in to claude.ai, and your saved guns follow you to any device.");return}
- if(failed){$("astats").hidden=true;empty("Couldn't load your arsenal.","Check your connection and open this page again.");return}
- if(!ready){$("astats").hidden=true;$("aEmpty").append(el("p","sub","Loading your arsenal…"));return}
- const list=items.filter(buildOf).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
- $("astats").hidden=!list.length;
- $("aCount").textContent=list.length;$("aValue").textContent=money(list.reduce((a,it)=>a+itemTotal(it),0));$("aParts").textContent=list.reduce((a,it)=>a+buildOf(it).b.slots.length,0);
- if(!list.length){empty("Your arsenal is empty.","Open any build, give it a name and tap \"Save to my arsenal\". It shows up here with all its parts.","Browse builds");return}
- list.forEach(it=>{const x=buildOf(it),w=el("div","acard"),c=el("button","card");c.type="button";c.dataset.arsopen=it.id;
-  const im=el("img");im.src="thumb_"+(x.b.look||"desert")+".webp";im.alt="";const row=el("div");row.append(el("b","",it.nick||x.b.n),el("span","",money(itemTotal(it))));
-  const when=it.savedAt?new Date(it.savedAt).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"}):"";
-  c.append(im,row,el("small","",`${x.g.n} · ${x.b.n} · ${x.b.slots.length} part${x.b.slots.length===1?"":"s"}${when?" · saved "+when:""}`));
-  const rm=el("button","rm","Remove");rm.type="button";rm.dataset.arsrm=it.id;w.append(c,rm);grid.append(w)})}
-window.arsRender=render;
-$("aGrid").addEventListener("click",async e=>{const o=e.target.closest("[data-arsopen]"),r=e.target.closest("[data-arsrm]");
- if(r){e.stopPropagation();if(!r.classList.contains("sure")){r.classList.add("sure");r.textContent="Tap again to remove";setTimeout(()=>{if(r.isConnected){r.classList.remove("sure");r.textContent="Remove"}},3500);return}
-  r.disabled=true;try{await db.doc("data/users/"+uid+"/"+r.dataset.arsrm).delete()}catch(err){r.disabled=false;r.textContent="Couldn't remove"}return}
- if(o){const it=items.find(x=>x.id===o.dataset.arsopen);if(!it)return;const x=buildOf(it);(it.picks||[]).forEach((p,i)=>{if(K().S[p])K().st.pick[`${it.b}-${i}`]=p});
-  const h=`#build-${it.gun}-${it.b}`;if(location.hash===h)K().route();else location.hash=h}});
-$("saveF").addEventListener("submit",async e=>{e.preventDefault();const m=$("saveMsg");
- if(!db||!uid){m.textContent="Sign in to claude.ai to save builds to your arsenal.";return}
- const st=K().st,g=K().GUNS.find(x=>x.id===st.g),b=g.builds[st.b];
- const id=rid(),doc={id,gun:st.g,b:st.b,picks:b.slots.map((s,i)=>K().pickOf(st.b,s,i)),nick:$("nick").value.trim().slice(0,40),savedAt:Date.now()};
- $("saveBtn").disabled=true;m.textContent="Saving…";
- try{await db.doc("data/users/"+uid+"/"+id).set(doc);$("nick").value="";m.textContent="";m.append("Saved! ");const a=el("a","","See it in My Arsenal");a.href="#arsenal";m.append(a)}
- catch(err){m.textContent="Couldn't save. Saving is invite-only for now, so ask the site owner for access."}
- finally{$("saveBtn").disabled=false}});
-(async()=>{const c=window.claude;
- try{db=c?.use?await c.use("db"):null}catch(e){db=null}
- try{const u=c?.use?await c.use("user"):null;uid=u?await u.id():null}catch(e){uid=null}
- if(db&&uid){const t=setTimeout(()=>{if(!ready){failed=true;render()}},10000);
-  try{db.collection("data/users/"+uid).onSnapshot(s=>{items=s.docs.map(d=>d.data());ready=true;failed=false;clearTimeout(t);render()},()=>{clearTimeout(t);failed=true;render()})}catch(e){clearTimeout(t);failed=true}}
- render()})();
-}
-</script>
-<script>
-/* Accounts: paste your Firebase web config here to switch sign-in on. Until then the window says accounts are opening soon. */
-const FIREBASE_CONFIG=null;
-{
+/* age check */
 const $=i=>document.getElementById(i);
 const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 const lock=on=>document.body.classList.toggle("lock",on);
-/* age check */
 const age=$("age");
 if(store.get("lg_age")!=="yes"){age.hidden=false;lock(true);setTimeout(()=>$("ageYes").focus(),50)}
-$("ageYes").addEventListener("click",()=>{store.set("lg_age","yes");age.hidden=true;lock(false)});
+$("ageYes").addEventListener("click",()=>{store.set("lg_age","yes");age.hidden=true;lock(!$("acct").hidden)});
 $("ageNo").addEventListener("click",()=>{$("ageAsk").hidden=true;$("ageStop").hidden=false});
-/* account window */
-const acct=$("acct");let mode="in",auth=null,fb=null,user=null;
-const open=()=>{acct.hidden=false;lock(true);showState();setTimeout(()=>(user?$("aOut"):$("aEmail")).focus(),50)};
-const close=()=>{acct.hidden=true;lock(false);$("aMsg").textContent=""};
-$("acctBtn").addEventListener("click",open);$("acctX").addEventListener("click",close);
-acct.addEventListener("click",e=>{if(e.target===acct)close()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!acct.hidden)close()});
-function showState(){$("acctIn").hidden=!!user;$("acctOut").hidden=!user;if(user)$("aWho").textContent="Signed in as "+(user.email||user.displayName||"you")+".";$("acctLbl").textContent=user?"Account":"Sign in"}
-function setMode(m){mode=m;$("acctT").textContent=m==="in"?"Sign in to Loadout Gallery":"Create your account";$("aGo").textContent=m==="in"?"Sign in":"Create account";$("aSwapT").textContent=m==="in"?"New here?":"Already have an account?";$("aSwap").textContent=m==="in"?"Create an account":"Sign in";$("aPass").autocomplete=m==="in"?"current-password":"new-password";$("aMsg").textContent=""}
-$("aSwap").addEventListener("click",()=>setMode(mode==="in"?"up":"in"));
-const soon=()=>{$("aMsg").textContent="Accounts are opening soon. Sign-in isn't switched on yet."};
-async function ready(){if(!FIREBASE_CONFIG)return false;if(auth)return true;
- const V="10.12.2",app=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`);fb=await import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`);
- auth=fb.getAuth(app.initializeApp(FIREBASE_CONFIG));fb.onAuthStateChanged(auth,u=>{user=u;showState()});return true}
-const nice=e=>({"auth/invalid-credential":"That email and password don't match.","auth/email-already-in-use":"There's already an account with that email. Try signing in.","auth/weak-password":"Use a password with at least 6 characters.","auth/invalid-email":"That email doesn't look right.","auth/popup-closed-by-user":"The sign-in window was closed before finishing."}[e.code]||"Something went wrong. Please try again.");
-document.querySelectorAll("#acct .sso").forEach(b=>b.addEventListener("click",async()=>{if(!await ready())return soon();
- try{const pv=b.dataset.p==="google"?new fb.GoogleAuthProvider():new fb.OAuthProvider("apple.com");await fb.signInWithPopup(auth,pv);close()}catch(e){$("aMsg").textContent=nice(e)}}));
-$("acctF").addEventListener("submit",async e=>{e.preventDefault();const em=$("aEmail").value.trim(),pw=$("aPass").value;
- if(!em||!pw){$("aMsg").textContent="Enter your email and a password.";return}
- if(!await ready())return soon();
- try{mode==="in"?await fb.signInWithEmailAndPassword(auth,em,pw):await fb.createUserWithEmailAndPassword(auth,em,pw);close()}catch(err){$("aMsg").textContent=nice(err)}});
-$("aOut").addEventListener("click",async()=>{if(auth)await fb.signOut(auth);user=null;showState();close()});
-if(FIREBASE_CONFIG)ready();
 }
 </script>
+<script src="auth.js"></script>
+<script src="accounts.js"></script>
+<script src="arsenal.js"></script>
 <script>
 /* Gun model picker: the value has to be chosen from this list */
 {
@@ -788,12 +762,13 @@ f.addEventListener("input",e=>{if(e.target.matches(".prow input[type=url]"))chec
 sync();
 /* Build photo: preview it, and allow changing or removing it */
 {const q=i=>document.getElementById(i),inp=q("phIn"),pv=q("phPrev");let u="";
-const show=()=>{const p=inp.files[0];if(u)URL.revokeObjectURL(u);u="";q("phN").textContent="";
+const show=()=>{const p=inp.files[0];if(u)URL.revokeObjectURL(u);u="";q("phN").textContent="";q("phN").classList.remove("bad");q("phs").classList.remove("bad");
  if(p&&p.type&&!p.type.startsWith("image/")){inp.value="";show();q("phN").textContent="That file isn't a photo. Pick a picture of your build.";return}
- pv.hidden=true;q("phX").hidden=!p;q("phL").textContent=p?"Change photo":"+ Add build photo";
+ pv.hidden=true;q("phX").hidden=!p;q("phL").textContent=p?"Change photo":"+ Add gun photo";
  if(p){u=URL.createObjectURL(p);pv.src=u;q("phN").textContent="Photo added: "+p.name}else pv.removeAttribute("src")};
 pv.onload=()=>{pv.hidden=false};inp.addEventListener("change",show);q("phX").addEventListener("click",()=>{inp.value="";show();inp.focus()})}
 f&&f.addEventListener("submit",async e=>{e.preventDefault();f.querySelectorAll(".prow:not([hidden]) input[type=url]").forEach(checkUrl);if(!f.reportValidity())return;
+ if(!document.getElementById("phIn").files[0]){const n=document.getElementById("phN"),b=document.getElementById("phs");n.textContent="Add a clear photo of your gun on an empty background to send your build.";n.classList.add("bad");b.classList.add("bad");b.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("phIn").focus({preventScroll:true});return}
  go.disabled=true;go.textContent="Sending…";msg.textContent="";
  try{const fd=new FormData(f);
   for(const [k,v] of [...fd.entries()])if(v instanceof File){if(!v.size){fd.delete(k);continue}fd.set(k,await shrink(v))}
