@@ -4,3 +4,32 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Strict-Transport-Security: max-age=31536000
+
+/guns/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/community/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/frame.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/frame_blk.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/frame_od.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/slide.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/slide_blk.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/slide_od.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/sup.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/thumb_desert.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/thumb_g17b.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/thumb_hitman.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/thumb_jungle.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800
+/thumb_sr16-ben.webp
+  Cache-Control: public, max-age=3600, stale-while-revalidate=604800, stale-if-error=604800

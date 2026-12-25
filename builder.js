@@ -10,8 +10,8 @@ window.BUILDER = [
   cats:[
     {k:"fin",label:"Color",none:"Factory tan",opts:["ckod","ckbk"]},
     {k:"muz",label:"Muzzle",none:"Stock barrel",opts:["comp2fde","comp2bk","pmmfde","pmmbk","arcomp","killer","arc9","acsup","emgsup","emgsupde","mbsup"]},
-    {k:"dot",label:"Red dot",none:"Iron sights",opts:["bn_dot","sotacfde","sotacrmr","raid","mini"]},
-    {k:"plate",label:"Dot plate",none:null,when:p=>!!p.dot,opts:["paplate","rwa"]},
+    {k:"dot",label:"Red dot",none:"Iron sights",opts:["bn_dot","sotacfde","srobk","rmrhd","raid","sotacrmr","mini"]},
+    {k:"plate",label:"Dot plate",none:null,when:p=>!!p.dot,opts:["evplate","paplate","rwa"]},
     {k:"light",label:"Light",none:"No light",opts:["wads2de","wads2bk","sotac","ne","sotacbk","wadsnbk","tlr7de","tlr7bk","x3bde","x3bbk","xh15bk","tlr9bk"]},
     {k:"mw",label:"Magwell",none:"No magwell",opts:["mw","mwbk"]},
     {k:"mag",label:"Magazine",none:"Comes with one mag",opts:["mag","gmagbk","extmag"]},
@@ -22,7 +22,7 @@ window.BUILDER = [
   needs:p=>{const r=[];if(p.muz&&p.muz!=="killer"&&p.muz!=="arc9")r.push({label:"Threaded barrel",p:"pabarrel",why:"your muzzle part screws onto it"});return r},
   sim:["pmmfde","pmmbk","arcomp","killer","arc9","mbsup","sotacfde","sotacrmr","mini","ne","mw","mwbk","sotac","sotacbk","wadsnbk","gmagbk"],
   fit:{bn_dot:"RMR-style dot; the store says it has the original footprint, so it should fit the plate. Not confirmed on this gun"},
-  view:p=>{if(p.light==="tlr9bk"&&!["acsup","mbsup","emgsup","emgsupde"].includes(p.muz))return p.mag==="extmag"?[-130,-30,910,575]:[-85,-33,725,458];const s=p.muz==="acsup"||p.muz==="mbsup",e=p.mag==="extmag";if(/^emgsup/.test(p.muz))return e?[-245,-32,930,588]:[-245,-45,890,563];return s&&e?[-225,-30,910,575]:s?[-190,-42,810,512]:e?[-130,-30,910,575]:[0,-8,640,404]},
+  view:p=>{if(p.light==="tlr9bk"&&!["acsup","mbsup","emgsup","emgsupde"].includes(p.muz))return p.mag==="extmag"?[-130,-30,910,575]:[-85,-33,725,458];const s=p.muz==="acsup"||p.muz==="mbsup",e=p.mag==="extmag";if(/^emgsup/.test(p.muz))return e?[-245,-32,930,588]:[-245,-45,890,563];return s&&e?[-225,-30,910,575]:s?[-190,-42,810,512]:e?[-130,-30,910,575]:p.dot==="srobk"?[-20,-30,680,430]:[0,-8,640,404]},
   draw:p=>{const s=p.fin==="ckod"?"_od":p.fin==="ckbk"?"_blk":"",L=[],G="guns/g19x/",dy=p.mw?8:0;
     L.push(p.mag==="extmag"?{h:G+"mag_ext.webp",x:346,y:84+dy,w:243.8,h2:447.7}:{h:G+(p.mag==="gmagbk"?"mag_bk":"mag_tan")+".webp",x:350,y:85+dy,w:194.6,h2:291.2});
     L.push({h:`frame${s}.webp`,x:90,y:114.1,w:460,h2:264});
@@ -34,27 +34,30 @@ window.BUILDER = [
     if(p.muz==="acsup")L.push({h:G+"acsup.webp",x:-160,y:49.5,w:276,h2:70});
     if(p.muz==="mbsup")L.push({h:"sup.webp",x:-82,y:58,w:200,h2:54});
     L.push({h:`slide${s}.webp`,x:113.5,y:52,w:436.5,h2:62.6});
-    if(p.dot==="raid")L.push({h:G+"raid.webp",x:406,y:8.5,w:104,h2:56});else if(p.dot)L.push({h:G+(p.dot==="sotacfde"?"rmr_tan":"rmr_bk")+".webp",x:410,y:3.5,w:98,h2:61});
+    if(p.dot==="srobk")L.push({h:G+"sro_bk.webp",x:389,y:-11.7,w:119,h2:76.2});else if(p.dot==="rmrhd")L.push({h:G+"rmrhd_bk.webp",x:398,y:3.2,w:110,h2:61.3});else if(p.dot==="raid")L.push({h:G+"raid.webp",x:406,y:8.5,w:104,h2:56});else if(p.dot)L.push({h:G+(p.dot==="sotacfde"?"rmr_tan":"rmr_bk")+".webp",x:410,y:3.5,w:98,h2:61});
     if(p.light==="tlr7de"||p.light==="tlr7bk")L.push({h:G+`tlr_${p.light.slice(4)}.webp`,x:80,y:136,w:166,h2:81});else if(p.light==="wads2de"||p.light==="wads2bk")L.push({h:G+`light_${p.light.slice(5)}.webp`,x:34,y:137,w:205,h2:79});else if(p.light==="tlr9bk")L.push({h:G+"tlr9_bk.webp",x:-57,y:136,w:307,h2:98});else if(p.light==="xh15bk")L.push({h:G+"xh15_bk.webp",x:6,y:135,w:248,h2:100.0});else if(p.light)L.push({h:G+(p.light==="sotac"||p.light==="ne"||p.light==="x3bde"?"x300_de":"x300_bk")+".webp",x:16,y:134,w:226,h2:90});
     return L}
 },
 { id:"g17", n:"Elite Force Glock 17 Gen 5", note:"Black gas blowback pistol by VFC / Elite Force", base:["g17_gun"],
   cats:[
     {k:"muz",label:"Muzzle",none:"Stock barrel",opts:["g17_sup","emgsup","emgsupde","comp2bk","comp2fde","pmmbk","pmmfde","acsup","mbsup"]},
+    {k:"dot",label:"Red dot",none:"Iron sights",opts:["bn_dot","srobk","rmrhd","raid","sotacfde","sotacrmr","mini"]},
+    {k:"plate",label:"Dot plate",none:null,when:p=>!!p.dot,opts:["evplate","paplate","rwa"]},
     {k:"light",label:"Light",none:"No light",opts:["wads2bk","wads2de","wadsnbk","sotacbk","sotac","tlr7bk","tlr7de","x3bbk","x3bde","xh15bk","tlr9bk"]},
     {k:"mag",label:"Magazine",none:"Comes with one mag",opts:["gmagbk","extmag"]},
     {k:"ham",label:"Inside: hammer",none:"Factory hammer",opts:["efham"]}
   ],
   needs:p=>p.muz?[{label:"Threaded barrel",p:"g17_brl",why:"your muzzle part screws onto it"}]:[],
-  sim:["mbsup","pmmbk","pmmfde","wadsnbk","sotacbk","sotac","gmagbk"],
-  fit:{tlr7de:"Compact 500 lumen light. Comes with several rail plates; the store doesn't name the Glock 17",tlr7bk:"Compact 500 lumen light. Comes with several rail plates; the store doesn't name the Glock 17",wadsnbk:"Comes with two rail mounts. Clamps onto the Glock's front rail",sotacbk:"Picatinny mount. Clamps onto the Glock's front rail",sotac:"Picatinny mount. Clamps onto the Glock's front rail"},
-  view:p=>{const s=p.muz==="g17_sup"||p.muz==="acsup"||p.muz==="mbsup",e=p.mag==="extmag";if(/^emgsup/.test(p.muz))return e?[-140,-90,1700,1075]:[-70,-160,1640,1036];return e?[-140,-90,1660,1049]:s?[-70,-140,1530,966]:p.light==="tlr9bk"?[-150,-100,1360,859]:[-190,-100,1300,821]},
+  sim:["mbsup","pmmbk","pmmfde","wadsnbk","sotacbk","sotac","gmagbk","sotacfde","sotacrmr","mini"],
+  fit:{bn_dot:"RMR-style dot; the store says it has the original footprint, so it should fit the plate. Not confirmed on this gun",paplate:"Pick the Gen 5 option, which is listed for the Glock 17",rwa:"Listed for the VFC Glock 17 Gen 5. Raised iron sights line up with the dot",tlr7de:"Compact 500 lumen light. Comes with several rail plates; the store doesn't name the Glock 17",tlr7bk:"Compact 500 lumen light. Comes with several rail plates; the store doesn't name the Glock 17",wadsnbk:"Comes with two rail mounts. Clamps onto the Glock's front rail",sotacbk:"Picatinny mount. Clamps onto the Glock's front rail",sotac:"Picatinny mount. Clamps onto the Glock's front rail"},
+  view:p=>{const v=(()=>{const s=p.muz==="g17_sup"||p.muz==="acsup"||p.muz==="mbsup",e=p.mag==="extmag";if(/^emgsup/.test(p.muz))return e?[-140,-90,1700,1075]:[-70,-160,1640,1036];return e?[-140,-90,1660,1049]:s?[-70,-140,1530,966]:p.light==="tlr9bk"?[-150,-100,1360,859]:[-190,-100,1300,821]})();return p.dot?[v[0]-v[2]*.03,v[1]-45,v[2]*1.06,v[3]*1.06]:v},
   draw:p=>{const L=[],G="guns/g19x/",m=(h,x,y,w,h2)=>L.push({h,x:-w,y:0,w,h2,t:`translate(${x},${y}) scale(-1,1)`});
     if(p.mag==="extmag")m(G+"mag_ext.webp",-32,30,427,760);else L.push({h:"guns/g17/mag.webp",x:49,y:111,w:331,h2:495});
     if(p.muz)L.push({h:"guns/g17/barrel.webp",x:353,y:22,w:605,h2:99});
     if(p.muz==="comp2bk"||p.muz==="pmmbk")m(G+"comp_bk.webp",869,16,161,176);
     if(p.muz==="comp2fde"||p.muz==="pmmfde")m(G+"comp_de.webp",869,16,161,171);
     L.push({h:"guns/g17/frame_nomag.webp",x:0,y:0,w:901,h2:627},{h:"guns/g17/slide.webp",x:0,y:0,w:901,h2:627});
+    if(p.dot==="raid")m(G+"raid.webp",96,-84,196,106.4);else if(p.dot){const d={srobk:["sro_bk",224,143],rmrhd:["rmrhd_bk",207,115.3],sotacfde:["rmr_tan",184,119.2]}[p.dot]||["rmr_bk",184,119.2];L.push({h:"guns/g17/"+d[0]+".webp",x:96,y:22-d[2],w:d[1],h2:d[2]})}
     if(p.muz==="g17_sup")L.push({h:"guns/g17/sup.webp",x:886,y:-5,w:505,h2:145});
     if(/^emgsup/.test(p.muz))L.push({h:G+(p.muz==="emgsupde"?"can_de":"can")+".webp",x:0,y:0,w:605,h2:171,t:"translate(1492,151) rotate(180)"});
     if(p.muz==="acsup")m(G+"acsup.webp",884,0,519,131);
@@ -102,8 +105,43 @@ window.BUILDER = [
     if(p.scope==="bn_scope"&&p.dot){L.push(I("dotmount",647.1,-36.2,69,69.5));L.push(p.dot==="sotacfde"?{h:"guns/g19x/rmr_tan.webp",x:-69,y:0,w:69,h2:43,t:"translate(647.1,-77.7) scale(-1,1)"}:p.dot==="raid"?{h:"guns/g19x/raid.webp",x:-72,y:0,w:72,h2:38.8,t:"translate(646,-73.4) scale(-1,1)"}:I("dot",647.1,-78.7,69,44))}
     if(p.light==="m340de")L.push(I("m340_de",985,76,182,61));else if(p.light){L.push(I("lmount",1017,98,63.5,48));L.push(I("light",974,73,215.5,46.5))}
     return L}
+},
+{ id:"calico", n:"Matrix Calico Jack M4", note:"Black electric rifle by Double Eagle", base:["cjgun"],
+  cats:[
+    {k:"bat",label:"Battery (not included with the gun)",none:"I already have one",opts:["cjbat"]},
+    {k:"chg",label:"Charger",none:"I already have one",opts:["cjchg"]},
+    {k:"scope",label:"Main sight",none:"Flip-up sights that come with it",opts:["tii","expsbk","expsde","chroma","ta31de","lpvo14","bn_scope"]},
+    {k:"laser",label:"Laser",none:"No laser",opts:["bn_peq","mawlbk"]},
+    {k:"light",label:"Light",none:"No light",opts:["m340de","bn_light"]},
+    {k:"fg",label:"Foregrip",none:"No foregrip",opts:["ncvfg","ddvfg","sifg"]},
+    {k:"muz",label:"Suppressor",none:"Factory orange tip",opts:["acsup","emgsup","emgsupde"]},
+    {k:"grip",label:"Grip",none:"Factory grip",opts:["epgaeg"]},
+    {k:"mag",label:"Spare mag",none:"Comes with one 180rd mag",opts:["mid140","posmag"]},
+    {k:"hop",label:"Inside: hop-up",none:"Factory hop-up bucking",opts:["cjbuck"]}
+  ],
+  needs:p=>p.scope==="lpvo14"?[{c:"scope",label:"Scope mount",p:"aeromnt",why:"this scope needs a 30mm mount"}]:[],
+  sim:["epgaeg","posmag"],
+  fit:{tii:"Clamps to the flat top rail. Pick a mount style on the store page and confirm the mount and stock before you pay",expsbk:"Built-in lever mount clamps to the flat top rail",
+    bn_scope:"Comes with its own mount that clamps to the flat top rail. 30mm tube",bn_light:"Comes with an M-LOK mount, bolts to the M-LOK handguard",
+    ...Object.fromEntries([["acsup","110mm long, 28mm wide. Has a white Semper Fi logo on one side; the picture shows the plain side"],["emgsup","132mm long, 38mm wide. Airsoft only, won't fit a real gun"],["emgsupde","132mm long, 38mm wide. Airsoft only, won't fit a real gun"]].map(([k,t])=>[k,"14mm CCW threads, the size other stores list for this rifle. It goes on in place of the orange tip, so check your field and state rules first. "+t]))},
+  view:()=>[-60,-285,1460,922],
+  draw:p=>{const D="guns/sr16/",I=(h,x,y,w,h2)=>({h:D+h+".webp",x,y,w,h2}),C=(h,x,y,w,h2)=>({h:"guns/calico/"+h+".webp",x,y,w,h2}),L=[],nm=p.mag==="mid140",ng=p.grip==="epgaeg";
+    if(p.laser==="mawlbk")L.push(I("mawl",838,-17,195,102.7));else if(p.laser)L.push(I("peq",850,14,182,69));
+    if(p.fg==="ncvfg")L.push(I("ncvfg",880,140,77,154));else if(p.fg==="ddvfg")L.push(I("ddvfg",887,131,66,145));else if(p.fg)L.push(I("fgrip",890,148,70,50));
+    if(nm)L.push(C("mid140",567,205,115,234));
+    if(ng)L.push(I("epg_bk",352,150,120.6,182.1));
+    L.push(C(nm&&ng?"base_bare":nm?"base_nomag":ng?"base_nogrip":"base",0,-38,1202,489.2));
+    if(p.muz==="acsup")L.push({h:"guns/g19x/acsup.webp",x:-167,y:0,w:167,h2:42.4,t:"translate(1146,100) scale(-1,1)"});else if(p.muz)L.push({h:`guns/g19x/${p.muz==="emgsupde"?"can_de":"can"}.webp`,x:0,y:0,w:196,h2:55.4,t:"translate(1342,149) rotate(180)"});
+    const O={expsbk:["exps_bk",510,147],expsde:["exps_de",510,147],tii:["tii",530,103],chroma:["chroma",490,228],ta31de:["ta31_de",480,260]}[p.scope];
+    if(O)L.push(I(O[0],O[1],84-O[2]*HR[O[0]],O[2],O[2]*HR[O[0]]));else if(p.scope==="lpvo14")L.push(I("lpvo",443,-48,380,101.2),I("aeromnt",510,-24,243,107.7));else if(p.scope)L.push(I("scope",390,-43.5,449,125.5));
+    if(p.light==="m340de")L.push(I("m340_de",930,78,182,61));else if(p.light)L.push(I("lmount",962,100,63.5,48),I("light",919,75,215.5,46.5));
+    return L}
 }];
 
 /* One studio background for every gun picture on the site. A = the picture's view box; id keeps ids unique on the page. */
 window.STAGE = (A, id) => { const k = A[2] / 640, x = A[0] - 200 * k, y = A[1] - 200 * k, w = 1100 * k, h = 900 * k, g = 24 * k;
   return `<defs><radialGradient id="${id}s" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#d6d3cd"/><stop offset="1" stop-color="#8c8984"/></radialGradient><pattern id="${id}g" x="${A[0]}" y="${A[1]}" width="${g}" height="${g}" patternUnits="userSpaceOnUse"><path d="M${g} 0H0V${g}" fill="none" stroke="#000" stroke-opacity=".05" stroke-width="${k}"/></pattern><filter id="${id}f" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="${6 * k}" stdDeviation="${6 * k}" flood-opacity=".45"/></filter></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}s)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}g)"/>`; };
+
+/* Parts with a small photo in guns/parts/ for the dropdowns. own = the photo is the real part even though the big picture uses a stand-in. */
+window.PARTPICS = new Set("acsup arc9 arcomp bn_dot bn_grip bn_light bn_mag bn_peq bn_scope bn_stock bn_sup chroma cjbat cjbuck cjchg ckbk ckod comp2bk comp2fde ddvfg efham emgsup emgsupde epgaeg epgbk epgde evplate expsbk expsde extmag g17_sup gmagbk grod killer lpvo14 m340de mag mawlbk mbsup mid140 mini mw mwbk ncvfg ne nzs pmmbk pmmfde posmag raid rmrhd sifg slmbk slmde sotac sotacbk sotacfde sotacrmr srobk ta31de tii tlr7bk tlr7de tlr9bk vmagbk wads2bk wads2de wadsnbk x3bbk x3bde xh15bk".split(" "));
+window.PARTPICS.own = ["epgaeg","posmag","bn_mag"];

@@ -96,7 +96,9 @@ const fit=(m,k)=>(m.fit&&m.fit[k])||S[k].f;
 /* one searchable dropdown per kind of part. Each holds exactly one pick. */
 const allCats=m=>[...(m.base.length>1?[{k:"base",label:"Where to get the gun",none:null,opts:m.base}]:[]),...m.cats];
 const cost=(c,k)=>k?(c.k==="base"?"":"+")+$p(S[k]).replace("from ","")+(S[k].from?"+":""):"$0";
-const info=(m,c,k)=>k?`<span><b>${esc(S[k].n)}</b><small>${esc(S[k].s)}${S[k].st==="out"?' · <span class="so">sold out when checked</span>':""}</small><small>${esc(fit(m,k))}</small>${S[k].w?`<small><b>What it does:</b> ${esc(S[k].w)}</small>`:""}</span><em>${esc(cost(c,k))}</em>`:`<span><b>${esc(c.none)}</b></span><em>$0</em>`;
+/* small photo of a part; guns use a picture of the gun itself */
+const ph=(m,k,none)=>{const f=m.base.includes(k)||(!k&&none&&!/^(no |i already)/i.test(none))?"gun_"+m.id:window.PARTPICS.has(k)?k:"";return`<i class="ph${f?"":" no"}">${f?`<img src="guns/parts/${f}.webp" alt="" width="96" height="76">`:k?"No photo yet":"None"}</i>`};
+const info=(m,c,k)=>ph(m,k,c.none)+(k?`<span><b>${esc(S[k].n)}</b><small>${esc(S[k].s)}${S[k].st==="out"?' · <span class="so">sold out when checked</span>':""}</small><small>${esc(fit(m,k))}</small>${S[k].w?`<small><b>What it does:</b> ${esc(S[k].w)}</small>`:""}${m.sim.includes(k)&&!window.PARTPICS.own.includes(k)?`<small class="cl">Photo shows the closest match</small>`:""}</span><em>${esc(cost(c,k))}</em>`:`<span><b>${esc(c.none)}</b></span><em>$0</em>`);
 let dd=null; /* the open dropdown: {c,box,act} */
 function shut(focus){if(!dd)return;const b=dd.box.querySelector(".ddb");dd.box.querySelector(".ddp").remove();b.setAttribute("aria-expanded","false");dd=null;if(focus)b.focus()}
 function open(c,box){shut();dd={c,box,act:0};const id="dd_"+c.k,p=el("div","ddp");
@@ -122,7 +124,7 @@ $("bCats").addEventListener("focusout",e=>{if(dd&&e.relatedTarget&&!dd.box.conta
 document.addEventListener("pointerdown",e=>{if(dd&&!dd.box.contains(e.target))shut()});
 function paint(){const{m,p}=cur;$("bStage").innerHTML=pic(m,p,"Your "+m.n+" build");
  allCats(m).forEach(c=>{const f=$("bCats").querySelector(`[data-c="${c.k}"]`),b=f.querySelector(".ddb"),off=!!(c.when&&!c.when(p)),v=p[c.k]||"";f.hidden=off&&!c.lock;b.disabled=off;b.classList.toggle("on",!!v&&c.k!=="base");
-  b.innerHTML=off?`<span><b>${esc(c.lock||"")}</b></span><em></em>`:info(m,c,v);b.setAttribute("aria-label",`${c.label}: ${off?c.lock||"":v?S[v].n+", "+cost(c,v):c.none}`)});
+  b.innerHTML=off?`<i class="ph no"></i><span><b>${esc(c.lock||"")}</b></span><em></em>`:info(m,c,v);b.setAttribute("aria-label",`${c.label}: ${off?c.lock||"":v?S[v].n+", "+cost(c,v):c.none}`)});
  const need=m.needs(p);$("bCats").querySelectorAll(".bauto").forEach(x=>x.hidden=true);
  const by={};need.forEach(n=>{const c=n.c||(m.id==="sr16"?"dot":"muz");(by[c]=by[c]||[]).push(n)});
  for(const c in by){const host=$("bCats").querySelector(`[data-c="${c}"] .bauto`);if(host){host.hidden=false;host.textContent=by[c].map(n=>`Added for you: ${S[n.p].n}, ${money(S[n.p].p)}, because ${n.why}.`).join(" ")}}
