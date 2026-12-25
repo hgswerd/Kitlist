@@ -129,7 +129,7 @@ window.BUILDER = [
     if(p.laser==="mawlbk")L.push(I("mawl",838,-17,195,102.7));else if(p.laser)L.push(I("peq",850,14,182,69));
     if(p.fg==="ncvfg")L.push(I("ncvfg",880,140,77,154));else if(p.fg==="ddvfg")L.push(I("ddvfg",887,131,66,145));else if(p.fg)L.push(I("fgrip",890,148,70,50));
     if(nm)L.push(C("mid140",567,205,115,234));
-    if(ng)L.push(I("epg_bk",352,150,120.6,182.1));
+    if(ng)L.push(I("epg_bk",353,150,128,184));
     L.push(C(nm&&ng?"base_bare":nm?"base_nomag":ng?"base_nogrip":"base",0,-38,1202,489.2));
     if(p.muz==="acsup")L.push({h:"guns/g19x/acsup.webp",x:-167,y:0,w:167,h2:42.4,t:"translate(1146,100) scale(-1,1)"});else if(p.muz)L.push({h:`guns/g19x/${p.muz==="emgsupde"?"can_de":"can"}.webp`,x:0,y:0,w:196,h2:55.4,t:"translate(1342,149) rotate(180)"});
     const O={expsbk:["exps_bk",510,147],expsde:["exps_de",510,147],tii:["tii",530,103],chroma:["chroma",490,228],ta31de:["ta31_de",480,260]}[p.scope];
