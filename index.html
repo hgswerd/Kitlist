@@ -88,7 +88,7 @@ header small{color:#b3a78f}
 .card div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;column-gap:10px;padding:10px 14px 12px}
 .card b{font:800 22px "Saira Condensed",sans-serif}.card span{font:800 22px "Saira Condensed",sans-serif;color:var(--acc)}
 .card small{display:block;color:var(--mute);font-size:13px;padding:0 14px 12px;margin-top:-6px}
-.types{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.types button{min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);font:600 16px Barlow,sans-serif}.types button[aria-pressed=true]{background:#8b6a3e;border-color:#8b6a3e;color:#fff}.types small{margin-left:6px;font-size:13px;opacity:.75}@media (max-width:600px){.types{gap:5px;flex-wrap:nowrap}.types button{flex:1 1 auto;padding:0 4px;font-size:14px;white-space:nowrap}.types small{margin-left:4px;font-size:12px}}.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.chips span{color:var(--mute);font-size:14px}
+.types{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.types button{min-height:44px;padding:0 18px;border:2px solid var(--line);border-radius:22px;background:#fff;color:var(--ink);font:600 16px Barlow,sans-serif}.types button[aria-pressed=true]{background:#8b6a3e;border-color:#8b6a3e;color:#fff}.types small{margin-left:6px;font-size:13px;opacity:.75}.types.lv{margin-top:8px}.lv button{display:grid;align-content:center;padding:5px 18px;border-radius:14px;line-height:1.2;text-align:center}.lv small{margin:0;font-weight:500}@media (max-width:600px){.types{gap:5px;flex-wrap:nowrap}.types button{flex:1 1 auto;padding:0 4px;font-size:14px;white-space:nowrap}.types small{margin-left:4px;font-size:12px}.lv button{font-size:13px}.lv small{margin:0}}.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}.chips span{color:var(--mute);font-size:14px}
 .chips button{min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:18px;background:var(--card);font-size:14px;font-weight:600}
 .how{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;max-width:1100px;counter-reset:n}
 .how li{counter-increment:n;background:var(--card);border-radius:14px;padding:16px 16px 16px 60px;position:relative}
@@ -213,6 +213,7 @@ body.lock{overflow:hidden}
   <form id="sf" role="search"><input id="q" type="search" placeholder="Search a gun, like Glock 19X" value="" aria-label="Gun model" autocomplete="off"><button type="submit">Search</button></form>
   <div class="chips" id="chips" aria-label="Popular searches"><span>Try:</span><button type="button">Glock 19X</button></div>
   <div class="types" id="types" role="group" aria-label="Gun type"></div>
+  <div class="types lv" id="levels" role="group" aria-label="Build level by total price"></div>
   <div id="sortbar" class="sortbar" hidden>
     <label>Sort by<select id="sSort"><option value="plo">Price: low to high</option><option value="phi">Price: high to low</option><option value="upg">Upgrade cost: low to high</option><option value="new">Newest</option></select></label>
     <label>Show<select id="sShow"><option value="all">All builds</option><option value="off">Official builds</option><option value="comm">Community builds</option><option value="real">Real builds</option></select></label>
@@ -725,16 +726,23 @@ function maxPrice(){const e=$("sMax"),any=+e.value>=+e.max,T=GUNS.filter(g=>!g.s
 /* Gun type buttons. Every new gun needs its type here (by gun id); one that isn't listed only shows under All. */
 const GTYPE={g19x:"pistol",g17:"pistol",ax15:"ar",sr16:"ar",sr16ben:"ar",stribog:"smg"},TYPES=[["","All"],["pistol","Pistol"],["ar","AR"],["smg","SMG"],["sniper","Sniper"]];let gtype="";
 const typeOf=g=>g.kind||GTYPE[g.id]||"";
-function typeBar(){$("types").innerHTML=TYPES.map(([k,n])=>`<button type="button" data-type="${k}" aria-pressed="${k===gtype}">${n}<small>${GUNS.filter(g=>!g.soon&&(!k||typeOf(g)===k)).reduce((a,g)=>a+g.builds.length,0)}</small></button>`).join("")}
-$("types").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gtype=b.dataset.type;typeBar();document.querySelector(`#types [data-type="${gtype}"]`).focus();results()});
-function results(){if(!$("types").children.length)typeBar();const q=norm($("q").value),match=g=>!q||norm(g.n).includes(q)||q.includes(norm(g.n).replace("vfc",""))||(g.comm&&norm(g.n).replace(/matrix|calicojack/g,"").includes(q));
+/* Build levels, by total price: a build belongs to the level when lo <= total < hi. */
+const LEVELS=[["","All levels","Any price",0,1e9],["beg","Beginner","$150–300",0,300],["mid","Intermediate","$300–600",300,600],["pro","Pro","$600+",600,1e9]];let glevel="";
+const inLevel=(t,k)=>{const l=LEVELS.find(x=>x[0]===k);return t>=l[3]&&t<l[4]};
+function typeBar(){const all=GUNS.filter(g=>!g.soon).flatMap(g=>g.builds.map((b,i)=>[typeOf(g),totalOf(g,i)]));
+ $("types").innerHTML=TYPES.map(([k,n])=>`<button type="button" data-type="${k}" aria-pressed="${k===gtype}">${n}<small>${all.filter(x=>(!k||x[0]===k)&&inLevel(x[1],glevel)).length}</small></button>`).join("");
+ $("levels").innerHTML=LEVELS.map(([k,n,p])=>`<button type="button" data-level="${k}" aria-pressed="${k===glevel}">${n}<small>${p}</small></button>`).join("")}
+$("types").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gtype=b.dataset.type;results();document.querySelector(`#types [data-type="${gtype}"]`).focus()});
+$("levels").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;glevel=b.dataset.level;$("sMax").value=$("sMax").max;results();document.querySelector(`#levels [data-level="${glevel}"]`).focus()});
+function results(){typeBar();const q=norm($("q").value),match=g=>!q||norm(g.n).includes(q)||q.includes(norm(g.n).replace("vfc",""))||(g.comm&&norm(g.n).replace(/matrix|calicojack/g,"").includes(q));
  const hits=GUNS.filter(g=>match(g)),live=hits.filter(g=>!g.soon),soon=hits.filter(g=>g.soon);
  const sort=$("sSort").value,show=$("sShow").value,max=maxPrice();
  let items=[];live.forEach(g=>g.builds.forEach((b,i)=>{const t=totalOf(g,i),gs=b.slots.findIndex(s=>/^gun$/i.test(s[0])),gp=gs<0?0:S[pickOf(i,b.slots[gs],gs)].p;items.push({g,b,i,t,u:t-gp,d:(g.comm&&g.comm.added)||OFFICIAL_ADDED})}));
  const any=items.length;$("sortbar").hidden=!any;$("commWeb").hidden=true;
- items=items.filter(x=>(show==="all")||(show==="off"&&!x.g.comm)||(show==="comm"&&x.g.comm)||(show==="real"&&x.g.comm&&x.g.comm.real)||(show==="plan"&&x.g.comm&&!x.g.comm.real)).filter(x=>!max||x.t<=max).filter(x=>!gtype||typeOf(x.g)===gtype);const tn=gtype?(TYPES.find(x=>x[0]===gtype)[1]):"",none=gtype&&!GUNS.some(g=>!g.soon&&typeOf(g)===gtype);
+ items=items.filter(x=>(show==="all")||(show==="off"&&!x.g.comm)||(show==="comm"&&x.g.comm)||(show==="real"&&x.g.comm&&x.g.comm.real)||(show==="plan"&&x.g.comm&&!x.g.comm.real)).filter(x=>!max||x.t<=max).filter(x=>(!gtype||typeOf(x.g)===gtype)&&inLevel(x.t,glevel));
+ const low=n=>/^(AR|SMG)$/.test(n)?n:n.toLowerCase(),tn=[glevel&&low(LEVELS.find(x=>x[0]===glevel)[1]),gtype&&low(TYPES.find(x=>x[0]===gtype)[1])].filter(Boolean).join(" "),none=tn&&!GUNS.some(g=>!g.soon&&(!gtype||typeOf(g)===gtype)&&g.builds.some((b,i)=>inLevel(totalOf(g,i),glevel)));
  const by={plo:(a,b)=>a.t-b.t,phi:(a,b)=>b.t-a.t,upg:(a,b)=>a.u-b.u,new:(a,b)=>b.d.localeCompare(a.d)||a.t-b.t}[sort];items.sort(by);
- $("results").innerHTML=(any?`<h2 class="rh">${items.length} ${tn?(tn.length>3?tn.toLowerCase():tn)+" ":""}build${items.length===1?"":"s"}${q?` for “${$("q").value.trim()}”`:""}</h2>${items.length?`<div class="grid">${items.map(x=>card(x.g,x.b,x.i)).join("")}</div>`:`<p class="sub">${none?`No ${tn.toLowerCase()} builds yet. They’re coming.`:"No builds match those filters. Try All, drag the max price higher, or clear your search."}</p>`}`:"")
+ $("results").innerHTML=(any?`<h2 class="rh">${items.length} ${tn?tn+" ":""}build${items.length===1?"":"s"}${q?` for “${$("q").value.trim()}”`:""}</h2>${items.length?`<div class="grid">${items.map(x=>card(x.g,x.b,x.i)).join("")}</div>`:`<p class="sub">${none?`No ${tn} builds yet. They’re coming.`:"No builds match those filters. Try All, drag the max price higher, or clear your search."}</p>`}`:"")
   +(soon.length?`<h2 class="rh">Coming soon</h2><div class="grid">${soon.map(g=>`<div class="soon">${g.n} builds are on the way.</div>`).join("")}</div>`:"")
   +(!hits.length?`<p class="sub">No builds for that gun yet. Try “Glock 19X”.</p>`:"")}
 ["sSort","sShow"].forEach(id=>$(id).addEventListener("change",results));{let f=0;$("sMax").addEventListener("input",()=>{cancelAnimationFrame(f);f=requestAnimationFrame(results)})}
