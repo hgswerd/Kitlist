@@ -15,7 +15,7 @@ const ID = /^[a-z0-9]{6,40}$/, KEY = /^[A-Za-z0-9_-]{1,40}$/;
 const line = (s, n) => String(s ?? "").replace(/\s+/g, " ").trim().slice(0, n);
 function cleanOwn(d) {
   if (!ID.test(d.id || "")) return null;
-  const out = { id: d.id, own: true, model: line(d.model, 60), name: line(d.name, 60), parts: [], photo: "", savedAt: Date.now() };
+  const out = { id: d.id, own: true, model: line(d.model, 60), name: line(d.name, 60), parts: [], photo: "", prog: d.prog === true, next: line(d.next, 200), savedAt: Date.now() };
   if (!out.model || !Array.isArray(d.parts) || d.parts.length > 15) return null;
   for (const p of d.parts) {
     let u; try { u = new URL(String(p?.u)); } catch { return null; }
@@ -30,6 +30,7 @@ function clean(d) {
   if (d && typeof d === "object" && d.own === true) return cleanOwn(d);
   if (!d || typeof d !== "object" || !KEY.test(d.gun || "")) return null;
   const out = { id: ID.test(d.id || "") ? d.id : crypto.randomUUID().replace(/-/g, ""), gun: d.gun, nick: String(d.nick || "").trim().slice(0, 40), savedAt: Date.now() };
+  if (ID.test(d.ref || "")) out.ref = d.ref;
   if (d.custom) {
     if (!d.picks || typeof d.picks !== "object" || Array.isArray(d.picks)) return null;
     const e = Object.entries(d.picks);
