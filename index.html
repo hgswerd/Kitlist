@@ -507,7 +507,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
 .parts{background:var(--card);border-top:1px solid var(--line);padding:26px 0 36px}
 .parts h2{font-size:clamp(30px,4vw,40px);margin-bottom:4px}
 .parts .sub{margin:0 0 18px}
-.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.plh{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 #share{min-height:44px;padding:0 16px;border:2px solid var(--ink);border-radius:22px;background:transparent;font-weight:600}
 .row.flash{animation:flash 1.6s ease}@keyframes flash{0%,40%{background:rgba(226,84,27,.18)}100%{background:transparent}}
 .row{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
@@ -525,7 +525,7 @@ p.hint{transition:opacity .3s}.ex p.hint{opacity:0}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.buy{text-align:left;display:flex;align-items:center;gap:14px}}
 </style>
 <section class="parts"><div class="wrap">
-  <div class="ph"><h2>Parts list</h2><button id="share" type="button">Copy parts list</button></div>
+  <div class="plh"><h2>Parts list</h2><button id="share" type="button">Copy parts list</button></div>
   <p class="sub">Tap a dashed option to swap a part. The total updates. Tap a price on the taken-apart gun to jump to it here.</p>
   <div id="list"></div>
 </div></section>
@@ -573,11 +573,18 @@ mid140:{n:"6mmProShop 140rd mid-cap mag for electric M4s (black)",s:"Evike",p:9.
 posmag:{n:"Poseidon 180rd mid-cap mag for electric M4s (black)",s:"Evike",p:11.95,u:"https://www.evike.com/products/67566/",st:"in",chk:"Dec 24",f:"Listed for Matrix electric M4s, the brand of this gun. The gun already comes with one mag, so this is an extra"},
 cjbuck:{n:"Double Eagle replacement hop-up bucking",s:"Evike",p:5,u:"https://www.evike.com/products/67608/",st:"in",chk:"Dec 24",f:"Made for the Calico Jack M4. Goes inside, so it doesn't show in the picture",w:"The rubber sleeve that grips each BB and gives it backspin so it flies farther and straighter. Swap it in when the old one wears out and your shots start dropping or curving"},
 cjbat:{n:"Matrix 11.1V stick LiPo battery, 1000mAh (Deans)",s:"Evike",p:24,u:"https://www.evike.com/products/78856/",st:"in",chk:"Dec 24",f:"The type Evike recommends for this gun: a small 11.1V stick with a Deans plug. It sits in the stock tube, so it doesn't show in the picture. 105 x 19 x 16mm",w:"Powers the gun. It won't shoot without one, and it doesn't come in the box"},
-cjchg:{n:"Matrix B3 Pro LiPo balance charger",s:"Evike",p:26.99,u:"https://www.evike.com/products/16472/",st:"in",chk:"Dec 24",f:"Charges 7.4V and 11.1V LiPo batteries, so it works with the one above. Not for NiMH batteries",w:"Charges the battery safely by keeping its three cells even. Never leave a LiPo charging alone"},
+ax74:{n:"Matrix 7.4V stick LiPo battery, 1000mAh (Deans)",s:"Evike",p:20,u:"https://www.evike.com/products/78853/",st:"in",chk:"Dec 24",f:"Evike recommends a small 7.4V stick LiPo for the AX-15, and the Deans plug matches the gun. Goes in the stock, so it doesn't show in the picture. 100 x 15 x 10.5mm",w:"Powers the gun. It won't shoot without one, and it doesn't come in the box"},
+cjchg:{n:"Matrix B3 Pro LiPo balance charger",s:"Evike",p:26.99,u:"https://www.evike.com/products/16472/",st:"in",chk:"Dec 24",f:"Charges 7.4V and 11.1V LiPo batteries, so it works with the one above. Not for NiMH batteries",w:"Charges the battery safely by keeping its cells even. Never leave a LiPo charging alone"},
 evplate:{n:"Pro-Arms RMR mounting plate (19X / 17 Gen 5)",s:"Evike",p:30,u:"https://www.evike.com/products/12763/",st:"in",chk:"Dec 24",f:"Listed for the Umarex 19X and 17 Gen 5. It takes the place of the rear sight, so the slide doesn't need to be cut. Go slow on the factory sight screw: one reviewer stripped theirs"},
 srobk:{n:"SpecPrecision SRO-style red dot (black)",s:"SpecPrecision",p:75,u:"https://www.specprecision.com/red-dot-sight/Specprecison-SROrds.html",st:"in",chk:"Dec 24",f:"Big round window, 2.5 MOA dot. The store's own RMR mount lists the SRO shape as a fit, but this page doesn't name its screw pattern, so confirm before you pay. Take off the rail mount it comes with"},
 rmrhd:{n:"SpecPrecision RMR-HD red dot, Top Edition (black)",s:"SpecPrecision",p:135,u:"https://www.specprecision.com/red-dot-sight/top-edition-rmr-hd-2-reflex-red-dot-sight.html",st:"in",chk:"Dec 24",f:"The store says it has the same footprint as an RMR, so it fits the plate. Dot, or dot with a big circle around it. Screws and battery included"},
 bcmvfg:{n:"BCM Air Gunfighter vertical grip Mod 3, M-LOK (black)",s:"Evike",p:17.95,u:"https://www.evike.com/products/96519/",st:"in",chk:"Dec 24",f:"Made for airsoft M4s with M-LOK handguards. Bolts into the bottom slots. Short, so it stays out of the way"},
+ax15gun:{n:"Double Eagle x Aeroknox AX-15 M4 AEG (SBR, polymer handguard)",s:"Evike",p:189,u:"https://www.evike.com/products/38332/",st:"in",chk:"Dec 24",f:"The base gun. Electric, with a metal gearbox and a quick-change spring. Comes with one mag and flip-up sights. Battery and charger are not included"},
+stribgun:{n:"Delta Armory Stribog SP10A3 AEG (black)",s:"Evike",p:199,u:"https://www.evike.com/products/123603/",st:"in",chk:"Dec 24",f:"The base gun. Small electric SMG with an electronic trigger. Comes with one 110rd mag. The stock and red dot in the store photos are not included. Battery and charger are not included"},
+ku5stk:{n:"5KU skeleton folding stock, flat frame (1913 rail mount)",s:"Evike",p:69,u:"https://www.evike.com/products/76859/",st:"in",chk:"Dec 24",f:"Aluminum. Clamps to a rear 1913 / 20mm Picatinny stock rail and folds to the side. May have a little play when folded"},
+ptshs:{n:"PTS Enhanced Polymer hand stop, M-LOK (black)",s:"Evike",p:9.95,u:"https://www.evike.com/products/96603/",st:"in",chk:"Dec 24",f:"Listed for all M-LOK handguards. Stops your hand from sliding forward without a full grip in the way"},
+drizzle:{n:"Night Evolution Drizzle 1000 lumen light (black)",s:"Evike",p:109.99,u:"https://www.evike.com/products/102949/",st:"in",chk:"Dec 24",f:"Clamps to any Picatinny rail. 125mm long, comes with a pressure switch"},
+sbbat:{n:"Intellect iPower 11.1V stick LiPo, 1000mAh (Deans)",s:"Evike",p:20,u:"https://www.evike.com/products/78785/",st:"in",chk:"Dec 24",f:"The one Evike's own video says fits the Stribog. It goes inside, so it doesn't show in the picture. 103 x 20 x 16.5mm",w:"Powers the gun. It won't shoot without one, and it doesn't come in the box"},
 epgbk:{n:"PTS EPG pistol grip for gas rifles (black)",s:"Evike",p:19.99,u:"https://www.evike.com/products/100413/",st:"in",chk:"Dec 24",f:"Made for gas blowback M4s and lists VFC by name. Don't buy the AEG version, it's a different grip"},
 epgde:{n:"PTS EPG pistol grip for gas rifles (Dark Earth)",s:"Evike",p:19.99,u:"https://www.evike.com/products/62324/",st:"in",chk:"Dec 24",f:"Made for gas blowback M4s and lists VFC by name. Don't buy the AEG version, it's a different grip"},
 vmagbk:{n:"VFC VMAG polymer gas mag, 30rd (black)",s:"RedWolf",p:39.98,u:"https://www.redwolfairsoft.com/vfc-m4-vmag-green-gas-magazine-v3-30-rounds-compatible-with-vfc-hk416-black.html",st:"in",chk:"Dec 24",f:"VFC's own mag for its M4 gas rifles. Sale price, normally $42.99. The gun already comes with one mag, so this is an extra"},
@@ -721,7 +728,7 @@ function results(){const q=norm($("q").value),match=g=>!q||norm(g.n).includes(q)
   +(soon.length?`<h2 class="rh">Coming soon</h2><div class="grid">${soon.map(g=>`<div class="soon">${g.n} builds are on the way.</div>`).join("")}</div>`:"")
   +(!hits.length?`<p class="sub">No builds for that gun yet. Try “Glock 19X”.</p>`:"")}
 ["sSort","sShow","sMax"].forEach(id=>$(id).addEventListener("change",results));
-function reset(){if(ex){ex=false;pic.classList.remove("ex","as");$("explode").textContent="Take it apart";clearTimeout(zt)}}
+function reset(){if(ex){ex=false;pic.classList.remove("ex","as");$("explode").textContent="Take it apart";clearTimeout(zt)}else pic.classList.remove("as")}
 function route(){const m=location.hash.match(/^#build-([a-z0-9]+)-(\d+)$/);const d=$("detail"),f=$("find"),isA=/^#(arsenal$|mine-)/.test(location.hash),isB=/^#workbench(-|$)/.test(location.hash);
  if(/^#builder(-|$)/.test(location.hash)){location.replace(location.hash.replace("builder","workbench"));return}
  if(location.hash==="#build-g17-1"){location.replace("#build-g17-0");return}
