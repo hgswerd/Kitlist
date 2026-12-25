@@ -71,7 +71,7 @@ window.BUILDER = [
     {k:"dot",label:"Piggyback optic",none:"No piggyback optic",when:p=>p.scope==="bn_scope",lock:"Goes on the SIG scope only",opts:["bn_dot","sotacrmr","sotacfde","raid","mini"]},
     {k:"laser",label:"Laser",none:"No laser",opts:["bn_peq","mawlbk"]},
     {k:"light",label:"Light",none:"No light",opts:["bn_light","m340de"]},
-    {k:"fg",label:"Foregrip",none:"No foregrip",opts:["sifg","ncvfg","ddvfg"]},
+    {k:"fg",label:"Foregrip",none:"No foregrip",opts:["bcmvfg","ncvfg","ddvfg","sifg"]},
     {k:"muz",label:"Suppressor",none:"Factory flash hider",opts:["bn_sup","acsup","emgsup","emgsupde"]},
     {k:"stock",label:"Stock",none:"Factory stock",opts:["bn_stock","slmbk","slmde"]},
     {k:"grip",label:"Grip",none:"Factory grip",opts:["bn_grip","epgbk","epgde"]},
@@ -92,7 +92,7 @@ window.BUILDER = [
   draw:p=>{const D="guns/sr16/",I=(h,x,y,w,h2)=>({h:D+h+".webp",x,y,w,h2}),L=[];
     const F=(h,x,y,w,h2,d="guns/sr16/")=>L.push({h:d+h+".webp",x:-w,y:0,w,h2,t:`translate(${x},${y}) scale(-1,1)`});
     if(p.laser==="mawlbk")L.push(I("mawl",955,-16.7,195,102.7));else if(p.laser)L.push(I("peq",970,14,182,69));
-    if(p.fg==="ncvfg")L.push(I("ncvfg",905,142,77,154));else if(p.fg==="ddvfg")L.push(I("ddvfg",912,133,66,145));else if(p.fg)L.push(I("fgrip",930,150,70,50));
+    const V={bcmvfg:[900,96,117.8],ncvfg:[905,77,124.5],ddvfg:[909,66,124.6]}[p.fg];if(V)L.push(I(p.fg==="bcmvfg"?p.fg:p.fg+"_side",V[0],150,V[1],V[2]));else if(p.fg)L.push(I("fgrip",930,150,70,50));
     if(p.mag==="vmagbk")L.push(I("vmag",551,131,111,284));
     L.push(I(p.mag==="vmagbk"?"base_nomag":"base",316,72.5,978,338.5));
     if(!p.scope)L.push(I("rear_f",453,45,49.5,73.5));
@@ -113,7 +113,7 @@ window.BUILDER = [
     {k:"scope",label:"Main sight",none:"Flip-up sights that come with it",opts:["tii","expsbk","expsde","chroma","ta31de","lpvo14","bn_scope"]},
     {k:"laser",label:"Laser",none:"No laser",opts:["bn_peq","mawlbk"]},
     {k:"light",label:"Light",none:"No light",opts:["m340de","bn_light"]},
-    {k:"fg",label:"Foregrip",none:"No foregrip",opts:["ncvfg","ddvfg","sifg"]},
+    {k:"fg",label:"Foregrip",none:"No foregrip",opts:["bcmvfg","ncvfg","ddvfg","sifg"]},
     {k:"muz",label:"Suppressor",none:"Factory orange tip",opts:["acsup","emgsup","emgsupde"]},
     {k:"grip",label:"Grip",none:"Factory grip",opts:["epgaeg"]},
     {k:"mag",label:"Spare mag",none:"Comes with one 180rd mag",opts:["mid140","posmag"]},
@@ -127,7 +127,7 @@ window.BUILDER = [
   view:()=>[-60,-285,1460,922],
   draw:p=>{const D="guns/sr16/",I=(h,x,y,w,h2)=>({h:D+h+".webp",x,y,w,h2}),C=(h,x,y,w,h2)=>({h:"guns/calico/"+h+".webp",x,y,w,h2}),L=[],nm=p.mag==="mid140",ng=p.grip==="epgaeg";
     if(p.laser==="mawlbk")L.push(I("mawl",838,-17,195,102.7));else if(p.laser)L.push(I("peq",850,14,182,69));
-    if(p.fg==="ncvfg")L.push(I("ncvfg",880,140,77,154));else if(p.fg==="ddvfg")L.push(I("ddvfg",887,131,66,145));else if(p.fg)L.push(I("fgrip",890,148,70,50));
+    const V={bcmvfg:[875,96,117.8],ncvfg:[880,77,124.5],ddvfg:[884,66,124.6]}[p.fg];if(V)L.push(I(p.fg==="bcmvfg"?p.fg:p.fg+"_side",V[0],148,V[1],V[2]));else if(p.fg)L.push(I("fgrip",890,148,70,50));
     if(nm)L.push(C("mid140",567,205,115,234));
     if(ng)L.push(I("epg_bk",353,150,128,184));
     L.push(C(nm&&ng?"base_bare":nm?"base_nomag":ng?"base_nogrip":"base",0,-38,1202,489.2));
@@ -143,5 +143,5 @@ window.STAGE = (A, id) => { const k = A[2] / 640, x = A[0] - 200 * k, y = A[1] -
   return `<defs><radialGradient id="${id}s" cx="50%" cy="45%" r="62%"><stop offset="0" stop-color="#d6d3cd"/><stop offset="1" stop-color="#8c8984"/></radialGradient><pattern id="${id}g" x="${A[0]}" y="${A[1]}" width="${g}" height="${g}" patternUnits="userSpaceOnUse"><path d="M${g} 0H0V${g}" fill="none" stroke="#000" stroke-opacity=".05" stroke-width="${k}"/></pattern><filter id="${id}f" x="-30%" y="-60%" width="160%" height="260%"><feDropShadow dx="0" dy="${6 * k}" stdDeviation="${6 * k}" flood-opacity=".45"/></filter></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}s)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#${id}g)"/>`; };
 
 /* Parts with a small photo in guns/parts/ for the dropdowns. own = the photo is the real part even though the big picture uses a stand-in. */
-window.PARTPICS = new Set("acsup arc9 arcomp bn_dot bn_grip bn_light bn_mag bn_peq bn_scope bn_stock bn_sup chroma cjbat cjbuck cjchg ckbk ckod comp2bk comp2fde ddvfg efham emgsup emgsupde epgaeg epgbk epgde evplate expsbk expsde extmag g17_sup gmagbk grod killer lpvo14 m340de mag mawlbk mbsup mid140 mini mw mwbk ncvfg ne nzs pmmbk pmmfde posmag raid rmrhd sifg slmbk slmde sotac sotacbk sotacfde sotacrmr srobk ta31de tii tlr7bk tlr7de tlr9bk vmagbk wads2bk wads2de wadsnbk x3bbk x3bde xh15bk".split(" "));
+window.PARTPICS = new Set("acsup arc9 arcomp bcmvfg bn_dot bn_grip bn_light bn_mag bn_peq bn_scope bn_stock bn_sup chroma cjbat cjbuck cjchg ckbk ckod comp2bk comp2fde ddvfg efham emgsup emgsupde epgaeg epgbk epgde evplate expsbk expsde extmag g17_sup gmagbk grod killer lpvo14 m340de mag mawlbk mbsup mid140 mini mw mwbk ncvfg ne nzs pmmbk pmmfde posmag raid rmrhd sifg slmbk slmde sotac sotacbk sotacfde sotacrmr srobk ta31de tii tlr7bk tlr7de tlr9bk vmagbk wads2bk wads2de wadsnbk x3bbk x3bde xh15bk".split(" "));
 window.PARTPICS.own = ["epgaeg","posmag","bn_mag"];
